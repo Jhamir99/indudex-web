@@ -18,13 +18,13 @@ Implements `spec.md` (FR-1 to FR-9). Status: approved on 2026-11-29 (Base UI, Ba
 
 ## 3. Libraries
 
-| Library                                                                                  | Why                                                                                           | FR         |
-| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ---------- |
-| **shadcn/ui** (CLI, copies components into the repo)                                     | Accessible dropdown menu and button, styled with Tailwind; the owner's choice                 | FR-3, FR-4 |
-| `@base-ui/react`, `class-variance-authority`, `clsx`, `tailwind-merge`, `tw-animate-css` | What shadcn's components need (installed by its CLI)                                          | FR-3, FR-4 |
-| `next-themes` (installed)                                                                | Class on `<html>` set before the first paint, system following, choice kept in `localStorage` | FR-4       |
-| `lucide-react` (installed)                                                               | Moon, sun and chevron icons                                                                   | FR-3, FR-4 |
-| `@axe-core/playwright` (installed)                                                       | Accessibility check in the e2e tests                                                          | NFR        |
+| Library                                                                                                      | Why                                                                                                                                                                         | FR         |
+| ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **shadcn/ui** (CLI, copies components into the repo)                                                         | Accessible dropdown menu and button, styled with Tailwind; the owner's choice                                                                                               | FR-3, FR-4 |
+| `@base-ui/react`, `class-variance-authority`, `cn`, and `shadcn` + `tw-animate-css` (dev: CSS read at build) | What shadcn's components need (installed by its CLI). `cn` is shadcn's own package (`shadcn-ui/cn`), replacing `clsx` + `tailwind-merge`; its components import it directly | FR-3, FR-4 |
+| `next-themes` (installed)                                                                                    | Class on `<html>` set before the first paint, system following, choice kept in `localStorage`                                                                               | FR-4       |
+| `lucide-react` (installed)                                                                                   | Moon, sun and chevron icons                                                                                                                                                 | FR-3, FR-4 |
+| `@axe-core/playwright` (installed)                                                                           | Accessibility check in the e2e tests                                                                                                                                        | NFR        |
 
 `react-aria-components` was installed and removed on 2026-11-29: shadcn covers the same need. `msw` and `openapi-msw` (installed) are for `003` onwards; this feature calls no API.
 

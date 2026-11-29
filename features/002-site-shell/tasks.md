@@ -8,7 +8,7 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name th
 
 ## Tasks
 
-- [ ] **T001 — shadcn set up in the feature-first layout** · FR: FR-3, FR-4 (enabler)
+- [x] **T001 — shadcn set up in the feature-first layout** · FR: FR-3, FR-4 (enabler)
       Done when: `npx shadcn@latest init` has written `components.json` with the aliases `ui` → `@/shared/ui` and `utils` → `@/shared/lib/utils`; `button` and `dropdown-menu` are added under `src/shared/ui/`; the dependencies it installs are in `package.json`; `npm run build` passes; nothing of shadcn's starter tokens is left that the next task does not map.
 - [ ] **T002 — Tokens: the legacy palette on shadcn's names, light and dark** · FR: FR-8, FR-4 · Depends: T001
       Done when: `src/app/globals.css` holds the legacy's light tokens in `:root` and dark ones in `.dark` and in `:root:not(.light)` under `prefers-color-scheme: dark`, mapped as in plan section 5, plus the legacy-only tokens, the `page` (1200 px) and `text` (640 px) containers and a header comment crediting the legacy's `site.css`; the old starter variables are gone; the placeholder home uses the tokens instead of `zinc` classes.
