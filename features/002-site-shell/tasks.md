@@ -22,7 +22,7 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name th
       Done when: `logo.tsx` draws the legacy's 135° I in the two logo tones, hidden under 360 px; the brand links to `/` of the current locale through `@/i18n/navigation`.
 - [x] **T007 — Languages data and the location-hash hook** · FR: FR-3 · Depends: —
       Done when: `languages.ts` (own names, codes EN/ES/CAT, flag files, alphabetical by own name) and `use-location-hash.ts` exist, with Vitest tests for the order and codes, and for the hook reading the hash and following `hashchange` (empty on the server).
-- [ ] **T008 — Flags** · FR: FR-3 · Depends: —
+- [x] **T008 — Flags** · FR: FR-3 · Depends: —
       Done when: `public/flags/{gb,es,es-ct}.svg` are flag-icons' drawings at a stated version, with its `LICENSE.txt` (MIT) next to them.
 - [ ] **T009 — Language menu** · FR: FR-3 · Depends: T001, T004, T007, T008
       Done when: `language-menu.tsx` behaves as in plan section 5 (pill with flag and code, chevron from 768 px, list by own name with flags, current one marked and not a link, links to the same path in the other locale with the current `#…`), and closes on Escape and on a press outside it.
