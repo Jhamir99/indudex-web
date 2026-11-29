@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Frontend of Indudex (job portal for engineers and technicians in Europe), rewritten from the monolith [`JustJans/indudex`](https://github.com/JustJans/indudex). Only the i18n setup and a placeholder home page exist so far. Update this file as real architecture emerges.
+Frontend of Indudex (job portal for engineers and technicians in Europe), rewritten from the monolith [`JustJans/indudex`](https://github.com/JustJans/indudex). Built so far: i18n (`001-localization`), the site shell (`002-site-shell`: header, language menu, theme, page frame, 404) and a placeholder home page. Update this file as real architecture emerges.
 
 ## Core conventions
 
@@ -27,14 +27,14 @@ pnpm lint        # eslint (flat config in eslint.config.mjs, eslint-config-next)
 pnpm format      # prettier --write .   (format:check in CI)
 pnpm typecheck   # next typegen && tsc --noEmit (bare tsc fails on a clean checkout: route types live in .next)
 pnpm test            # vitest in watch mode
-ppnpm test:run    # vitest once (use this to verify a change)
+pnpm test:run    # vitest once (use this to verify a change)
 pnpm exec vitest run src/i18n/messages.test.ts   # a single test file
-ppnpm test:e2e    # playwright: builds, serves on :3100, runs e2e/ on mobile, tablet and desktop
+pnpm test:e2e    # playwright: builds, serves on :3100, runs e2e/ on mobile, tablet and desktop
 pnpm exec playwright test e2e/i18n.spec.ts --project=mobile   # one file, one size
 pnpm api:types   # regenerate src/lib/api/schema.d.ts from http://localhost:4000/openapi.json (start indudex-api first: `pnpm dev` there)
 ```
 
-Before calling a change done, run what CI runs: `pnpm lint && pnpm format:check && pnpm typecheck && ppnpm test:run` (and `ppnpm test:e2e` for UI changes).
+Before calling a change done, run what CI runs: `pnpm lint && pnpm format:check && pnpm typecheck && pnpm test:run` (and `pnpm test:e2e` for UI changes).
 
 Tooling:
 
@@ -47,7 +47,9 @@ Testing setup:
 
 - `vitest.config.mts`: jsdom, `@/*` alias via `vite-tsconfig-paths`, setup in `vitest.setup.ts` (jest-dom matchers + Testing Library cleanup).
 - `playwright.config.ts`: three projects (`mobile` Pixel 7, `tablet` iPad Mini, `desktop`), all on Chromium, so only Chromium is installed (`pnpm exec playwright install chromium`). The web server is a production build on port 3100; locally it reuses one already running there.
-- `src/i18n/messages.test.ts` fails if `es.json` or `ca.json` have different keys from `en.json`.
+- `src/i18n/messages.test.ts` fails if `es.json` or `ca.json` have different keys from `en.json`, or a translation drops or renames a rich-text tag (`<link>`) or placeholder (`{name}`) of its English message.
+- e2e tests check accessibility with `@axe-core/playwright` (WCAG 2.2 AA) in light and dark (`e2e/site-shell.spec.ts`). `msw` + `openapi-msw` are installed for mocking the API from `003` on.
+- A client component that reads something only the browser knows (a stored choice, `localStorage`, the hash) must not render it before hydration ends, or React keeps the server's attributes: see `hydrated` in `src/features/site-shell/theme-button.tsx`.
 
 ## Stack and conventions
 
@@ -55,7 +57,7 @@ Testing setup:
 - TypeScript stays on 5.9 for now: Next 16 declares `typescript@^5` and typescript-eslint supports `<6.1`. (indudex-api uses TypeScript 7 with oxlint instead.) Upgrade once both support 7.
 - **This Next.js version has breaking changes versus common training data.** Read the relevant guide in `node_modules/next/dist/docs/` (`01-app`, `02-pages`, `03-architecture`) before writing Next.js code, and heed deprecation notices. Example already in the repo: layouts and pages type props with the global `LayoutProps<"/[locale]">` / `PageProps<"/[locale]">` helpers instead of hand-written prop types. Another: `middleware.ts` is now `proxy.ts`. If `tsc` reports errors in `.next/types` or cannot find `LayoutProps`, use `pnpm typecheck`, which regenerates the route types first.
 - Path alias: `@/*` → `./src/*`.
-- Tailwind v4 is wired through Turbopack in `next.config.ts` (`turbopack.rules` runs `@tailwindcss/turbopack` on `*.css`), not via a PostCSS config. Theme tokens live in `src/app/globals.css` (`@theme inline`, CSS variables `--background`/`--foreground` with a `prefers-color-scheme` dark override).
+- Tailwind v4 is wired through Turbopack in `next.config.ts` (`turbopack.rules` runs `@tailwindcss/turbopack` on `*.css`), not via a PostCSS config. Tokens in `src/app/globals.css`: the legacy's palette carried by shadcn's names (`background`, `foreground`, `primary` = the brand blue, `muted`, `accent` = the hover tint, `border`, `ring`…), plus the legacy's own (`brand-100…900`, `n-100…800`, `hair`, `press`, `logo-top`/`logo-mid`, `shadow-pop`) and the `page` (1200 px) and `text` (640 px) containers. The dark tokens are written twice (under `.dark`, and under `prefers-color-scheme: dark` for `:root:not(.light, .dark)`, so pages without scripts follow the system); `src/app/globals.test.ts` keeps the copies equal. `dark:` is a custom variant matching both. In Tailwind 4, `max-[360px]` means narrower than 360 px.
 - Fonts: the legacy's Barlow (text, `font-body`/`font-sans`), Barlow Condensed (brand and capitals, `font-head`/`font-heading`) and Archivo (titles and counts, `font-wide`, with `stretch-display`/`stretch-figure`), loaded with `next/font/google` in `src/app/fonts.ts` (downloaded at build, served by the site: no request to Google) and put on `<html>` by `src/app/[locale]/layout.tsx`.
 - i18n: next-intl 4. Locales `en` / `es` / `ca`, URL prefixes `/en`, `/es`, `/cat` (set in `src/i18n/routing.ts`). Wiring:
   - `src/proxy.ts` runs the next-intl middleware: redirects `/` by `Accept-Language`, and unknown prefixes to `/en/...`.
@@ -65,18 +67,21 @@ Testing setup:
   - Every page and layout calls `setRequestLocale(locale)` so it can render statically.
   - Check next-intl's docs for the installed version before changing this setup.
 - Deploy: self-hosted, `Dockerfile` runs `next start` with production dependencies only. **Do not switch to `output: "standalone"`**: its server re-runs next-intl's `/cat` → `/ca` rewrite as an external request when the Host is a real domain, and `/cat` redirects to `/en/ca` (verified with Next 16.4.5). `NEXT_PUBLIC_API_URL` is a build argument because it is inlined into the bundle. API + web together: `docker-compose.yml` in indudex-api.
+- UI components: **shadcn/ui** (style `base-nova`, on **Base UI**). `components.json` points its aliases at `src/shared`, so `pnpm dlx shadcn@latest add <component>` writes to `src/shared/ui/`; the components are our code (edit freely; `DropdownMenuLinkItem` was added by us). They import `cn` from the `cn` package (shadcn's own, replacing `clsx` + `tailwind-merge`); `src/shared/lib/utils.ts` re-exports it. Icons: `lucide-react`.
+- Theme: `next-themes` (`src/features/site-shell/theme-provider.tsx`) puts `light`/`dark` on `<html>` before the first paint and keeps the visitor's choice in `localStorage`; `<html>` has `suppressHydrationWarning` for it.
+- Not found: `src/app/[locale]/[...rest]/page.tsx` calls `notFound()` and `src/app/[locale]/not-found.tsx` shows the 404 in the prefix's language. With Next 16.4.5 the server answers 404 with an empty error shell and the browser renders the page (also in a bare Next app; details and the setups tried in `features/002-site-shell/plan.md`). A not-found under `[locale]` cannot export metadata: its `<title>` is rendered by React.
 - `AGENTS.md` has a block managed by `next dev` between `nextjs-agent-rules` markers; edit only outside it, and commit it rather than deleting it.
 
 ## Intended structure
 
-Feature-first (rules in `AGENTS.md`, "Features"). Target layout, only partly created — adjust here when it changes:
+Feature-first (rules in `AGENTS.md`, "Features"). Partly created (`src/features/site-shell`, `src/shared/{ui,lib,page}`) — adjust here when it changes:
 
 ```
 features/NNN-<feature>/    # spec.md, plan.md, tasks.md; features/README.md is the index
 src/
   app/[locale]/        # routes only, one segment per locale; each route file imports its feature's page
   features/<feature>/  # one folder per feature, e.g. plate/, offer-pile/, filters/, results/, cv-reader/
-  shared/              # UI and helpers two or more features use
+  shared/              # what two or more features use: ui/ (shadcn), lib/utils.ts (cn), page/ (TextColumn, PageTitle, PageHead)
   lib/api/             # client.ts (openapi-fetch) + schema.d.ts (generated) — the only way to call indudex-api
   i18n/                # next-intl routing, navigation and request config
   proxy.ts             # next-intl locale middleware

@@ -1,6 +1,6 @@
 # MEMORY
 
-Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`. Last updated: 2026-11-15.
+Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`. Last updated: 2026-11-29.
 
 ## Current state
 
@@ -9,12 +9,13 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 - Next.js 16 App Router app with Tailwind v4 under `src/app/[locale]/`.
 - i18n with next-intl: `en`, `es`, `ca` (URL prefixes `/en`, `/es`, `/cat`), middleware in `src/proxy.ts`, messages in `messages/*.json` with a test that keeps the keys identical.
 - Typed API client `src/lib/api/client.ts` (openapi-fetch); types generated into `src/lib/api/schema.d.ts` (currently only `/health`). Base URL from `NEXT_PUBLIC_API_URL`.
-- Placeholder home page.
-- Tooling: Vitest + Testing Library, Playwright e2e on mobile/tablet/desktop (`e2e/i18n.spec.ts`), ESLint, Prettier, husky + lint-staged, GitHub Actions CI, Dependabot, Dockerfile, licence, README.
+- Site shell (`002-site-shell`, done 2026-11-29): header (brand, language menu with flags keeping the `#`, theme button), skip link, 1200 px page frame, `src/shared/page` headings, 404 in the address's language; the legacy's look (colours on shadcn's tokens, Barlow, Barlow Condensed, Archivo).
+- Placeholder home page (its content is `008-home`).
+- Tooling: Vitest + Testing Library, Playwright e2e on mobile/tablet/desktop with axe (`e2e/`), ESLint, Prettier, husky + lint-staged, GitHub Actions CI, Dependabot, Dockerfile, licence, README.
 
 **Not built yet**
 
-- Every product feature: plate codec, CV reading, client-side matching and filtering, offer list and detail, filters UI, source attribution, "last rebuilt" notice, real API data (the API has no data endpoints yet).
+- Every feature from `003` on: plate codec, CV reading, client-side matching and filtering, offer list and detail, filters UI, source attribution, "last rebuilt" notice, real API data (the API has no data endpoints yet).
 
 **Next**
 
@@ -22,6 +23,8 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 
 ## Decisions
 
+- 2026-11-29 (owner, 002): shadcn/ui on Base UI, components in `src/shared/ui`; the legacy's look, with Barlow and Barlow Condensed downloaded too (the legacy used them only where installed); theme choice kept in `localStorage`; flags in the language menu (flag-icons 7.6.0); nav links added by the features that build the pages. `react-aria-components` installed and removed (shadcn covers it). Why: the owner's choices on the four open points of the spec.
+- 2026-11-29: the skip link moves the focus instead of going to `#main`. Why: `#main` replaced the hash, which holds the plate (the legacy had that bug).
 - 2026-11-29: the web moved from npm to pnpm 12 (owner's decision, after pnpm had been run in the repo): `packageManager`, `pnpm-lock.yaml`, `pnpm-workspace.yaml` (install scripts of next-intl's `@swc/core` and `@parcel/watcher` off: prebuilt binaries, extraction unused), CI with `pnpm/action-setup`, Dockerfile like the scrapper's. Why: one package manager for both repos.
 - 2026-11-15: work organised by feature, like Session Recorder: `features/NNN-<feature>/{spec,plan,tasks}.md` with `features/README.md` as the index (numbered in build order; the code folders have no number), and feature-first code in `src/features/<feature>/` with thin route files and `src/shared/` for what two or more features use. The legacy web was split into 10 features (outline specs). Why: smaller specs closed one by one, code grouped by what it does (the legacy web was already organised this way).
 - No `output: "standalone"`: it breaks the `/cat` → `/ca` rewrite (verified with Next 16.4.5).
@@ -31,4 +34,8 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 
 - Use `pnpm typecheck`, not bare `tsc` (route types live in `.next`).
 - Never bypass the pre-commit hook with `--no-verify`.
+- In Tailwind 4 `max-[N]` means narrower than N (the legacy's `max-[359px]` left 359 out).
+- A constant exported from a `"use client"` file reaches a Server Component as a client reference, not a value: keep shared constants in a plain module (`main-id.ts`).
+- next-themes knows a stored theme on the client's first render: read it only after hydration, or React keeps the server's attributes (found by e2e, not by jsdom).
+- After experimenting with root files (`app/layout.tsx`…), stale route types under `.next/dev` break `pnpm build`: `rm -rf .next`.
 - Never `npm install` here (pnpm only); `git add -A` after someone ran another package manager picks up its lockfile: check `git status` before committing.

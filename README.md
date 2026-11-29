@@ -27,8 +27,8 @@ pnpm dev                  # http://localhost:3000
 | `pnpm build` / `pnpm start` | Production build and server                          |
 | `pnpm lint` / `pnpm format` | ESLint / Prettier                                    |
 | `pnpm typecheck`            | Route types + `tsc`                                  |
-| `ppnpm test:run`            | Unit tests (Vitest)                                  |
-| `ppnpm test:e2e`            | End-to-end tests on mobile, tablet and desktop sizes |
+| `pnpm test:run`             | Unit tests (Vitest)                                  |
+| `pnpm test:e2e`             | End-to-end tests on mobile, tablet and desktop sizes |
 | `pnpm api:types`            | Regenerate the API types from the running API's spec |
 
 A pre-commit hook lints and formats staged files, and CI runs all checks on every push and pull request.

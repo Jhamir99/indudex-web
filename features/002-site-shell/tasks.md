@@ -2,7 +2,7 @@
 
 Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name the functional requirements (FR) they cover and have a verifiable "Done when". Tick the box only when the "Done when" is true. Each takes 20-45 minutes; split one if it does not fit in one sitting.
 
-**Check for every task:** `pnpm lint && pnpm format:check && pnpm typecheck && ppnpm test:run` is green; UI tasks also run `ppnpm test:e2e`.
+**Check for every task:** `pnpm lint && pnpm format:check && pnpm typecheck && pnpm test:run` is green; UI tasks also run `pnpm test:e2e`.
 
 **Depends:** `001-localization` (done). Plan approved on 2026-11-29.
 
@@ -32,5 +32,5 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name th
       Done when: after reading the installed Next and next-intl docs on not-found, `[...rest]/page.tsx` and `[locale]/not-found.tsx` render `not-found-page.tsx` in the prefix's language inside the frame, with the link back to that language's first page; `/es/no-existe` answers 404; any extra not-found file the docs require is added.
 - [x] **T012 — End-to-end tests of the shell** · FR: FR-1 to FR-7 · Depends: T010, T011
       Done when: `e2e/site-shell.spec.ts` covers what plan section 6 lists and passes on mobile, tablet and desktop, with a 320 px case; the axe check finds no violations on `/en` and on the 404 page in light and dark.
-- [ ] **T013 — Close 002-site-shell** · FR: FR-1 to FR-9 · Depends: T012
-      Done when: the check for every task is green including `ppnpm test:e2e`; the spec's completion criteria hold; `CLAUDE.md`, `MEMORY.md` and `features/README.md` are updated as in plan section 7.
+- [x] **T013 — Close 002-site-shell** · FR: FR-1 to FR-9 · Depends: T012
+      Done when: the check for every task is green including `pnpm test:e2e`; the spec's completion criteria hold; `CLAUDE.md`, `MEMORY.md` and `features/README.md` are updated as in plan section 7.

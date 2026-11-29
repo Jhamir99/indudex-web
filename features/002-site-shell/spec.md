@@ -1,6 +1,6 @@
 # Spec: Site shell
 
-Status: draft. Written on 2026-11-29 from the legacy web and four answers from the owner (theme remembered on the device, nav links added by the features that own the pages, the legacy's look, flags in the language menu).
+Status: done (2026-11-29). Written on 2026-11-29 from the legacy web and four answers from the owner (theme remembered on the device, nav links added by the features that own the pages, the legacy's look, flags in the language menu).
 
 ## 1. Context and goal
 
