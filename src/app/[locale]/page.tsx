@@ -14,9 +14,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
         {t("title")}
       </h1>
-      <p className="text-lg text-zinc-600 dark:text-zinc-400">
-        {t("description")}
-      </p>
+      <p className="text-lg text-muted-foreground">{t("description")}</p>
     </main>
   );
 }

@@ -1,44 +1,176 @@
+/* Indudex's look, from the legacy site's web/app/styles/site.css (JustJans/indudex), with its colours carried by
+   shadcn's token names so shadcn's components draw in them. The theme follows the system until next-themes puts
+   `light` or `dark` on <html>; the dark tokens are written twice for that (under `.dark`, and under the system's dark
+   setting while no class is set, which also covers pages without scripts). src/app/globals.test.ts keeps the two
+   copies equal. */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* `dark:` utilities: on the `dark` class, and on the system's dark setting while no class is set. */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light, .dark), :root:not(.light, .dark) *) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  /* The legacy's own names. */
+  --ground: #f2f2f3;
+  --surface: #e9e9ea;
+  --ink: #1d1f20;
+  --raised: #fafafb;
+  /* Accent and help text at 4.5 to 1 or more on the ground (the legacy's WEA-11). */
+  --brand: #4a6f93;
+  --brand-100: #eef6ff;
+  --brand-600: #416180;
+  --brand-700: #416180;
+  --brand-800: #2c455d;
+  --brand-900: #1d2d3d;
+  --n-100: #f5f5f8;
+  --n-200: #e7e7ea;
+  --n-500: #98989b;
+  --n-600: #6b6b6e;
+  --n-700: #5d5d60;
+  --n-800: #424244;
+  /* Borders and tints are the ink at a strength, so each theme's ink is written once. */
+  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+  --hair: color-mix(in srgb, var(--ink) 8%, transparent);
+  --hover: color-mix(in oklab, var(--ink) 6%, transparent);
+  --press: color-mix(in oklab, var(--ink) 12%, transparent);
+  --logo-top: #55575a;
+  --logo-mid: #8e8f93;
+  --shadow-pop:
+    0 16px 40px -12px color-mix(in srgb, var(--ink) 22%, transparent),
+    0 2px 8px color-mix(in srgb, var(--ink) 6%, transparent);
+  /* The legacy has no red: shadcn's. */
+  --destructive: oklch(0.577 0.245 27.325);
+
+  /* shadcn's names, on the legacy's colours. */
+  --background: var(--ground);
+  --foreground: var(--ink);
+  --card: var(--raised);
+  --card-foreground: var(--ink);
+  --popover: var(--raised);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--ground);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface);
+  --muted-foreground: var(--n-600);
+  --accent: var(--hover);
+  --accent-foreground: var(--ink);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--brand);
+  --radius: 0.625rem;
+}
+
+.light {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  --ground: #15171a;
+  --surface: #1e2124;
+  --ink: #e6e7e9;
+  --raised: #23272b;
+  --brand: #7c9fc4;
+  --brand-100: #1c2a38;
+  --brand-600: #8fb0d2;
+  --brand-700: #9dbbdb;
+  --brand-800: #b8cfe7;
+  --brand-900: #d9e6f3;
+  --n-100: #23262b;
+  --n-200: #2c3035;
+  --n-500: #6b6f75;
+  --n-600: #83878d;
+  --n-700: #9a9ea4;
+  --n-800: #bfc2c6;
+  --line: color-mix(in srgb, var(--ink) 18%, transparent);
+  --hair: color-mix(in srgb, var(--ink) 9%, transparent);
+  --logo-top: #b4b5b8;
+  --logo-mid: #7d8187;
+  --shadow-pop: 0 20px 48px -12px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.4);
+  --destructive: oklch(0.704 0.191 22.216);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light, .dark) {
+    color-scheme: dark;
+    --ground: #15171a;
+    --surface: #1e2124;
+    --ink: #e6e7e9;
+    --raised: #23272b;
+    --brand: #7c9fc4;
+    --brand-100: #1c2a38;
+    --brand-600: #8fb0d2;
+    --brand-700: #9dbbdb;
+    --brand-800: #b8cfe7;
+    --brand-900: #d9e6f3;
+    --n-100: #23262b;
+    --n-200: #2c3035;
+    --n-500: #6b6f75;
+    --n-600: #83878d;
+    --n-700: #9a9ea4;
+    --n-800: #bfc2c6;
+    --line: color-mix(in srgb, var(--ink) 18%, transparent);
+    --hair: color-mix(in srgb, var(--ink) 9%, transparent);
+    --logo-top: #b4b5b8;
+    --logo-mid: #7d8187;
+    --shadow-pop:
+      0 20px 48px -12px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.4);
+    --destructive: oklch(0.704 0.191 22.216);
+  }
+}
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* The legacy's tokens that shadcn has no name for. Its accent scale is `brand-*` here, as shadcn's `accent` is the
+     hover tint. */
+  --color-brand-100: var(--brand-100);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-n-100: var(--n-100);
+  --color-n-200: var(--n-200);
+  --color-n-500: var(--n-500);
+  --color-n-600: var(--n-600);
+  --color-n-700: var(--n-700);
+  --color-n-800: var(--n-800);
+  --color-hair: var(--hair);
+  --color-press: var(--press);
+  --color-logo-top: var(--logo-top);
+  --color-logo-mid: var(--logo-mid);
+  --shadow-pop: var(--shadow-pop);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -46,75 +178,15 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-}
 
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
+  /* The menu and wide pages, and the pages of text. */
+  --container-page: 1200px;
+  --container-text: 640px;
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Replaced by the legacy's fonts in T003. */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
 }
 
 @layer base {
