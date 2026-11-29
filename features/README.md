@@ -13,7 +13,7 @@ A feature starts when the ones before it are closed. The search screen comes fir
 | #   | Feature                                     | Status  | What it covers                                                              |
 | --- | ------------------------------------------- | ------- | --------------------------------------------------------------------------- |
 | 001 | [localization](001-localization/)           | done    | `en`/`es`/`ca` under `/en`, `/es`, `/cat`; messages kept in sync            |
-| 002 | [site-shell](002-site-shell/)               | outline | Logo, navigation, language menu, theme, 404                                 |
+| 002 | [site-shell](002-site-shell/)               | draft   | Logo, navigation, language menu, theme, 404                                 |
 | 003 | [plate](003-plate/)                         | outline | Profile codec in the URL hash, compatible with legacy plates                |
 | 004 | [offer-pile](004-offer-pile/)               | outline | Download only the shards a profile needs and match offers in the browser    |
 | 005 | [filters](005-filters/)                     | outline | Filter panel and the code row                                               |
