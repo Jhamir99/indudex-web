@@ -18,7 +18,7 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name th
       Done when: `messages/{en,es,ca}.json` have the `SiteShell` (skip to content, site menu label, language label, dark mode, light or dark) and `NotFound` (page title, heading, back line with the link, back button) keys, the English from the legacy and the Spanish and Catalan from the legacy's `es`/`ca` tables; `src/i18n/messages.test.ts` passes.
 - [x] **T005 — Theme provider and theme button** · FR: FR-4 · Depends: T001, T002, T004
       Done when: `theme-provider.tsx` and `theme-button.tsx` exist as in plan section 5; the layout wraps the app in the provider with `suppressHydrationWarning` on `<html>`; a Vitest test renders the button in the provider and checks it switches the theme and its `aria-pressed`.
-- [ ] **T006 — Logo and brand** · FR: FR-1, FR-8 · Depends: T002, T003
+- [x] **T006 — Logo and brand** · FR: FR-1, FR-8 · Depends: T002, T003
       Done when: `logo.tsx` draws the legacy's 135° I in the two logo tones, hidden under 360 px; the brand links to `/` of the current locale through `@/i18n/navigation`.
 - [ ] **T007 — Languages data and the location-hash hook** · FR: FR-3 · Depends: —
       Done when: `languages.ts` (own names, codes EN/ES/CAT, flag files, alphabetical by own name) and `use-location-hash.ts` exist, with Vitest tests for the order and codes, and for the hook reading the hash and following `hashchange` (empty on the server).
