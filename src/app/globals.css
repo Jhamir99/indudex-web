@@ -183,10 +183,30 @@
   --container-page: 1200px;
   --container-text: 640px;
 
-  /* Replaced by the legacy's fonts in T003. */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-geist-sans);
+  /* The legacy's fonts (src/app/fonts.ts), each with the legacy's fallbacks. `sans` is the text, as Tailwind's
+     default; `heading` is shadcn's name for the condensed capitals. */
+  --font-body:
+    var(--font-barlow), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-body);
+  --font-head:
+    var(--font-barlow-condensed), "Roboto Condensed", "Arial Narrow", system-ui,
+    sans-serif;
+  --font-heading: var(--font-head);
+  --font-wide:
+    var(--font-archivo), "Helvetica Neue", Arial, system-ui, sans-serif;
+
+  /* Letter spacing of the brand and of the small capitals. */
+  --tracking-brand: 0.04em;
+  --tracking-caps: 0.08em;
+}
+
+/* Archivo's width: a little wider for titles, a little less for counts. */
+@utility stretch-display {
+  font-stretch: 108%;
+}
+
+@utility stretch-figure {
+  font-stretch: 104%;
 }
 
 @layer base {
@@ -194,7 +214,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-[15px] leading-[1.55] text-foreground;
   }
   html {
     @apply font-sans;
