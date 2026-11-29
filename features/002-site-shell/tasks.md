@@ -16,7 +16,7 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name th
       Done when: Archivo (variable, `wdth` axis), Barlow and Barlow Condensed load through `next/font/google` and are exposed as CSS variables used by `font-wide`, `font-body` and `font-head`; Geist is gone from the layout and `CLAUDE.md`; the network panel of `npm run start` shows no request to a third-party host.
 - [x] **T004 — Messages for the frame and the not-found page** · FR: FR-9 · Depends: —
       Done when: `messages/{en,es,ca}.json` have the `SiteShell` (skip to content, site menu label, language label, dark mode, light or dark) and `NotFound` (page title, heading, back line with the link, back button) keys, the English from the legacy and the Spanish and Catalan from the legacy's `es`/`ca` tables; `src/i18n/messages.test.ts` passes.
-- [ ] **T005 — Theme provider and theme button** · FR: FR-4 · Depends: T001, T002, T004
+- [x] **T005 — Theme provider and theme button** · FR: FR-4 · Depends: T001, T002, T004
       Done when: `theme-provider.tsx` and `theme-button.tsx` exist as in plan section 5; the layout wraps the app in the provider with `suppressHydrationWarning` on `<html>`; a Vitest test renders the button in the provider and checks it switches the theme and its `aria-pressed`.
 - [ ] **T006 — Logo and brand** · FR: FR-1, FR-8 · Depends: T002, T003
       Done when: `logo.tsx` draws the legacy's 135° I in the two logo tones, hidden under 360 px; the brand links to `/` of the current locale through `@/i18n/navigation`.
