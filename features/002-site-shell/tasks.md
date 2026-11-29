@@ -20,7 +20,7 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name th
       Done when: `theme-provider.tsx` and `theme-button.tsx` exist as in plan section 5; the layout wraps the app in the provider with `suppressHydrationWarning` on `<html>`; a Vitest test renders the button in the provider and checks it switches the theme and its `aria-pressed`.
 - [x] **T006 — Logo and brand** · FR: FR-1, FR-8 · Depends: T002, T003
       Done when: `logo.tsx` draws the legacy's 135° I in the two logo tones, hidden under 360 px; the brand links to `/` of the current locale through `@/i18n/navigation`.
-- [ ] **T007 — Languages data and the location-hash hook** · FR: FR-3 · Depends: —
+- [x] **T007 — Languages data and the location-hash hook** · FR: FR-3 · Depends: —
       Done when: `languages.ts` (own names, codes EN/ES/CAT, flag files, alphabetical by own name) and `use-location-hash.ts` exist, with Vitest tests for the order and codes, and for the hook reading the hash and following `hashchange` (empty on the server).
 - [ ] **T008 — Flags** · FR: FR-3 · Depends: —
       Done when: `public/flags/{gb,es,es-ct}.svg` are flag-icons' drawings at a stated version, with its `LICENSE.txt` (MIT) next to them.
