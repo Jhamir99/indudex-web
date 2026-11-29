@@ -24,7 +24,7 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name th
       Done when: `languages.ts` (own names, codes EN/ES/CAT, flag files, alphabetical by own name) and `use-location-hash.ts` exist, with Vitest tests for the order and codes, and for the hook reading the hash and following `hashchange` (empty on the server).
 - [x] **T008 — Flags** · FR: FR-3 · Depends: —
       Done when: `public/flags/{gb,es,es-ct}.svg` are flag-icons' drawings at a stated version, with its `LICENSE.txt` (MIT) next to them.
-- [ ] **T009 — Language menu** · FR: FR-3 · Depends: T001, T004, T007, T008
+- [x] **T009 — Language menu** · FR: FR-3 · Depends: T001, T004, T007, T008
       Done when: `language-menu.tsx` behaves as in plan section 5 (pill with flag and code, chevron from 768 px, list by own name with flags, current one marked and not a link, links to the same path in the other locale with the current `#…`), and closes on Escape and on a press outside it.
 - [ ] **T010 — Header, nav links and page frame** · FR: FR-1, FR-2, FR-5, FR-6 · Depends: T005, T006, T009
       Done when: `site-header.tsx` (skip link first, brand, `nav-items.ts` links through `nav-link.tsx`, language menu, theme button) is in the layout above `<main id="main">`, inside the 1200 px frame with 20/48 px margins; `src/shared/page/page-head.tsx` offers `TextColumn`, `PageTitle` and `PageHead`; a Vitest test checks `NavLink` sets `aria-current` on the current path; the menu is one line at 320 px.
