@@ -20,24 +20,25 @@ Full rules are in `AGENTS.md`. The ones to keep in mind on every change:
 ## Commands
 
 ```bash
-npm run dev     # next dev (http://localhost:3000)
-npm run build   # next build
-npm run start   # serve the production build
-npm run lint        # eslint (flat config in eslint.config.mjs, eslint-config-next)
-npm run format      # prettier --write .   (format:check in CI)
-npm run typecheck   # next typegen && tsc --noEmit (bare tsc fails on a clean checkout: route types live in .next)
-npm test            # vitest in watch mode
-npm run test:run    # vitest once (use this to verify a change)
-npx vitest run src/i18n/messages.test.ts   # a single test file
-npm run test:e2e    # playwright: builds, serves on :3100, runs e2e/ on mobile, tablet and desktop
-npx playwright test e2e/i18n.spec.ts --project=mobile   # one file, one size
-npm run api:types   # regenerate src/lib/api/schema.d.ts from http://localhost:4000/openapi.json (start indudex-api first: `pnpm dev` there)
+pnpm dev     # next dev (http://localhost:3000)
+pnpm build   # next build
+pnpm start   # serve the production build
+pnpm lint        # eslint (flat config in eslint.config.mjs, eslint-config-next)
+pnpm format      # prettier --write .   (format:check in CI)
+pnpm typecheck   # next typegen && tsc --noEmit (bare tsc fails on a clean checkout: route types live in .next)
+pnpm test            # vitest in watch mode
+ppnpm test:run    # vitest once (use this to verify a change)
+pnpm exec vitest run src/i18n/messages.test.ts   # a single test file
+ppnpm test:e2e    # playwright: builds, serves on :3100, runs e2e/ on mobile, tablet and desktop
+pnpm exec playwright test e2e/i18n.spec.ts --project=mobile   # one file, one size
+pnpm api:types   # regenerate src/lib/api/schema.d.ts from http://localhost:4000/openapi.json (start indudex-api first: `pnpm dev` there)
 ```
 
-Before calling a change done, run what CI runs: `npm run lint && npm run format:check && npm run typecheck && npm run test:run` (and `npm run test:e2e` for UI changes).
+Before calling a change done, run what CI runs: `pnpm lint && pnpm format:check && pnpm typecheck && ppnpm test:run` (and `ppnpm test:e2e` for UI changes).
 
 Tooling:
 
+- **Package manager: pnpm only**, pinned with `packageManager` in `package.json` (as in indudex-scrapper). Never run `npm install`: it would write a `package-lock.json` next to `pnpm-lock.yaml`. `pnpm-workspace.yaml` lists which dependencies may run install scripts (`allowBuilds`). In the strict pnpm layout next-intl cannot import `next/navigation` under Vitest, so `vitest.config.mts` inlines it (`server.deps.inline`).
 - **Prettier** with default options plus `prettier-plugin-tailwindcss` (sorts Tailwind classes). `eslint-config-prettier` turns off ESLint rules that conflict with it; keep it last in `eslint.config.mjs`.
 - **Pre-commit hook** (husky + lint-staged, config in `package.json`): ESLint and Prettier on staged files. Never bypass it with `--no-verify`.
 - **CI** (`.github/workflows/ci.yml`): lint, format check, typecheck and unit tests, plus a separate Playwright job (report uploaded as an artifact when it fails). Node version from `.nvmrc`.
@@ -45,14 +46,14 @@ Tooling:
 Testing setup:
 
 - `vitest.config.mts`: jsdom, `@/*` alias via `vite-tsconfig-paths`, setup in `vitest.setup.ts` (jest-dom matchers + Testing Library cleanup).
-- `playwright.config.ts`: three projects (`mobile` Pixel 7, `tablet` iPad Mini, `desktop`), all on Chromium, so only Chromium is installed (`npx playwright install chromium`). The web server is a production build on port 3100; locally it reuses one already running there.
+- `playwright.config.ts`: three projects (`mobile` Pixel 7, `tablet` iPad Mini, `desktop`), all on Chromium, so only Chromium is installed (`pnpm exec playwright install chromium`). The web server is a production build on port 3100; locally it reuses one already running there.
 - `src/i18n/messages.test.ts` fails if `es.json` or `ca.json` have different keys from `en.json`.
 
 ## Stack and conventions
 
 - Next.js 16.4.5 (App Router, `src/app/`), React 19.3, TypeScript 5.9 (strict), Tailwind CSS v4.
 - TypeScript stays on 5.9 for now: Next 16 declares `typescript@^5` and typescript-eslint supports `<6.1`. (indudex-api uses TypeScript 7 with oxlint instead.) Upgrade once both support 7.
-- **This Next.js version has breaking changes versus common training data.** Read the relevant guide in `node_modules/next/dist/docs/` (`01-app`, `02-pages`, `03-architecture`) before writing Next.js code, and heed deprecation notices. Example already in the repo: layouts and pages type props with the global `LayoutProps<"/[locale]">` / `PageProps<"/[locale]">` helpers instead of hand-written prop types. Another: `middleware.ts` is now `proxy.ts`. If `tsc` reports errors in `.next/types` or cannot find `LayoutProps`, use `npm run typecheck`, which regenerates the route types first.
+- **This Next.js version has breaking changes versus common training data.** Read the relevant guide in `node_modules/next/dist/docs/` (`01-app`, `02-pages`, `03-architecture`) before writing Next.js code, and heed deprecation notices. Example already in the repo: layouts and pages type props with the global `LayoutProps<"/[locale]">` / `PageProps<"/[locale]">` helpers instead of hand-written prop types. Another: `middleware.ts` is now `proxy.ts`. If `tsc` reports errors in `.next/types` or cannot find `LayoutProps`, use `pnpm typecheck`, which regenerates the route types first.
 - Path alias: `@/*` → `./src/*`.
 - Tailwind v4 is wired through Turbopack in `next.config.ts` (`turbopack.rules` runs `@tailwindcss/turbopack` on `*.css`), not via a PostCSS config. Theme tokens live in `src/app/globals.css` (`@theme inline`, CSS variables `--background`/`--foreground` with a `prefers-color-scheme` dark override).
 - Fonts: the legacy's Barlow (text, `font-body`/`font-sans`), Barlow Condensed (brand and capitals, `font-head`/`font-heading`) and Archivo (titles and counts, `font-wide`, with `stretch-display`/`stretch-figure`), loaded with `next/font/google` in `src/app/fonts.ts` (downloaded at build, served by the site: no request to Google) and put on `<html>` by `src/app/[locale]/layout.tsx`.

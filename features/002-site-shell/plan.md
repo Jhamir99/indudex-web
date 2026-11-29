@@ -73,7 +73,7 @@ e2e/site-shell.spec.ts                  # FR-1 to FR-7 on mobile, tablet, deskto
 
 ## 7. Documentation updates
 
-- `CLAUDE.md`: shadcn (`components.json`, `npx shadcn@latest add <component>`, components in `src/shared/ui`), fonts (Archivo; Geist gone), theme (next-themes), tokens.
+- `CLAUDE.md`: shadcn (`components.json`, `pnpm dlx shadcn@latest add <component>`, components in `src/shared/ui`), fonts (Archivo; Geist gone), theme (next-themes), tokens.
 - `MEMORY.md`: state, the decisions of section 8, the libraries.
 - `features/README.md`: 002 done.
 

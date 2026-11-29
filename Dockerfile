@@ -4,23 +4,26 @@
 # standalone, next-intl's /cat -> /ca rewrite is re-run as an external request
 # when the Host is a real domain, and /cat ends up redirected to /en/ca.
 
-FROM node:26-alpine AS build
+# Node 25+ no longer bundles corepack, so pnpm is installed with npm, pinned to
+# the "packageManager" version in package.json.
+FROM node:26-alpine AS base
+RUN npm install -g pnpm@12.18.0
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+
+FROM base AS build
+RUN pnpm install --frozen-lockfile
 COPY . .
 # NEXT_PUBLIC_* values are inlined into the browser bundle at build time,
 # so the API URL must be passed as a build argument, not at runtime.
 ARG NEXT_PUBLIC_API_URL=http://localhost:4000
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN npm run build
+RUN pnpm build
 
-FROM node:26-alpine AS prod-deps
-WORKDIR /app
-COPY package.json package-lock.json ./
+FROM base AS prod-deps
 # --ignore-scripts skips "prepare" (husky), which is a dev-only tool.
-RUN npm ci --omit=dev --ignore-scripts
+RUN pnpm install --frozen-lockfile --prod --ignore-scripts
 
 FROM node:26-alpine AS run
 WORKDIR /app
@@ -32,4 +35,4 @@ COPY --from=build --chown=node:node /app/.next ./.next
 COPY --from=build --chown=node:node /app/public ./public
 USER node
 EXPOSE 3000
-CMD ["npx", "next", "start", "-H", "0.0.0.0", "-p", "3000"]
+CMD ["node_modules/.bin/next", "start", "-H", "0.0.0.0", "-p", "3000"]

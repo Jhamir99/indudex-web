@@ -1,0 +1,10 @@
+# Packages allowed to run install scripts. next-intl brings these two for its
+# message extraction, which this repo does not use; both ship prebuilt
+# binaries, so their scripts are not needed.
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+# Too new for pnpm's minimum release age when it was installed (2026-11-29);
+# drop this line once lucide-react has a release older than that age.
+minimumReleaseAgeExclude:
+  - lucide-react@1.84.0

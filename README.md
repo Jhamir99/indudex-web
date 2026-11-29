@@ -17,19 +17,19 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, next-intl, openap
 Requires Node 26 (see `.nvmrc`) and, for real data, [indudex-api](https://github.com/Jhamir99/indudex-api) running on port 4000.
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env.local   # NEXT_PUBLIC_API_URL, defaults to http://localhost:4000
-npm run dev                  # http://localhost:3000
+pnpm dev                  # http://localhost:3000
 ```
 
-| Command                           | What it does                                         |
-| --------------------------------- | ---------------------------------------------------- |
-| `npm run build` / `npm run start` | Production build and server                          |
-| `npm run lint` / `npm run format` | ESLint / Prettier                                    |
-| `npm run typecheck`               | Route types + `tsc`                                  |
-| `npm run test:run`                | Unit tests (Vitest)                                  |
-| `npm run test:e2e`                | End-to-end tests on mobile, tablet and desktop sizes |
-| `npm run api:types`               | Regenerate the API types from the running API's spec |
+| Command                     | What it does                                         |
+| --------------------------- | ---------------------------------------------------- |
+| `pnpm build` / `pnpm start` | Production build and server                          |
+| `pnpm lint` / `pnpm format` | ESLint / Prettier                                    |
+| `pnpm typecheck`            | Route types + `tsc`                                  |
+| `ppnpm test:run`            | Unit tests (Vitest)                                  |
+| `ppnpm test:e2e`            | End-to-end tests on mobile, tablet and desktop sizes |
+| `pnpm api:types`            | Regenerate the API types from the running API's spec |
 
 A pre-commit hook lints and formats staged files, and CI runs all checks on every push and pull request.
 
