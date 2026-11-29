@@ -2,6 +2,7 @@ import { use } from "react";
 import type { Locale } from "next-intl";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { PageHead, TextColumn } from "@/shared/page/page-head";
 
 export default function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = use(params);
@@ -10,11 +11,9 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
   const t = useTranslations("HomePage");
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-4 px-4 py-16 sm:px-8">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-        {t("title")}
-      </h1>
-      <p className="text-lg text-muted-foreground">{t("description")}</p>
-    </main>
+    // A placeholder until 008-home builds the first page.
+    <TextColumn>
+      <PageHead title={t("title")} lead={t("description")} />
+    </TextColumn>
   );
 }

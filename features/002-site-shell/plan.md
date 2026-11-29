@@ -41,6 +41,8 @@ src/app/[locale]/[...rest]/page.tsx     # unknown paths under a locale call notF
 src/app/[locale]/page.tsx               # placeholder home restyled with the tokens (its content is 008's)
 src/features/site-shell/
   site-header.tsx                       # skip link, brand, nav links, language menu, theme button (FR-1, FR-2, FR-5)
+  skip-link.tsx                       # client: moves the focus to <main> without touching the `#` (the plate) (FR-5)
+  main-id.ts                          # the id of <main>, read by the layout (server) and the skip link (client)
   logo.tsx                              # the 135° I, two tones from the tokens (FR-1, FR-8)
   nav-link.tsx                          # client: marks the current page (aria-current) (FR-2)
   nav-items.ts                          # the menu's page links: empty now; 009 and 010 add theirs

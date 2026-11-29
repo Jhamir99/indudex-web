@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { SiteHeader } from "@/features/site-shell/site-header";
+import { MAIN_ID } from "@/features/site-shell/main-id";
 import { ThemeProvider } from "@/features/site-shell/theme-provider";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "../fonts";
@@ -43,7 +45,18 @@ export default async function LocaleLayout({
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            {/* The frame of every page: the menu and the wide pages up to
+                1200 px, with 20 px margins on phones and 48 px from 768 px,
+                so the brand and the menu stay put from page to page. */}
+            <div className="mx-auto w-full max-w-page px-5 pb-10 md:px-12 md:pb-14">
+              <SiteHeader />
+              {/* Focusable, so the skip link can move the focus here. */}
+              <main id={MAIN_ID} tabIndex={-1} className="outline-none">
+                {children}
+              </main>
+            </div>
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>
