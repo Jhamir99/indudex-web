@@ -6,5 +6,18 @@
   "HomePage": {
     "title": "Troba la teva propera feina d'enginyeria o tècnica a Europa",
     "description": "Cerca ofertes de feina públiques amb filtres creats a partir del teu perfil. El teu CV es llegeix al teu navegador i mai no es puja."
+  },
+  "SiteShell": {
+    "skipToContent": "Vés al contingut",
+    "siteMenu": "Lloc",
+    "language": "Idioma",
+    "darkMode": "Mode fosc",
+    "lightOrDark": "Clar o fosc"
+  },
+  "NotFound": {
+    "title": "No trobada · Indudex",
+    "heading": "Aquesta pàgina no existeix.",
+    "back": "Tot és a la <link>primera pàgina</link>. Enganxa el teu codi a la seva barra de cerca per recuperar els teus filtres.",
+    "backToSearch": "Torna al cercador"
   }
 }

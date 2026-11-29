@@ -6,5 +6,18 @@
   "HomePage": {
     "title": "Encuentra tu próximo trabajo de ingeniería o técnico en Europa",
     "description": "Busca ofertas de empleo públicas con filtros creados a partir de tu perfil. Tu CV se lee en tu navegador y nunca se sube."
+  },
+  "SiteShell": {
+    "skipToContent": "Ir al contenido",
+    "siteMenu": "Sitio",
+    "language": "Idioma",
+    "darkMode": "Modo oscuro",
+    "lightOrDark": "Claro u oscuro"
+  },
+  "NotFound": {
+    "title": "No encontrada · Indudex",
+    "heading": "Esa página no existe.",
+    "back": "Todo está en la <link>primera página</link>. Pega tu código en su barra de búsqueda para recuperar tus filtros.",
+    "backToSearch": "Volver al buscador"
   }
 }

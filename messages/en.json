@@ -6,5 +6,18 @@
   "HomePage": {
     "title": "Find your next engineering or technical job in Europe",
     "description": "Search public job offers with filters built from your profile. Your CV is read in your browser and never uploaded."
+  },
+  "SiteShell": {
+    "skipToContent": "Skip to content",
+    "siteMenu": "Site",
+    "language": "Language",
+    "darkMode": "Dark mode",
+    "lightOrDark": "Light or dark"
+  },
+  "NotFound": {
+    "title": "Not found · Indudex",
+    "heading": "That page does not exist.",
+    "back": "Everything lives on the <link>first page</link>. Paste your code in its search bar to get your filters back.",
+    "backToSearch": "Back to search"
   }
 }
