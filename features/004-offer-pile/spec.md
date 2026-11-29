@@ -24,4 +24,4 @@ The browser downloads only the shards a profile names (by locale, occupation fam
 
 ## Open questions
 
-- [NEEDS CLARIFICATION] The matching engine: port to TypeScript in this repo, or the shared `indudex-matching` package (open decision in `AGENTS.md`).
+- Decided (owner, 2026-11-29): the matching engine is ported to TypeScript in this repo (`AGENTS.md`, "Decided").

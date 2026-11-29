@@ -85,4 +85,8 @@ These carry over unchanged from the legacy product. Do not weaken them without a
 
 Do not assume an answer to these; ask or leave a clear TODO.
 
-- **Matching engine** (legacy `app/lib/`: `codec`, `cv`, `query`, `search`, `gates`, `titles`, …): port to TypeScript inside this repo vs. extract into a package shared with the backend and Argus (the Telegram bot that originated the engine).
+- None at the moment.
+
+## Decided
+
+- **Matching engine** (legacy `app/lib/`: `codec`, `cv`, `query`, `search`, `gates`, `titles`, …): **ported to TypeScript inside this repo**, feature by feature (`003-plate`, `004-offer-pile`, `007-cv-reader`), not extracted into a shared package (owner, 2026-11-29). The processor in indudex-scrapper keeps its own copy of the title rules: when one side changes them, change the other the same way.
