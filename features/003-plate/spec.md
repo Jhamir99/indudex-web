@@ -38,7 +38,7 @@ _Acceptance:_ Every plate in the legacy's tests, and every plate of the set abov
 
 **FR-4 — A wrong plate is refused.**
 If a plate has a character changed, missing or added, or is not a plate at all, then the system shall refuse it and give no profile.
-_Acceptance:_ A changed last character, a missing character, junk and an empty string are refused; a plate longer than 4,000 characters is refused at once, without being read.
+_Acceptance:_ A changed character, a missing character, junk and an empty string are refused; a plate longer than 4,000 characters is refused at once, without being read. Letters added at the end are refused too, which the legacy did not always do (see the plan's decisions): the only plates refused here that the legacy read are ones with zero bytes added after their checksum.
 
 **FR-5 — Catalogue order.**
 The plate shall name catalogue entries (families, countries, languages, degrees, deal-breakers, occupations) by their position in the catalogues the processor publishes, which only ever grow at the end.
