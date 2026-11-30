@@ -48,7 +48,7 @@ src/features/site-shell/
   nav-items.ts                          # the menu's page links: empty now; 009 and 010 add theirs
   language-menu.tsx                     # client: shadcn DropdownMenu, flags, keeps the hash (FR-3)
   languages.ts                          # names, codes, flag files, alphabetical order; pure (FR-3)
-  use-location-hash.ts                  # client hook: the current `#…`, kept up to date (FR-3)
+  use-location-hash.ts                  # client hook: the current `#…`, kept up to date (FR-3); moved to src/shared/ by 003-plate T001
   theme-provider.tsx                    # client wrapper of next-themes (FR-4)
   theme-button.tsx                      # client: moon/sun, aria-pressed (FR-4)
   not-found-page.tsx                    # the 404 content (FR-7)

@@ -81,7 +81,7 @@ features/NNN-<feature>/    # spec.md, plan.md, tasks.md; features/README.md is t
 src/
   app/[locale]/        # routes only, one segment per locale; each route file imports its feature's page
   features/<feature>/  # one folder per feature, e.g. plate/, offer-pile/, filters/, results/, cv-reader/
-  shared/              # what two or more features use: ui/ (shadcn), lib/utils.ts (cn), page/ (TextColumn, PageTitle, PageHead)
+  shared/              # what two or more features use: ui/ (shadcn), lib/utils.ts (cn), page/ (TextColumn, PageTitle, PageHead), use-location-hash.ts (the part after `#`, kept up to date)
   lib/api/             # client.ts (openapi-fetch) + schema.d.ts (generated) — the only way to call indudex-api
   i18n/                # next-intl routing, navigation and request config
   proxy.ts             # next-intl locale middleware

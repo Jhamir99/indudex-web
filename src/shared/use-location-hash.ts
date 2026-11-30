@@ -10,7 +10,7 @@ function subscribe(onChange: () => void) {
 // The part of the address after `#` (with the `#`), kept up to date, and empty
 // while rendering on the server, which never sees it. Only changes that fire
 // `hashchange` are seen: whoever writes the hash with history.replaceState
-// (the plate, 003) must dispatch that event too.
+// (the plate's writePlate, 003) must dispatch that event too.
 export function useLocationHash(): string {
   return useSyncExternalStore(
     subscribe,

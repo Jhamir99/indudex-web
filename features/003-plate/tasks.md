@@ -8,7 +8,7 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name th
 
 ## Tasks
 
-- [ ] **T001 — Move `useLocationHash` to `src/shared`** · FR: FR-6 (enabler)
+- [x] **T001 — Move `useLocationHash` to `src/shared`** · FR: FR-6 (enabler)
       Done when: `src/shared/use-location-hash.ts` and its test live there, `language-menu.tsx` imports it from there, nothing is left under `src/features/site-shell` for it, and the site shell's unit and e2e tests still pass.
 - [ ] **T002 — Catalogue ids fixture** · FR: FR-5
       Done when: `src/features/plate/catalogue-ids.ts` declares `CatalogueIds`; `test-fixtures/catalogue-ids.json` holds indudex-scrapper's `catalogues/positions.json` lists (families, countries, languages, degrees, vetoes, occupations) with a header naming its source and date; a test checks each list starts with the legacy's `catalogue-order.json` lists (copied into the fixture's header as the reference prefix) and has no repeats.

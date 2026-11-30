@@ -13,7 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
 import { languageOf, languagesByName, type Language } from "./languages";
-import { useLocationHash } from "./use-location-hash";
+import { useLocationHash } from "@/shared/use-location-hash";
 
 function Flag({ language }: { language: Language }) {
   return (
