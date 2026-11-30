@@ -14,7 +14,7 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name th
       Done when: `src/features/plate/catalogue-ids.ts` declares `CatalogueIds`; `test-fixtures/catalogue-ids.json` holds indudex-scrapper's `catalogues/positions.json` lists (families, countries, languages, degrees, vetoes, occupations) with a header naming its source and date; a test checks each list starts with the legacy's `catalogue-order.json` lists (copied into the fixture's header as the reference prefix) and has no repeats.
 - [x] **T003 — Bytes: base64url, CRC-16, writer and reader** · FR: FR-2, FR-4 (split into `format/` on 2026-11-30)
       Done when: `bytes.ts` ports the legacy's `toBase64url`, `fromBase64url` (strict), `crc16`, `Writer` and `Reader` as `ByteWriter`/`ByteReader`; `bytes.test.ts` passes for the cases of plan section 6 (round trip, strict last character, `"123456789"` → `0x29B1`, varint edges, word cut between characters).
-- [ ] **T004 — Profile and its normalising rules** · FR: FR-1
+- [x] **T004 — Profile and its normalising rules** · FR: FR-1
       Done when: `profile.ts` ports `Profile`, its value lists, `normaliseProfile`, `isEmptyProfile` and `familyOfSpecialty`; `profile.test.ts` covers every rule of FR-1 and the spec's edge cases about towns and words.
 - [ ] **T005 — Encoder** · FR: FR-2, FR-5 · Depends: T002, T003, T004
       Done when: `encodePlate` writes version 6 as the legacy (optional trailing flags only when set; unknown ids left out); tests show an empty profile's plate is at most 39 characters, a typical one under 150, and the fullest under 4,000.
