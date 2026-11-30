@@ -1,10 +1,10 @@
 import { useTranslations } from "next-intl";
-import { Brand } from "./brand";
-import { LanguageMenu } from "./language-menu";
+import { Brand } from "../brand/brand";
+import { LanguageMenu } from "../language-menu/language-menu";
 import { NavLink } from "./nav-link";
 import { navItems } from "./nav-items";
 import { SkipLink } from "./skip-link";
-import { ThemeButton } from "./theme-button";
+import { ThemeButton } from "../theme/theme-button";
 
 // The menu every page carries. It fits one line from 320 px wide: the logo
 // hides under 360 px and the gaps narrow under 375 px. The language pill and

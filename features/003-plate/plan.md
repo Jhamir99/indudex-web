@@ -33,7 +33,7 @@ scripts/
 docs/plate-format.md       # the format at version 6 and its history (the legacy's CODEC.md, brought up to date)
 ```
 
-Nothing here imports from another feature. `src/features/site-shell/language-menu.tsx` imports `useLocationHash` from its new place.
+Nothing here imports from another feature. `src/features/site-shell/language-menu/language-menu.tsx` imports `useLocationHash` from its new place.
 
 ## 4. Contracts
 

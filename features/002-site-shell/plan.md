@@ -39,19 +39,23 @@ src/app/[locale]/layout.tsx             # fonts, ThemeProvider, SiteHeader, <mai
 src/app/[locale]/not-found.tsx          # renders the feature's NotFoundPage (FR-7)
 src/app/[locale]/[...rest]/page.tsx     # unknown paths under a locale call notFound() (FR-7)
 src/app/[locale]/page.tsx               # placeholder home restyled with the tokens (its content is 008's)
-src/features/site-shell/
-  site-header.tsx                       # skip link, brand, nav links, language menu, theme button (FR-1, FR-2, FR-5)
-  skip-link.tsx                       # client: moves the focus to <main> without touching the `#` (the plate) (FR-5)
-  main-id.ts                          # the id of <main>, read by the layout (server) and the skip link (client)
-  logo.tsx                              # the 135° I, two tones from the tokens (FR-1, FR-8)
-  nav-link.tsx                          # client: marks the current page (aria-current) (FR-2)
-  nav-items.ts                          # the menu's page links: empty now; 009 and 010 add theirs
-  language-menu.tsx                     # client: shadcn DropdownMenu, flags, keeps the hash (FR-3)
-  languages.ts                          # names, codes, flag files, alphabetical order; pure (FR-3)
-  use-location-hash.ts                  # client hook: the current `#…`, kept up to date (FR-3); moved to src/shared/ by 003-plate T001
-  theme-provider.tsx                    # client wrapper of next-themes (FR-4)
-  theme-button.tsx                      # client: moon/sun, aria-pressed (FR-4)
+src/features/site-shell/                # grouped into subfolders on 2026-11-30 (folder-size rule in AGENTS.md)
+  header/
+    site-header.tsx                     # skip link, brand, nav links, language menu, theme button (FR-1, FR-2, FR-5)
+    skip-link.tsx                       # client: moves the focus to <main> without touching the `#` (the plate) (FR-5)
+    main-id.ts                          # the id of <main>, read by the layout (server) and the skip link (client)
+    nav-link.tsx                        # client: marks the current page (aria-current) (FR-2)
+    nav-items.ts                        # the menu's page links: empty now; 009 and 010 add theirs
+  brand/
+    brand.tsx, logo.tsx                 # the 135° I, two tones from the tokens, and the name (FR-1, FR-8)
+  language-menu/
+    language-menu.tsx                   # client: shadcn DropdownMenu, flags, keeps the hash (FR-3)
+    languages.ts                        # names, codes, flag files, alphabetical order; pure (FR-3)
+  theme/
+    theme-provider.tsx                  # client wrapper of next-themes (FR-4)
+    theme-button.tsx                    # client: moon/sun, aria-pressed (FR-4)
   not-found-page.tsx                    # the 404 content (FR-7)
+src/shared/use-location-hash.ts         # client hook: the current `#…`, kept up to date (FR-3); moved here by 003-plate T001
 src/shared/ui/                          # shadcn components: button.tsx, dropdown-menu.tsx (edited freely: they are our code)
 src/shared/lib/utils.ts                 # cn()
 src/shared/page/page-head.tsx           # TextColumn, PageTitle, PageHead for every feature's pages (FR-6)

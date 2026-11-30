@@ -49,7 +49,7 @@ Testing setup:
 - `playwright.config.ts`: three projects (`mobile` Pixel 7, `tablet` iPad Mini, `desktop`), all on Chromium, so only Chromium is installed (`pnpm exec playwright install chromium`). The web server is a production build on port 3100; locally it reuses one already running there.
 - `src/i18n/messages.test.ts` fails if `es.json` or `ca.json` have different keys from `en.json`, or a translation drops or renames a rich-text tag (`<link>`) or placeholder (`{name}`) of its English message.
 - e2e tests check accessibility with `@axe-core/playwright` (WCAG 2.2 AA) in light and dark (`e2e/site-shell.spec.ts`). `msw` + `openapi-msw` are installed for mocking the API from `003` on.
-- A client component that reads something only the browser knows (a stored choice, `localStorage`, the hash) must not render it before hydration ends, or React keeps the server's attributes: see `hydrated` in `src/features/site-shell/theme-button.tsx`.
+- A client component that reads something only the browser knows (a stored choice, `localStorage`, the hash) must not render it before hydration ends, or React keeps the server's attributes: see `hydrated` in `src/features/site-shell/theme/theme-button.tsx`.
 
 ## Stack and conventions
 
@@ -68,7 +68,7 @@ Testing setup:
   - Check next-intl's docs for the installed version before changing this setup.
 - Deploy: self-hosted, `Dockerfile` runs `next start` with production dependencies only. **Do not switch to `output: "standalone"`**: its server re-runs next-intl's `/cat` → `/ca` rewrite as an external request when the Host is a real domain, and `/cat` redirects to `/en/ca` (verified with Next 16.4.5). `NEXT_PUBLIC_API_URL` is a build argument because it is inlined into the bundle. API + web together: `docker-compose.yml` in indudex-api.
 - UI components: **shadcn/ui** (style `base-nova`, on **Base UI**). `components.json` points its aliases at `src/shared`, so `pnpm dlx shadcn@latest add <component>` writes to `src/shared/ui/`; the components are our code (edit freely; `DropdownMenuLinkItem` was added by us). They import `cn` from the `cn` package (shadcn's own, replacing `clsx` + `tailwind-merge`); `src/shared/lib/utils.ts` re-exports it. Icons: `lucide-react`.
-- Theme: `next-themes` (`src/features/site-shell/theme-provider.tsx`) puts `light`/`dark` on `<html>` before the first paint and keeps the visitor's choice in `localStorage`; `<html>` has `suppressHydrationWarning` for it.
+- Theme: `next-themes` (`src/features/site-shell/theme/theme-provider.tsx`) puts `light`/`dark` on `<html>` before the first paint and keeps the visitor's choice in `localStorage`; `<html>` has `suppressHydrationWarning` for it.
 - Not found: `src/app/[locale]/[...rest]/page.tsx` calls `notFound()` and `src/app/[locale]/not-found.tsx` shows the 404 in the prefix's language. With Next 16.4.5 the server answers 404 with an empty error shell and the browser renders the page (also in a bare Next app; details and the setups tried in `features/002-site-shell/plan.md`). A not-found under `[locale]` cannot export metadata: its `<title>` is rendered by React.
 - `AGENTS.md` has a block managed by `next dev` between `nextjs-agent-rules` markers; edit only outside it, and commit it rather than deleting it.
 
