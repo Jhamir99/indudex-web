@@ -41,7 +41,7 @@ Tooling:
 - **Package manager: pnpm only**, pinned with `packageManager` in `package.json` (as in indudex-scrapper). Never run `npm install`: it would write a `package-lock.json` next to `pnpm-lock.yaml`. `pnpm-workspace.yaml` lists which dependencies may run install scripts (`allowBuilds`). In the strict pnpm layout next-intl cannot import `next/navigation` under Vitest, so `vitest.config.mts` inlines it (`server.deps.inline`).
 - **Prettier** with default options plus `prettier-plugin-tailwindcss` (sorts Tailwind classes). `eslint-config-prettier` turns off ESLint rules that conflict with it; keep it last in `eslint.config.mjs`.
 - **Pre-commit hook** (husky + lint-staged, config in `package.json`): ESLint and Prettier on staged files. Never bypass it with `--no-verify`.
-- **CI** (`.github/workflows/ci.yml`): lint, format check, typecheck and unit tests, plus a separate Playwright job (report uploaded as an artifact when it fails). Node version from `.nvmrc`.
+- **CI** (`.github/workflows/ci.yml`): lint, format check, typecheck and unit tests; a separate Playwright job (report uploaded as an artifact when it fails); and a job that builds the Docker image without pushing it. Node version from `.nvmrc`.
 
 Testing setup:
 

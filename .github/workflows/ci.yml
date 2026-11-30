@@ -43,3 +43,11 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Built, not pushed: the image the server runs must keep building.
+      - run: docker build --build-arg NEXT_PUBLIC_API_URL=https://api.example.invalid -t indudex-web:ci .
