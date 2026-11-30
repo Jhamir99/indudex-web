@@ -1,3 +1,5 @@
+// Loads a locale's messages on the server; never part of the browser's bundle.
+import "server-only";
 import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
 import { routing } from "./routing";
