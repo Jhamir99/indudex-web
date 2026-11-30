@@ -22,7 +22,7 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name th
       Done when: `decodePlate` reads versions 2 to 6 with the legacy's branches and throws `PlateError` with `wrong`, `too-short`, `earlier-version` or `newer-version`; tests cover round trips, the refusals of FR-4 (changed, missing, added character; junk; empty; a 5 MB plate refused in under 100 ms), positions past the catalogue ignored, and the legacy's hand-written plates of versions 2 to 5 from `test/codec.test.mjs`.
 - [x] **T007 — Golden plates from the legacy's encoder** · FR: FR-2, FR-3 · Depends: T006
       Done when: `scripts/legacy-plates.mts <legacy checkout>` writes `test-fixtures/legacy-plates.json` (profiles touching every field and boundary, each with the plate the legacy made, plus the legacy's hand-written v2-v5 plates), the fixture is committed with the legacy commit it came from, and a test decodes every plate to its profile and encodes every profile to its plate.
-- [ ] **T008 — The plate in the address** · FR: FR-6 · Depends: T001
+- [x] **T008 — The plate in the address** · FR: FR-6 · Depends: T001
       Done when: `plateFromHash`, `hashWithPlate` and `writePlate` (replaceState + `hashchange`) and the `usePlate` hook exist; tests cover `#p=…`, other parts kept, `p` removed for an empty plate, no history entry, and the hook updating after `writePlate`.
 - [ ] **T009 — A pasted plate** · FR: FR-7 · Depends: T003
       Done when: `isPlate` and `plateFromPasted` recognise a plate alone, with `p=` and with `#p=`, and not ordinary words; tested.

@@ -26,9 +26,10 @@ src/features/plate/
   test-support.ts          # refusal(): the reason a call is refused with, for the tests
   codec.ts                 # encodePlate, decodePlate, MAX_PLATE_CHARS (FR-2 to FR-5)
   catalogue-ids.ts         # CatalogueIds: the ids of each positional catalogue in order (FR-5)
-  plate-in-address.ts      # plateFromHash, hashWithPlate (pure), writePlate (replaceState + hashchange) (FR-6)
-  use-plate.ts             # client hook: the plate in the address, kept up to date (FR-6)
-  pasted-plate.ts          # isPlate, plateFromPasted (FR-7)
+  address/                 # the plate in the page's address (grouped on 2026-11-30, folder-size rule)
+    plate-in-address.ts    # plateFromHash, hashWithPlate (pure), writePlate (replaceState + hashchange) (FR-6)
+    use-plate.ts           # client hook: the plate in the address, kept up to date (FR-6)
+    pasted-plate.ts        # isPlate, plateFromPasted (FR-7)
   *.test.ts                # next to each module
   test-fixtures/
     catalogue-ids.json     # the catalogues' ids in order, copied from indudex-scrapper's catalogues/positions.json (FR-5)
