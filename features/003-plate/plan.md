@@ -17,6 +17,7 @@ Implements `spec.md` (FR-1 to FR-7). Status: approved on 2026-11-29, with the de
 src/features/plate/
   profile.ts               # Profile and its value lists (levels, years steps, posted steps, modes, distances), normaliseProfile, isEmptyProfile, familyOfSpecialty (FR-1)
   bytes.ts                 # strict base64url, CRC-16/CCITT-FALSE, ByteWriter, ByteReader (FR-2, FR-4)
+  plate-error.ts           # PlateError and its reasons (wrong, too-short, earlier-version, newer-version), thrown by bytes.ts and codec.ts
   codec.ts                 # encodePlate, decodePlate, PlateError with its reason, MAX_PLATE_CHARS, PLATE_VERSION (FR-2 to FR-5)
   catalogue-ids.ts         # CatalogueIds: the ids of each positional catalogue in order (FR-5)
   plate-in-address.ts      # plateFromHash, hashWithPlate (pure), writePlate (replaceState + hashchange) (FR-6)

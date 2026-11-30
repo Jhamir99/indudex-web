@@ -12,7 +12,7 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name th
       Done when: `src/shared/use-location-hash.ts` and its test live there, `language-menu.tsx` imports it from there, nothing is left under `src/features/site-shell` for it, and the site shell's unit and e2e tests still pass.
 - [x] **T002 — Catalogue ids fixture** · FR: FR-5
       Done when: `src/features/plate/catalogue-ids.ts` declares `CatalogueIds`; `test-fixtures/catalogue-ids.json` holds indudex-scrapper's `catalogues/positions.json` lists (families, countries, languages, degrees, vetoes, occupations) with a header naming its source and date; a test checks each list starts with the legacy's `catalogue-order.json` lists (copied into the fixture's header as the reference prefix) and has no repeats.
-- [ ] **T003 — Bytes: base64url, CRC-16, writer and reader** · FR: FR-2, FR-4
+- [x] **T003 — Bytes: base64url, CRC-16, writer and reader** · FR: FR-2, FR-4
       Done when: `bytes.ts` ports the legacy's `toBase64url`, `fromBase64url` (strict), `crc16`, `Writer` and `Reader` as `ByteWriter`/`ByteReader`; `bytes.test.ts` passes for the cases of plan section 6 (round trip, strict last character, `"123456789"` → `0x29B1`, varint edges, word cut between characters).
 - [ ] **T004 — Profile and its normalising rules** · FR: FR-1
       Done when: `profile.ts` ports `Profile`, its value lists, `normaliseProfile`, `isEmptyProfile` and `familyOfSpecialty`; `profile.test.ts` covers every rule of FR-1 and the spec's edge cases about towns and words.
