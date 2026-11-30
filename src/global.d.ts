@@ -1,5 +1,5 @@
 import type { routing } from "@/i18n/routing";
-import type messages from "../messages/en.json";
+import type messages from "@messages/en.json";
 
 // Type-safe locales and message keys: en.json is the source of truth.
 declare module "next-intl" {

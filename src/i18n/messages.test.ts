@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import en from "../../messages/en.json";
-import es from "../../messages/es.json";
-import ca from "../../messages/ca.json";
+import en from "@messages/en.json";
+import es from "@messages/es.json";
+import ca from "@messages/ca.json";
 
 // Every message by its dotted key.
 function entriesOf(messages: object, prefix = ""): [string, string][] {

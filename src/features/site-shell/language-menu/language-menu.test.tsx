@@ -2,7 +2,7 @@ import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import messages from "../../../../messages/es.json";
+import messages from "@messages/es.json";
 import { LanguageMenu } from "./language-menu";
 
 // No App Router in jsdom: the page being read is /es/some-page.
