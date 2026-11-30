@@ -66,7 +66,7 @@ Names: `plate` here, where the legacy said `code` or `profile code`. The byte fo
 
 - `bytes.test.ts`: base64url round trip; strict last character (a changed last character is refused); CRC-16 of a known vector (`"123456789"` → `0x29B1`); varints at 0, 127, 128 and 2^28-1; a cut word keeps whole characters.
 - `profile.test.ts`: the normalising rules of FR-1 and the edge cases of the spec (town without a name, off the globe; more than 8 words; out-of-range values).
-- `codec.test.ts`: every fixture plate decodes to its profile and every fixture profile encodes to its plate; version 1 and a newer version refused with their reasons; a missing, changed and added character refused; junk and empty refused; 5 MB refused in under 100 ms; unknown ids left out; positions past the catalogue ignored; the sizes of the NFR.
+- `encode.test.ts` and `decode.test.ts` (both over `codec.ts`): every fixture plate decodes to its profile and every fixture profile encodes to its plate; version 1 and a newer version refused with their reasons; a missing, changed and added character refused; junk and empty refused; 5 MB refused in under 100 ms; unknown ids left out; positions past the catalogue ignored; the sizes of the NFR.
 - `plate-in-address.test.ts`, `use-plate.test.tsx`, `pasted-plate.test.ts`: FR-6 and FR-7, including `hashchange` after `writePlate`.
 - `catalogue-ids` order test (FR-5).
 - e2e (`e2e/plate.spec.ts`): a page opened with `#p=<plate>&q=x`, switched to another language with the language menu, keeps both (the plate is not decoded on a page yet: that is `004`/`005`).

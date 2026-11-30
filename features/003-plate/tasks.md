@@ -16,7 +16,7 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name th
       Done when: `bytes.ts` ports the legacy's `toBase64url`, `fromBase64url` (strict), `crc16`, `Writer` and `Reader` as `ByteWriter`/`ByteReader`; `bytes.test.ts` passes for the cases of plan section 6 (round trip, strict last character, `"123456789"` → `0x29B1`, varint edges, word cut between characters).
 - [x] **T004 — Profile and its normalising rules** · FR: FR-1
       Done when: `profile.ts` ports `Profile`, its value lists, `normaliseProfile`, `isEmptyProfile` and `familyOfSpecialty`; `profile.test.ts` covers every rule of FR-1 and the spec's edge cases about towns and words.
-- [ ] **T005 — Encoder** · FR: FR-2, FR-5 · Depends: T002, T003, T004
+- [x] **T005 — Encoder** · FR: FR-2, FR-5 · Depends: T002, T003, T004
       Done when: `encodePlate` writes version 6 as the legacy (optional trailing flags only when set; unknown ids left out); tests show an empty profile's plate is at most 39 characters, a typical one under 150, and the fullest under 4,000.
 - [ ] **T006 — Decoder** · FR: FR-3, FR-4, FR-5 · Depends: T005
       Done when: `decodePlate` reads versions 2 to 6 with the legacy's branches and throws `PlateError` with `wrong`, `too-short`, `earlier-version` or `newer-version`; tests cover round trips, the refusals of FR-4 (changed, missing, added character; junk; empty; a 5 MB plate refused in under 100 ms), positions past the catalogue ignored, and the legacy's hand-written plates of versions 2 to 5 from `test/codec.test.mjs`.
