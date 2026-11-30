@@ -51,7 +51,7 @@ Nothing here imports from another feature. `src/features/site-shell/language-men
 - `CatalogueIds = { families, countries, languages, degrees, vetoes, occupations }`, each the ids in catalogue order. `004-offer-pile` will build it from the catalogues the API serves; here it comes from the fixture (FR-5).
 - `plateFromHash(hash): string` (empty when there is none), `hashWithPlate(hash, plate): string` (other parts kept; `p` removed when the plate is empty), `writePlate(plate)` (FR-6).
 - `usePlate(): string` (FR-6).
-- `isPlate(text)`, `plateFromPasted(text)` (FR-7).
+- `isPlate(text)`, `plateFromPasted(text)` (FR-7): a text is a plate when its base64url and checksum check out (`checkedBody` in `codec.ts`, shared with `decodePlate`; no catalogue needed), not by its shape as the legacy's test (8 or more base64url letters, which took "engineering" for a plate).
 
 Names: `plate` here, where the legacy said `code` or `profile code`. The byte format, the version numbers and every rule are the legacy's.
 

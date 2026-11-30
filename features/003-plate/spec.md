@@ -50,7 +50,7 @@ _Acceptance:_ `#p=<plate>` gives the plate; writing a new plate keeps any other 
 
 **FR-7 — A pasted plate.**
 When a visitor pastes text, the system shall tell whether it is a plate, also when it comes with `#p=` or `p=` in front.
-_Acceptance:_ A plate alone, `p=<plate>` and `#p=<plate>` are recognised; ordinary words are not.
+_Acceptance:_ A plate alone, `p=<plate>`, `#p=<plate>`, the part after `#` with other parts and a whole address copied from the bar are recognised; ordinary words are not, including words of base64url letters such as "engineering", which the legacy's test took for plates.
 
 ## 5. Non-functional requirements
 

@@ -136,10 +136,10 @@ function readWords(reader: ByteReader): string[] {
   return words;
 }
 
-// A plate of version 2 to 6 back to the profile the legacy reads for it; a
-// plate that does not check out, or of a version this site cannot read, is
-// refused with a PlateError.
-export function decodePlate(plate: string, ids: CatalogueIds): Profile {
+// A plate's bytes without its checksum, once the checksum and the base64url
+// check out; refused otherwise. Needs no catalogue, so it also tells whether
+// a pasted text is a plate at all.
+export function checkedBody(plate: string): Uint8Array {
   if (plate.length > MAX_PLATE_CHARS) throw new PlateError("wrong");
   const bytes = fromBase64url(plate);
   if (bytes.length < 4) throw new PlateError("too-short");
@@ -147,8 +147,14 @@ export function decodePlate(plate: string, ids: CatalogueIds): Profile {
   const body = bytes.slice(0, bytes.length - 2);
   const given = (bytes[bytes.length - 2] << 8) | bytes[bytes.length - 1];
   if (crc16(body) !== given) throw new PlateError("wrong");
+  return body;
+}
 
-  const reader = new ByteReader(body);
+// A plate of version 2 to 6 back to the profile the legacy reads for it; a
+// plate that does not check out, or of a version this site cannot read, is
+// refused with a PlateError.
+export function decodePlate(plate: string, ids: CatalogueIds): Profile {
+  const reader = new ByteReader(checkedBody(plate));
   const version = reader.byte();
   // Version 1 named 19 hand-made families that no longer exist.
   if (version < 2) throw new PlateError("earlier-version");

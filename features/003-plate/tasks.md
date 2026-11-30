@@ -24,7 +24,7 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name th
       Done when: `scripts/legacy-plates.mts <legacy checkout>` writes `test-fixtures/legacy-plates.json` (profiles touching every field and boundary, each with the plate the legacy made, plus the legacy's hand-written v2-v5 plates), the fixture is committed with the legacy commit it came from, and a test decodes every plate to its profile and encodes every profile to its plate.
 - [x] **T008 — The plate in the address** · FR: FR-6 · Depends: T001
       Done when: `plateFromHash`, `hashWithPlate` and `writePlate` (replaceState + `hashchange`) and the `usePlate` hook exist; tests cover `#p=…`, other parts kept, `p` removed for an empty plate, no history entry, and the hook updating after `writePlate`.
-- [ ] **T009 — A pasted plate** · FR: FR-7 · Depends: T003
+- [x] **T009 — A pasted plate** · FR: FR-7 · Depends: T003
       Done when: `isPlate` and `plateFromPasted` recognise a plate alone, with `p=` and with `#p=`, and not ordinary words; tested.
 - [ ] **T010 — The plate across languages, end to end** · FR: FR-6, NFR "same in every locale" · Depends: T008
       Done when: `e2e/plate.spec.ts` opens `/es#p=<a fixture plate>&q=x`, switches to Català with the language menu and finds the same `#p=…&q=x` under `/cat`, on mobile, tablet and desktop.
