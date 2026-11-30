@@ -45,7 +45,7 @@ Tooling:
 
 Testing setup:
 
-- `vitest.config.mts`: jsdom, `@/*` alias via `vite-tsconfig-paths`, setup in `vitest.setup.ts` (jest-dom matchers + Testing Library cleanup).
+- `vitest.config.mts`: jsdom, the tsconfig aliases (`@/*`, `@messages/*`) resolved by Vite itself (`resolve.tsconfigPaths`; the `vite-tsconfig-paths` plugin was dropped on 2026-11-30), setup in `vitest.setup.ts` (jest-dom matchers + Testing Library cleanup).
 - `playwright.config.ts`: three projects (`mobile` Pixel 7, `tablet` iPad Mini, `desktop`), all on Chromium, so only Chromium is installed (`pnpm exec playwright install chromium`). The web server is a production build on port 3100; locally it reuses one already running there.
 - `src/i18n/messages.test.ts` fails if `es.json` or `ca.json` have different keys from `en.json`, or a translation drops or renames a rich-text tag (`<link>`) or placeholder (`{name}`) of its English message.
 - e2e tests check accessibility with `@axe-core/playwright` (WCAG 2.2 AA) in light and dark (`e2e/site-shell.spec.ts`). `msw` + `openapi-msw` are installed for mocking the API from `003` on.
