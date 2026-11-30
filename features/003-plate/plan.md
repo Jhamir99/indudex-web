@@ -15,10 +15,16 @@ Implements `spec.md` (FR-1 to FR-7). Status: approved on 2026-11-29, with the de
 
 ```
 src/features/plate/
-  profile.ts               # Profile and its value lists (levels, years steps, posted steps, modes, distances), normaliseProfile, isEmptyProfile, familyOfSpecialty (FR-1)
-  bytes.ts                 # strict base64url, CRC-16/CCITT-FALSE, ByteWriter, ByteReader (FR-2, FR-4)
-  plate-error.ts           # PlateError and its reasons (wrong, too-short, earlier-version, newer-version), thrown by bytes.ts and codec.ts
-  codec.ts                 # encodePlate, decodePlate, PlateError with its reason, MAX_PLATE_CHARS, PLATE_VERSION (FR-2 to FR-5)
+  profile.ts               # Profile, PROFILE_VERSION and the value lists (levels, years steps, posted steps, modes, distances, word limits), normaliseProfile, isEmptyProfile, familyOfSpecialty (FR-1)
+  format/                  # the plate's bytes, ported byte for byte (FR-2, FR-4); split from one bytes.ts on 2026-11-30
+    base64url.ts           # strict base64url (spare bits zero; characters outside the alphabet skipped)
+    crc16.ts               # CRC-16/CCITT-FALSE
+    bitfield.ts            # where a catalogue position lives in a bitfield, shared by the writer and the reader
+    byte-writer.ts         # ByteWriter: bytes, varints, bitfields, words cut between characters, int16
+    byte-reader.ts         # ByteReader: the same, read back
+  plate-error.ts           # PlateError and its reasons (wrong, too-short, earlier-version, newer-version), thrown by format/ and codec.ts
+  test-support.ts          # refusal(): the reason a call is refused with, for the tests
+  codec.ts                 # encodePlate, decodePlate, MAX_PLATE_CHARS (FR-2 to FR-5)
   catalogue-ids.ts         # CatalogueIds: the ids of each positional catalogue in order (FR-5)
   plate-in-address.ts      # plateFromHash, hashWithPlate (pure), writePlate (replaceState + hashchange) (FR-6)
   use-plate.ts             # client hook: the plate in the address, kept up to date (FR-6)
@@ -78,4 +84,5 @@ Names: `plate` here, where the legacy said `code` or `profile code`. The byte fo
 - **Refusals as reasons, not sentences.** `decodePlate` throws a reason code; the visible message comes with the code row in `005-filters`, in the three languages.
 - **Golden plates from the legacy's own encoder**, generated once with a script kept in `scripts/` (it needs a local checkout of the legacy, given as an argument; the result is committed).
 - **`useLocationHash` moves to `src/shared/`**, as `AGENTS.md` asks when a second feature needs a piece.
+- **No library and no built-in for the bytes (2026-11-30):** `Uint8Array.toBase64`/`fromBase64` reached every engine only in September 2025 (Chrome 140; Safari 18.2, Firefox 133 earlier, MDN's compatibility data), so a phone that cannot update would read no plate; revisit when Baseline widely available (about March 2028). `@scure/base` would still need our cleaning and refusals to match the legacy, and `crc` would be a dependency for eight lines that must stay byte for byte; UTF-8 is already the built-in `TextEncoder`/`TextDecoder`.
 - **The format stays at version 6**, written byte for byte like the legacy's, so a plate made here also works on the legacy site while both are online.
