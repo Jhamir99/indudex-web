@@ -38,6 +38,7 @@ import {
   scopeCountries,
 } from "../words/query";
 import { offersNumbered, offersWithWords } from "../words/word-index";
+import { foldWhenIdle } from "../words/fold-when-idle";
 import { companyToken, isExpired } from "../words/words";
 
 // One search from the address to its result (FR-1 to FR-6, FR-14, FR-16; the legacy's useSearch.ts), outside React so
@@ -354,6 +355,8 @@ export function createOfferSearch({
     if (gone) throw gone;
     last = settle(offers, failed, false);
     set({ status: "done", result: last });
+    // Ready for the words the visitor may type next.
+    void foldWhenIdle(last.offers, countryName, current);
   }
 
   async function searchWords(

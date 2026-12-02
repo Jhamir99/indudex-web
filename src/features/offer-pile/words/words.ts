@@ -64,12 +64,13 @@ export function companyToken(name: string): string {
 // the words up.
 const folded = new WeakMap<object, string>();
 const tokens = new WeakMap<object, string>();
-export function matchesWords(
+
+// An offer's text and its country's name, folded, once per offer: the search folds a result's offers while the
+// browser is idle (foldWhenIdle), so the first key typed over a long list only looks the words up (offer pile T014).
+export function foldedText(
   offer: Searchable,
-  words: readonly string[],
   countryName: (cc: string) => string = () => "",
-): boolean {
-  if (!words.length) return true;
+): string {
   let text = folded.get(offer);
   if (text === undefined) {
     text = fold(
@@ -79,14 +80,24 @@ export function matchesWords(
     );
     folded.set(offer, text);
   }
+  return text;
+}
+export const isFolded = (offer: object): boolean => folded.has(offer);
+
+export function matchesWords(
+  offer: Searchable,
+  words: readonly string[],
+  countryName: (cc: string) => string = () => "",
+): boolean {
+  if (!words.length) return true;
+  const text = foldedText(offer, countryName);
   const tokenOf = () => {
     let token = tokens.get(offer);
     if (token === undefined) tokens.set(offer, (token = companyToken(offer.c)));
     return token;
   };
-  const haystack = text;
   return words.every((word) =>
-    word[0] === "@" ? tokenOf() === word : holdsWord(haystack, word),
+    word[0] === "@" ? tokenOf() === word : holdsWord(text, word),
   );
 }
 

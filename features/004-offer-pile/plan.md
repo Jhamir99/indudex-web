@@ -1,6 +1,6 @@
 # Plan: Offer pile
 
-Implements `spec.md` (FR-1 to FR-16). Status: approved (2026-12-02). A port of the legacy's search (`web/app/features/search/{usePile,useSearch,view,hash}.ts`, `app/lib/{shards,search,query,gates,word-index,distance,work-modes,contract,offer-text,name-key,areas,time}.ts` at `26dba50`) and of Argus v1.11.0's title filter (`server-bot/text.mjs`, `filters.mjs`), with the legacy's tests (`test/{gates,query,search,word-index}.test.mjs` and the shard cases of `builder.test.mjs`).
+Implements `spec.md` (FR-1 to FR-16). Status: done (2026-12-02). A port of the legacy's search (`web/app/features/search/{usePile,useSearch,view,hash}.ts`, `app/lib/{shards,search,query,gates,word-index,distance,work-modes,contract,offer-text,name-key,areas,time}.ts` at `26dba50`) and of Argus v1.11.0's title filter (`server-bot/text.mjs`, `filters.mjs`), with the legacy's tests (`test/{gates,query,search,word-index}.test.mjs` and the shard cases of `builder.test.mjs`).
 
 ## 1. Constitution and spec check
 

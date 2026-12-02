@@ -20,9 +20,12 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 
 **Next**
 
-- `indudex-api` (sibling repo, github.com/Jhamir99/indudex-api) serves the pile since 2026-12-02 (its `002-published-dataset`): `GET /pile` → `{ version, index }`, then `/pile/{version}/offers/{file}`, `/words/{file}`, `places.json`, `regions.json`, `today.json`, cached for good; 404 `no-such-version` means read `/pile` again. Its `003-catalogues` serves each version's seven catalogues at `/pile/{version}/catalogues/{file}` (`families.json`, `occupations.json`, `countries.json`, `languages.json`, `degrees.json`, `seniority.json`, `vetoes.json`; indudex.com's are in the same order); the sources and their credit are in `/pile`'s index. `004-offer-pile` spec drafted 2026-12-02 (the whole search engine, no screen, Argus's title filter copied into TypeScript, the address parts `q`, `r`, `a`, `all`, `co`, `dbg` read there). Plan and tasks drafted (14 tasks; T001 moves the plate to `src/shared/plate/`, since ESLint forbids a feature importing another's code). Next: approve them, then build (it builds `CatalogueIds` from the API's catalogues and decodes the plate), plan and build it. Legacy files from indudex.com may hold `cc: ""`, which the API's schema refuses (ours writes `zz`).
+- `indudex-api` (sibling repo, github.com/Jhamir99/indudex-api) serves the pile since 2026-12-02 (its `002-published-dataset`): `GET /pile` → `{ version, index }`, then `/pile/{version}/offers/{file}`, `/words/{file}`, `places.json`, `regions.json`, `today.json`, cached for good; 404 `no-such-version` means read `/pile` again. Its `003-catalogues` serves each version's seven catalogues at `/pile/{version}/catalogues/{file}` (`families.json`, `occupations.json`, `countries.json`, `languages.json`, `degrees.json`, `seniority.json`, `vetoes.json`; indudex.com's are in the same order); the sources and their credit are in `/pile`'s index. `004-offer-pile` done (2026-12-02): the whole search engine, no screen; held to the legacy's own answers over real indudex.com files (24,426 verdicts, their order, the files chosen, 30 queries: 0 different). Next: `005-filters` (the panel that writes `p`, `q`, `r`, `a`) or `006-results` (the list that reads `useOfferPile`), each with its spec first.
 
 ## Decisions
+
+- 2026-12-02 (owner, 004): the whole engine in 004 with no screen; Argus's title filter copied into TypeScript; `q`, `r`, `a`, `all`, `co`, `dbg` read with the legacy's names; a result's text folded in idle time, so the first word typed over a long list is as fast as the rest. Why: the screens of 005 and 006 build on one tested engine; the legacy's links keep working; typing over 20,000 offers took 250 ms on the first key on a slow phone.
+- 2026-12-02 (004): the plate moved to `src/shared/plate/` (the search, the filters and the CV reader all use it; ESLint forbids importing another feature's code).
 
 - 2026-12-02 (003): the plate decoder is stricter than the legacy's only on malformed plates (the extra flags byte must be `0x01` and last: zeros typed after a plate made the legacy read its checksum as flags), and a pasted text is a plate by its checksum, not its shape. No library or built-in for base64url (`Uint8Array.toBase64` reached every engine only in September 2025; revisit about March 2028). Why: details and measurements in `docs/plate-format.md` and the 003 plan.
 - 2026-11-30 (owner): folders of more than 12 files are grouped into subfolders (rule in `AGENTS.md`, also in indudex-scrapper's); the site shell was the first. With it: the feature boundaries checked by ESLint, security headers on every response, the Docker image built in CI, an `@messages/*` alias, `server-only` on `i18n/request.ts`. Why: a project that is easy to read and review, and checks for what the docs only said.
@@ -35,6 +38,9 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 - TypeScript stays on 5.9 until Next and typescript-eslint support 7.
 
 ## Mistakes to avoid
+
+- A check script piped into `tail` (`sh ci.sh | tail`) hides its failure and the commit goes through (the hook only lints and formats): run checks without a pipe.
+- openapi-fetch keeps the `fetch` of when the client was made: tests' msw is installed later, so `client.ts` looks it up at each call.
 
 - Use `pnpm typecheck`, not bare `tsc` (route types live in `.next`).
 - Never bypass the pre-commit hook with `--no-verify`.
