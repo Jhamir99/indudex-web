@@ -1,6 +1,6 @@
 # Plan: Plate
 
-Implements `spec.md` (FR-1 to FR-7). Status: approved on 2026-11-29, with the decisions of section 8. Nothing here is implemented yet.
+Implements `spec.md` (FR-1 to FR-7). Status: done (2026-12-02); approved on 2026-11-29, with the decisions of section 8. Nothing here is implemented yet.
 
 ## 1. Constitution and spec check
 

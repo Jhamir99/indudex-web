@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Frontend of Indudex (job portal for engineers and technicians in Europe), rewritten from the monolith [`JustJans/indudex`](https://github.com/JustJans/indudex). Built so far: i18n (`001-localization`), the site shell (`002-site-shell`: header, language menu, theme, page frame, 404) and a placeholder home page. Update this file as real architecture emerges.
+Frontend of Indudex (job portal for engineers and technicians in Europe), rewritten from the monolith [`JustJans/indudex`](https://github.com/JustJans/indudex). Built so far: i18n (`001-localization`), the site shell (`002-site-shell`: header, language menu, theme, page frame, 404), the plate (`003-plate`: the profile code, not shown on a page yet) and a placeholder home page. Update this file as real architecture emerges.
 
 ## Core conventions
 
@@ -70,12 +70,13 @@ Testing setup:
 - Deploy: self-hosted, `Dockerfile` runs `next start` with production dependencies only. **Do not switch to `output: "standalone"`**: its server re-runs next-intl's `/cat` → `/ca` rewrite as an external request when the Host is a real domain, and `/cat` redirects to `/en/ca` (verified with Next 16.4.5). `NEXT_PUBLIC_API_URL` is a build argument because it is inlined into the bundle. API + web together: `docker-compose.yml` in indudex-api.
 - UI components: **shadcn/ui** (style `base-nova`, on **Base UI**). `components.json` points its aliases at `src/shared`, so `pnpm dlx shadcn@latest add <component>` writes to `src/shared/ui/`; the components are our code (edit freely; `DropdownMenuLinkItem` was added by us). They import `cn` from the `cn` package (shadcn's own, replacing `clsx` + `tailwind-merge`); `src/shared/lib/utils.ts` re-exports it. Icons: `lucide-react`.
 - Theme: `next-themes` (`src/features/site-shell/theme/theme-provider.tsx`) puts `light`/`dark` on `<html>` before the first paint and keeps the visitor's choice in `localStorage`; `<html>` has `suppressHydrationWarning` for it.
+- The plate (`src/features/plate/`, format in `docs/plate-format.md`): `encodePlate`/`decodePlate` in `codec.ts` write and read the legacy's version 6 byte for byte (`format/`: base64url, CRC-16, byte writer and reader; `profile.ts`: the profile and its normalising rules); `address/`: the plate in the `p` part after `#` (`writePlate` uses `replaceState` and fires `hashchange`), `usePlate`, a pasted plate. The catalogue ids it names by position come from `004-offer-pile` (tests use `test-fixtures/catalogue-ids.json`). `test-fixtures/legacy-plates.json` holds plates made by the legacy's own code; regenerate it with `node scripts/legacy-plates.mts <checkout of JustJans/indudex>` when the format or the catalogues change (Prettier skips it).
 - Not found: `src/app/[locale]/[...rest]/page.tsx` calls `notFound()` and `src/app/[locale]/not-found.tsx` shows the 404 in the prefix's language. With Next 16.4.5 the server answers 404 with an empty error shell and the browser renders the page (also in a bare Next app; details and the setups tried in `features/002-site-shell/plan.md`). A not-found under `[locale]` cannot export metadata: its `<title>` is rendered by React.
 - `AGENTS.md` has a block managed by `next dev` between `nextjs-agent-rules` markers; edit only outside it, and commit it rather than deleting it.
 
 ## Intended structure
 
-Feature-first (rules in `AGENTS.md`, "Features"). Partly created (`src/features/site-shell`, `src/shared/{ui,lib,page}`) — adjust here when it changes:
+Feature-first (rules in `AGENTS.md`, "Features"). Partly created (`src/features/site-shell`, `src/features/plate`, `src/shared/{ui,lib,page}`) — adjust here when it changes:
 
 ```
 features/NNN-<feature>/    # spec.md, plan.md, tasks.md; features/README.md is the index

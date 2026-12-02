@@ -1,6 +1,6 @@
 # Spec: Plate
 
-Status: draft. Written on 2026-11-29 from the legacy's codec (version 6, `app/lib/codec.ts` at 9fba678), its tests and its hash handling, and the owner's decision to port the matching engine into this repo.
+Status: done (2026-12-02). Written on 2026-11-29 from the legacy's codec (version 6, `app/lib/codec.ts` at 9fba678), its tests and its hash handling, and the owner's decision to port the matching engine into this repo.
 
 ## 1. Context and goal
 

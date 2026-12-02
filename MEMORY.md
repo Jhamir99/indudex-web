@@ -1,6 +1,6 @@
 # MEMORY
 
-Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`. Last updated: 2026-11-30.
+Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`. Last updated: 2026-12-02.
 
 ## Current state
 
@@ -10,19 +10,21 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 - i18n with next-intl: `en`, `es`, `ca` (URL prefixes `/en`, `/es`, `/cat`), middleware in `src/proxy.ts`, messages in `messages/*.json` with a test that keeps the keys identical.
 - Typed API client `src/lib/api/client.ts` (openapi-fetch); types generated into `src/lib/api/schema.d.ts` (currently only `/health`). Base URL from `NEXT_PUBLIC_API_URL`.
 - Site shell (`002-site-shell`, done 2026-11-29): header (brand, language menu with flags keeping the `#`, theme button), skip link, 1200 px page frame, `src/shared/page` headings, 404 in the address's language; the legacy's look (colours on shadcn's tokens, Barlow, Barlow Condensed, Archivo).
+- Plate (`003-plate`, done 2026-12-02): the legacy's profile code at version 6, byte for byte (held to 267 plates made by the legacy's own code and its hand-written v2-v5 plates), in the address's `p` part; not decoded on a page yet. Format in `docs/plate-format.md`.
 - Placeholder home page (its content is `008-home`).
 - Tooling: Vitest + Testing Library, Playwright e2e on mobile/tablet/desktop with axe (`e2e/`), ESLint, Prettier, husky + lint-staged, GitHub Actions CI, Dependabot, Dockerfile, licence, README.
 
 **Not built yet**
 
-- Every feature from `003` on: plate codec, CV reading, client-side matching and filtering, offer list and detail, filters UI, source attribution, "last rebuilt" notice, real API data (the API has no data endpoints yet).
+- Every feature from `004` on: CV reading, client-side matching and filtering, offer list and detail, filters UI, source attribution, "last rebuilt" notice, real API data (the API has no data endpoints yet).
 
 **Next**
 
-- When the API exposes catalogue/shard endpoints, run `pnpm api:types`, then write the specs of `003-plate` and `004-offer-pile` with `/spec` and build them (plate codec with legacy-plate tests first). Order and status of every feature: `features/README.md`.
+- When the API exposes catalogue/shard endpoints, run `pnpm api:types`, then write the spec of `004-offer-pile` with `/spec` (it builds `CatalogueIds` from the API's catalogues and decodes the plate) and build it. Order and status of every feature: `features/README.md`.
 
 ## Decisions
 
+- 2026-12-02 (003): the plate decoder is stricter than the legacy's only on malformed plates (the extra flags byte must be `0x01` and last: zeros typed after a plate made the legacy read its checksum as flags), and a pasted text is a plate by its checksum, not its shape. No library or built-in for base64url (`Uint8Array.toBase64` reached every engine only in September 2025; revisit about March 2028). Why: details and measurements in `docs/plate-format.md` and the 003 plan.
 - 2026-11-30 (owner): folders of more than 12 files are grouped into subfolders (rule in `AGENTS.md`, also in indudex-scrapper's); the site shell was the first. With it: the feature boundaries checked by ESLint, security headers on every response, the Docker image built in CI, an `@messages/*` alias, `server-only` on `i18n/request.ts`. Why: a project that is easy to read and review, and checks for what the docs only said.
 - 2026-11-29 (owner): the matching engine is ported into this repo, feature by feature (`AGENTS.md`, "Decided"); the licences of 016's lists stay as in the legacy.
 - 2026-11-29 (owner, 002): shadcn/ui on Base UI, components in `src/shared/ui`; the legacy's look, with Barlow and Barlow Condensed downloaded too (the legacy used them only where installed); theme choice kept in `localStorage`; flags in the language menu (flag-icons 7.6.0); nav links added by the features that build the pages. `react-aria-components` installed and removed (shadcn covers it). Why: the owner's choices on the four open points of the spec.
