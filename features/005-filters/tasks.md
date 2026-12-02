@@ -1,0 +1,43 @@
+# Tasks: Filters
+
+Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have a verifiable "Done when". Every task ends with `pnpm lint && pnpm format:check && pnpm typecheck && pnpm test:run` green, run without a pipe; tasks with a screen also `pnpm test:e2e`.
+
+**Depends:** `004-offer-pile` (done).
+
+## Part A — Ground
+
+- [ ] **T001 — Features talk through their index** · FR: — · Depends: —
+      Done when: `eslint.config.mjs` lets a feature import another feature's `index.ts` and still refuses any other file of it (a fixture-free check: `eslint` run on two throwaway files in the scratchpad, one importing `@/features/offer-pile` and one `@/features/offer-pile/judge/judge`, recorded here); `AGENTS.md` ("Features") says so. A commit of its own.
+- [ ] **T002 — What 004 gives the page** · FR: FR-1, FR-4, FR-6, FR-7 · Depends: T001
+      Done when: `readPile` also reads `regions.json` (a failure gives empty regions); `useOfferPile` returns `pile`; `offer-pile/index.ts` exports `readSearchAddress`, `hashOf`, `RADIUS`, `DISTANCES`, `replaceHash`, a new `pushHash` (one history entry, `hashchange` fired), and the types `LoadedPile`, `Regions`, `Catalogues`; tests for `pushHash` and the regions' failure; 004's tests pass.
+- [ ] **T003 — UI pieces and copy** · FR: FR-17 · Depends: —
+      Done when: `checkbox`, `input`, `collapsible`, `toggle-group` and `label` are in `src/shared/ui/` (shadcn, `base-nova`), on the site's tokens, light and dark; `messages/{en,es,ca}.json` hold the `SearchPage` and `Filters` namespaces with every word of plan §5 (from the legacy's translations where they exist); `labels.ts` gives a catalogue entry's label in a locale (English fallback), tested.
+
+## Part B — The panel's logic
+
+- [ ] **T004 — The panel's state** · FR: FR-15, FR-16 · Depends: T002
+      Done when: `use-filters.ts` ports the legacy's `useFilters` (choose, a family's specialties dropped with it, reset from an address, clear, pending, the code) and `summaries.ts` says each section's set values and the Filters count; tests with Testing Library over the real catalogues.
+- [ ] **T005 — Places** · FR: FR-6 · Depends: T003, T004
+      Done when: `area-lists.ts` passes the legacy's `test/areas.test.mjs` cases ported and the spec's cases over the real `regions.json` (Spain whole: no `a`; Catalonia alone: `ES51`; Girona alone: `ES512`; Spain unticked forgets its regions); `places-section.tsx` lists the countries with offers by name in the locale, the ticked first, Remote, the regions unfolded, the search box ticking a found area's country; component tests.
+- [ ] **T006 — Occupations** · FR: FR-7 · Depends: T003, T004
+      Done when: `family-lists.ts` gives the groups' families with offers in the countries ticked, the fullest first, a named family kept at zero, a ticked family's specialties; `occupations-section.tsx` with its search box and "Nothing matches"; tests over the real index and catalogues (Belgium, 7233, "naval").
+- [ ] **T007 — The other sections** · FR: FR-8 to FR-13 · Depends: T003, T004
+      Done when: experience, languages, degrees, title includes and excludes (`words-box.tsx`: commas, 8 words, 24 bytes, said back as typed), date posted, work mode, contract and pay (0 to 999, pay stated) set the plate's fields; component tests for each.
+- [ ] **T008 — The code row** · FR: FR-14 · Depends: T004
+      Done when: `code-row.tsx` shows the code, copies it (the note announced; selected when the browser refuses), reads a code committed over it (ticks it; a broken one said; empty clears; one with a town searched at once); component tests with the clipboard mocked and the legacy's plates.
+
+## Part C — The page
+
+- [ ] **T009 — The panel assembled and when it searches** · FR: FR-5, FR-15 · Depends: T005 to T008
+      Done when: `filter-panel.tsx` and `section.tsx` put the code row, Clear and the sections in one column, two from `md`, each folding with what it has set; the Filters button counts the sections set; a choice is searched on close, on Search, and 400 ms after the last change when results are on screen (fake-timer tests), writing `p` and `a` with `replaceHash`.
+- [ ] **T010 — The bar** · FR: FR-2 to FR-4 · Depends: T002, T003
+      Done when: `search-bar.tsx`, `distance-pill.tsx` and `use-bar.ts`: typing writes `q` (replace), Search pushes one entry (empty: `all`), the 400 ms re-search over words-only or newest results, a pasted plate read (or the note under the bar), the pill only with a town read; tests.
+- [ ] **T011 — The search page** · FR: FR-1, FR-16 · Depends: T009, T010
+      Done when: `search-page.tsx` composes the bar, the Filters button, the panel and `status-line.tsx` over `useOfferPile`, resets the panel and the bar when the address changes from outside; `src/app/[locale]/page.tsx` imports it (the placeholder home page and its messages go); each state's line (nothing asked, loading, N offers, no offer, not published, error with Try again).
+- [ ] **T012 — End to end** · FR: FR-1 to FR-17 · Depends: T011
+      Done when: `e2e/search-page.spec.ts` (the API mocked from 004's fixtures) passes on mobile, tablet and desktop: each locale's words and names, typing and the pill, the panel's ticks into the address, Back after two searches, a pasted legacy plate, Copy, one column at mobile and two at tablet and desktop, no horizontal scroll at 360 px; axe with the panel open in light and dark.
+
+## Part D — Close
+
+- [ ] **T013 — Close** · FR: all · Depends: T012
+      Done when: `AGENTS.md`, `CLAUDE.md`, `MEMORY.md` and `features/README.md` (done) are updated; every check, e2e included, green.
