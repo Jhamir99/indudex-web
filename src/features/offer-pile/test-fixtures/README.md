@@ -18,3 +18,7 @@ Checked before saving: no field but the address `u` holds an e-mail address or a
 ## `legacy-word-index.json`
 
 Not from indudex.com: the word index the legacy's own builder (`builder/word-index.ts`, JustJans/indudex at `26dba50`) writes for the made-up records of its `test/word-index.test.mjs` (400 offers, and its company and Catalan cases), built on 2026-12-02 in the scratchpad, so the web's search of the index is held to the legacy's index and its plain search. Files with nothing in them are left out; the test answers them empty.
+
+## `legacy-golden.json`
+
+The legacy's own answers over this folder's offers, index and places: its `makeJudge` and `sortOffers` (with Argus v1.11.0's `filters.mjs`, as the legacy runs them), `shardFiles`, `readQuery` and `scopeCountries`, at JustJans/indudex `26dba50`, run on 2026-12-02 by a scratchpad script for offer pile T013 (its `engine.js` and `app/vendor/` generated as its own tests do). 18 profiles that reach every stage, 1,357 offers each (24,426 verdicts), the kept offers' order, the files each search chooses, and 30 queries read. `legacy-golden.test.ts` holds the web to it.
