@@ -14,3 +14,7 @@ Taken on 2026-12-02 from indudex.com's own published files (the legacy site's bu
 Two offers of `latest.json` (and two of `o-0.json`) have `cc: ""`, as the legacy writes an unknown country; kept as they are (spec §6).
 
 Checked before saving: no field but the address `u` holds an e-mail address or a phone number. The titles, employers and places are those of public job adverts.
+
+## `legacy-word-index.json`
+
+Not from indudex.com: the word index the legacy's own builder (`builder/word-index.ts`, JustJans/indudex at `26dba50`) writes for the made-up records of its `test/word-index.test.mjs` (400 offers, and its company and Catalan cases), built on 2026-12-02 in the scratchpad, so the web's search of the index is held to the legacy's index and its plain search. Files with nothing in them are left out; the test answers them empty.
