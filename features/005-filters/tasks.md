@@ -6,8 +6,9 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 
 ## Part A — Ground
 
-- [ ] **T001 — Features talk through their index** · FR: — · Depends: —
+- [x] **T001 — Features talk through their index** · FR: — · Depends: —
       Done when: `eslint.config.mjs` lets a feature import another feature's `index.ts` and still refuses any other file of it (a fixture-free check: `eslint` run on two throwaway files in the scratchpad, one importing `@/features/offer-pile` and one `@/features/offer-pile/judge/judge`, recorded here); `AGENTS.md` ("Features") says so. A commit of its own.
+      2026-12-02: done. Each feature's zone excepts its own folder and every other feature's `index.ts`. Checked with three throwaway files in `src/features/site-shell/` (removed after): `@/features/offer-pile` passes; `@/features/offer-pile/judge/judge` and `../offer-pile/judge/judge` are refused with the rule's message.
 - [ ] **T002 — What 004 gives the page** · FR: FR-1, FR-4, FR-6, FR-7 · Depends: T001
       Done when: `readPile` also reads `regions.json` (a failure gives empty regions); `useOfferPile` returns `pile`; `offer-pile/index.ts` exports `readSearchAddress`, `hashOf`, `RADIUS`, `DISTANCES`, `replaceHash`, a new `pushHash` (one history entry, `hashchange` fired), and the types `LoadedPile`, `Regions`, `Catalogues`; tests for `pushHash` and the regions' failure; 004's tests pass.
 - [ ] **T003 — UI pieces and copy** · FR: FR-17 · Depends: —

@@ -21,9 +21,15 @@ const boundaries = {
           ...features.map((feature) => ({
             target: `./src/features/${feature}`,
             from: "./src/features",
-            except: [`./${feature}`],
+            // Its own files, and another feature's public entry (index.ts) only (the owner, 2026-12-02).
+            except: [
+              `./${feature}`,
+              ...features
+                .filter((other) => other !== feature)
+                .map((other) => `./${other}/index.ts`),
+            ],
             message:
-              "A feature never imports another feature's internals: move the piece to src/shared (AGENTS.md, Features).",
+              "A feature imports another feature only through its index.ts, never its inner files (AGENTS.md, Features).",
           })),
           {
             target: "./src/shared",
