@@ -5,3 +5,5 @@ public
 src/shared/plate/test-fixtures/legacy-plates.json
 # Real pile files from indudex.com, kept as fetched (src/features/offer-pile/test-fixtures/README.md).
 src/features/offer-pile/test-fixtures/
+# Argus's title filter, copied in Argus's own layout so a newer Argus can be compared with it (offer pile FR-9).
+src/features/offer-pile/argus/
