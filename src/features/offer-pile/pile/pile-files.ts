@@ -89,36 +89,46 @@ async function answered<Data>(
 const fileName = (path: string, folder: string) =>
   path.startsWith(`${folder}/`) ? path.slice(folder.length + 1) : path;
 
+// Each method answers the API's named schema type. openapi-fetch infers the body's type from the path and widens a
+// schema's tuples (an offer's position `g`, a town's row in places.json) to plain arrays, so the named type is stated
+// here, once: the body is that schema's, as the API declares it.
 export const pileFiles = {
-  current: () => answered("/pile", () => api.GET("/pile")),
+  current: (): Promise<Pile> =>
+    answered("/pile", () => api.GET("/pile")) as Promise<Pile>,
 
-  offers: (version: string, path: string) =>
+  offers: (version: string, path: string): Promise<OffersPart> =>
     answered(`${version}/${path}`, () =>
       api.GET("/pile/{version}/offers/{file}", {
         params: { path: { version, file: fileName(path, "offers") } },
       }),
-    ),
+    ) as Promise<OffersPart>,
 
-  words: <File extends WordFile>(version: string, path: string) =>
+  words: <File extends WordFile>(
+    version: string,
+    path: string,
+  ): Promise<File> =>
     answered(`${version}/${path}`, () =>
       api.GET("/pile/{version}/words/{file}", {
         params: { path: { version, file: fileName(path, "words") } },
       }),
     ) as Promise<File>,
 
-  places: (version: string) =>
+  places: (version: string): Promise<Places> =>
     answered(`${version}/places.json`, () =>
       api.GET("/pile/{version}/places.json", { params: { path: { version } } }),
-    ),
+    ) as Promise<Places>,
 
-  regions: (version: string) =>
+  regions: (version: string): Promise<Regions> =>
     answered(`${version}/regions.json`, () =>
       api.GET("/pile/{version}/regions.json", {
         params: { path: { version } },
       }),
-    ),
+    ) as Promise<Regions>,
 
-  catalogue: <Name extends keyof Catalogues>(version: string, name: Name) =>
+  catalogue: <Name extends keyof Catalogues>(
+    version: string,
+    name: Name,
+  ): Promise<Catalogues[Name]> =>
     answered(`${version}/catalogues/${name}.json`, () =>
       api.GET("/pile/{version}/catalogues/{file}", {
         params: { path: { version, file: `${name}.json` } },
