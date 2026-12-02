@@ -20,7 +20,7 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 
 **Next**
 
-- When the API exposes catalogue/shard endpoints, run `pnpm api:types`, then write the spec of `004-offer-pile` with `/spec` (it builds `CatalogueIds` from the API's catalogues and decodes the plate) and build it. Order and status of every feature: `features/README.md`.
+- `indudex-api` (sibling repo, github.com/Jhamir99/indudex-api) serves the pile since 2026-12-02 (its `002-published-dataset`): `GET /pile` → `{ version, index }`, then `/pile/{version}/offers/{file}`, `/words/{file}`, `places.json`, `regions.json`, `today.json`, cached for good; 404 `no-such-version` means read `/pile` again. Its `003-catalogues` serves each version's seven catalogues at `/pile/{version}/catalogues/{file}` (`families.json`, `occupations.json`, `countries.json`, `languages.json`, `degrees.json`, `seniority.json`, `vetoes.json`; indudex.com's are in the same order); the sources and their credit are in `/pile`'s index. `004-offer-pile` spec drafted 2026-12-02 (the whole search engine, no screen, Argus's title filter copied into TypeScript, the address parts `q`, `r`, `a`, `all`, `co`, `dbg` read there). Plan and tasks drafted (14 tasks; T001 moves the plate to `src/shared/plate/`, since ESLint forbids a feature importing another's code). Next: approve them, then build (it builds `CatalogueIds` from the API's catalogues and decodes the plate), plan and build it. Legacy files from indudex.com may hold `cc: ""`, which the API's schema refuses (ours writes `zz`).
 
 ## Decisions
 

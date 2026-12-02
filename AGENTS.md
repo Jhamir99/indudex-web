@@ -19,7 +19,7 @@ Indudex is a free, public job portal for **engineers and technicians in Europe**
 It is a rewrite of the monolith [`JustJans/indudex`](https://github.com/JustJans/indudex), which mixed the web app (`app/`), the crawler/pile builder (`builder/`) and ops scripts (`ops/`) in one poorly structured codebase. The rewrite splits it into:
 
 - **Frontend** — this repo: Next.js App Router UI.
-- **Backend** — the sibling repo `indudex-api` (Hono): REST API, crawler, pile build and catalogues.
+- **Backend** — two sibling repos: `indudex-api` (Hono): the read-only REST API this repo talks to; and `indudex-scrapper`: the crawler and the processor that builds the pile and owns the catalogues.
 
 Use the legacy repo as the **behavioral reference** (what the product does and how matching works), not as code to copy: it is being restructured precisely because its structure is bad.
 

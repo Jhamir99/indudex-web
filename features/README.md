@@ -15,7 +15,7 @@ A feature starts when the ones before it are closed. The search screen comes fir
 | 001 | [localization](001-localization/)           | done    | `en`/`es`/`ca` under `/en`, `/es`, `/cat`; messages kept in sync            |
 | 002 | [site-shell](002-site-shell/)               | done    | Logo, navigation, language menu, theme, 404                                 |
 | 003 | [plate](003-plate/)                         | done    | Profile codec in the URL hash, compatible with legacy plates                |
-| 004 | [offer-pile](004-offer-pile/)               | outline | Download only the shards a profile needs and match offers in the browser    |
+| 004 | [offer-pile](004-offer-pile/)               | planned | Download only the shards a profile needs and match offers in the browser    |
 | 005 | [filters](005-filters/)                     | outline | Filter panel and the code row                                               |
 | 006 | [results](006-results/)                     | outline | Offer list and card, source attribution, share, seen marks, more on scroll  |
 | 007 | [cv-reader](007-cv-reader/)                 | outline | Read a CV in the browser and tick occupations, degrees and languages        |

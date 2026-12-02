@@ -1,0 +1,45 @@
+# Tasks: Offer pile
+
+Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have a verifiable "Done when". Every task ends with `pnpm lint && pnpm format:check && pnpm typecheck && pnpm test:run` green, run with `&&` and no pipe. "Legacy case" means a case of the legacy's own test for that module.
+
+**Depends:** `003-plate` (done); indudex-api `002-published-dataset` and `003-catalogues` (done).
+
+## Part A — Ground
+
+- [ ] **T001 — The plate, shared** · FR: — · Depends: —
+      Done when: `src/features/plate/` is `src/shared/plate/` (moved with `git mv`, tests and fixtures along); every test passes unchanged in what it checks; ESLint's boundaries pass; `CLAUDE.md`, `docs/plate-format.md`, `features/003-plate/{plan,tasks}.md` and `scripts/legacy-plates.mts` name the new paths. A commit of its own.
+- [ ] **T002 — The API's types** · FR: FR-1, FR-16 · Depends: —
+      Done when: `pnpm api:types` against indudex-api (`pnpm dev` there) regenerates `src/lib/api/schema.d.ts` with `/pile`, `/pile/status`, the version's files and the catalogues; `pile-files.ts` names the generated types the feature uses (offer, index, catalogues, word files) and wraps each GET; a test with `openapi-msw` answers one of each.
+- [ ] **T003 — Real fixtures** · FR: — · Depends: T002
+      Done when: `src/features/offer-pile/test-fixtures/` holds, from indudex.com's build of 2026-12-02: `index.json`, `places.json`, `regions.json`, the seven catalogues, word files, and a sample of about 3,000 offers from several families and countries (under 2 MB in all), with a `README.md` saying where, when and how they were taken; a test reads each through the generated types; checked that no field holds contact data.
+- [ ] **T004 — Argus's title filter** · FR: FR-9 · Depends: —
+      Done when: `argus/text.ts` and `argus/filters.ts` are Argus v1.11.0's `text.mjs` and `filters.mjs` with types and imports only, the MIT notice and the version's commit at the top; Argus's own tests of them (if any at v1.11.0) pass on the copy; `buildTitleFilter` and `fold` give the same answers as Argus's files for the legacy's title cases.
+
+## Part B — The engine
+
+- [ ] **T005 — Small rules and words** · FR: FR-10, FR-12 · Depends: T003, T004
+      Done when: `distance.ts`, `work-modes.ts`, `contract.ts`, `name-key.ts`, `words/words.ts` (`wordsOf`, `matchesWords`, `isExpired`, offer text, `companyToken`) and `holdsWord` are ported; the legacy's `test/search.test.mjs` passes ported; expiry tested with yesterday, today and tomorrow.
+- [ ] **T006 — Location and the judge** · FR: FR-7, FR-8 · Depends: T005
+      Done when: `judge/location.ts` and `judge/judge.ts` give each stage in the legacy's order with a reason code and its values; the legacy's `test/gates.test.mjs` passes ported (the words a visitor reads left to `006`: the tests check the codes); Vigo's three cases, a campaign's town and "Zurich Insurance" pass; `cc: ""` is read as unknown.
+- [ ] **T007 — The order** · FR: FR-11 · Depends: T005
+      Done when: `sortOffers`, `newestFirst`, `splitVia` and `OLD_DAYS` are ported with the legacy's cases; the same offers in any arrival order give the same list.
+- [ ] **T008 — Places in the words** · FR: FR-13 · Depends: T005
+      Done when: `modern-ahocorasick` 3.3.0 is installed (pnpm) and imported only by `query.ts`, dynamically; `compileGazetteer`, `countryNames`, `readQuery` and `scopeCountries` pass the legacy's `test/query.test.mjs` ported, and its cases over the real `places.json` fixture ("Bergen, Norway", "Orange", "cerca de Vigo", "Valencia").
+- [ ] **T009 — The word index** · FR: FR-14 · Depends: T005, T002
+      Done when: `offersWithWords` and `offersNumbered` read the version's word files through `pile-files.ts`; the legacy's `test/word-index.test.mjs` passes ported; with `msw` and the real word files, only the files of the words typed are asked, and the next page asks only its blocks.
+
+## Part C — The search
+
+- [ ] **T010 — The pile, the address and the plate** · FR: FR-1 to FR-4 · Depends: T001, T002
+      Done when: `read-pile.ts` reads `/pile` and the seven catalogues once and builds `CatalogueIds` equal to `test-fixtures/catalogue-ids.json`'s positions; 404 and errors give their states; `search-address.ts` reads `q`, `r`, `a`, `all`, `co`, `dbg` with the legacy's `hash.ts` cases; `older-plate.ts` moves a town into `q` and `r` and writes the address with `replace`; an empty address gives "nothing asked".
+- [ ] **T011 — Files and their download** · FR: FR-5, FR-6 · Depends: T008, T010
+      Done when: `shardFiles` passes the legacy's cases of `builder.test.mjs` and the real index's cases of the spec (one family in one country, all families, remote alone, nothing named, a town near a border via `scopeCountries`); `loadShards` asks eight at a time, merges by id, reports progress and failures (tested with `msw`).
+- [ ] **T012 — The search and the hook** · FR: FR-6, FR-14 to FR-16 · Depends: T006, T007, T009, T011
+      Done when: `run-search.ts` runs a search from the address to its result as plan §6 says, with first looks no closer than 0.8 s, a newer search ending an older one, the same key not downloaded again, and `no-such-version` followed once; `narrow.ts` narrows by regions, posting window and words without a request; `useOfferPile` gives each state of FR-16 (hook tests over `msw`); `index.ts` exports only the hook and the state's types.
+
+## Part D — Proof and close
+
+- [ ] **T013 — Against the legacy's code** · FR: FR-5, FR-7, FR-9, FR-11, FR-13 · Depends: T012
+      Done when: a scratchpad script runs the legacy's `makeJudge`, `sortOffers`, `shardFiles`, `readQuery` and Argus's `buildTitleFilter` (the legacy's checkout at `26dba50`, its `argus` dependency) over the fixtures and a set of profiles that exercises every stage, and writes their answers to `test-fixtures/legacy-golden.json`; a test holds ours to it, offer by offer; the counts (profiles, offers, verdicts compared) and any difference explained are recorded here.
+- [ ] **T014 — Speed and close** · FR: all · Depends: T013
+      Done when: judging 20,000 offers and re-filtering words over them are measured in Chromium with the CPU slowed 4× (plan §7) and are under 200 ms and 50 ms; recorded here; `CLAUDE.md`, `MEMORY.md` and `features/README.md` (done) are updated.
