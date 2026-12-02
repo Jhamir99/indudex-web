@@ -41,8 +41,9 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 
 ## Part C — The search
 
-- [ ] **T010 — The pile, the address and the plate** · FR: FR-1 to FR-4 · Depends: T001, T002
+- [x] **T010 — The pile, the address and the plate** · FR: FR-1 to FR-4 · Depends: T001, T002
       Done when: `read-pile.ts` reads `/pile` and the seven catalogues once and builds `CatalogueIds` equal to `test-fixtures/catalogue-ids.json`'s positions; 404 and errors give their states; `search-address.ts` reads `q`, `r`, `a`, `all`, `co`, `dbg` with the legacy's `hash.ts` cases; `older-plate.ts` moves a town into `q` and `r` and writes the address with `replace`; an empty address gives "nothing asked".
+      2026-12-02: done. `pile/read-pile.ts` (`readPile`, `catalogueIdsOf`, `isNotPublished`): `/pile` and the seven catalogues of its version, one request each; the ids built from indudex.com's catalogues equal the plate's `catalogue-ids.json` (the processor's positions). `address/search-address.ts` (`readSearchAddress`, `hashOf`, `replaceHash`, `isNothingAsked`, `RADIUS`, `DISTANCES`) with the legacy's `hash.ts` rules. `address/older-plate.ts` (`hashWithoutOlderTown`), held to the 91 plates with a town the legacy's own code made: the town into `q`, its distance into `r` (100 left out), the regions and `dbg` kept, the plate written again without the town and otherwise the same. The regions are dropped outside the chosen countries in the search (T012), where the plate is decoded.
 - [ ] **T011 — Files and their download** · FR: FR-5, FR-6 · Depends: T008, T010
       Done when: `shardFiles` passes the legacy's cases of `builder.test.mjs` and the real index's cases of the spec (one family in one country, all families, remote alone, nothing named, a town near a border via `scopeCountries`); `loadShards` asks eight at a time, merges by id, reports progress and failures (tested with `msw`).
 - [ ] **T012 — The search and the hook** · FR: FR-6, FR-14 to FR-16 · Depends: T006, T007, T009, T011
