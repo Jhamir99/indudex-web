@@ -22,8 +22,9 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 
 ## Part B — The engine
 
-- [ ] **T005 — Small rules and words** · FR: FR-10, FR-12 · Depends: T003, T004
+- [x] **T005 — Small rules and words** · FR: FR-10, FR-12 · Depends: T003, T004
       Done when: `distance.ts`, `work-modes.ts`, `contract.ts`, `name-key.ts`, `words/words.ts` (`wordsOf`, `matchesWords`, `isExpired`, offer text, `companyToken`) and `holdsWord` are ported; the legacy's `test/search.test.mjs` passes ported; expiry tested with yesterday, today and tomorrow.
+      2026-12-02: done. `judge/{distance,work-modes,contract}.ts`, `words/{name-key,company-key,words}.ts` (`holdsWord` lives in `words.ts`, which the word index will import). `company-key.ts`'s 69 legal forms and 8 leading ones copied from the legacy by a script, counted against its list (the first extraction caught a comment's apostrophes: the count check found it). Only what the search uses is ported: the card's words of `contract.ts` and the Index's helpers of `company-key.ts` are `006`'s and `010`'s. The legacy's `search.test.mjs` cases of words and expiry pass; its order cases go with T007.
 - [ ] **T006 — Location and the judge** · FR: FR-7, FR-8 · Depends: T005
       Done when: `judge/location.ts` and `judge/judge.ts` give each stage in the legacy's order with a reason code and its values; the legacy's `test/gates.test.mjs` passes ported (the words a visitor reads left to `006`: the tests check the codes); Vigo's three cases, a campaign's town and "Zurich Insurance" pass; `cc: ""` is read as unknown.
 - [ ] **T007 — The order** · FR: FR-11 · Depends: T005
