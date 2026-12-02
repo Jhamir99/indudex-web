@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   hashOf,
   isNothingAsked,
+  pushHash,
   readSearchAddress,
   replaceHash,
 } from "./search-address";
@@ -63,6 +64,24 @@ describe("writing the address", () => {
     expect(window.location.hash).toBe("#p=new&q=vigo");
     expect(window.history.length).toBe(before);
     expect(heard).toHaveBeenCalledOnce();
+  });
+});
+
+describe("a search the visitor asks for (005 FR-2)", () => {
+  afterEach(() => window.history.replaceState(null, "", "/en"));
+
+  it("adds one history entry, and says so; the same hash again only says so", () => {
+    window.history.replaceState(null, "", "/en#q=plc");
+    const before = window.history.length;
+    const heard = vi.fn();
+    window.addEventListener("hashchange", heard);
+    pushHash("#q=plc+girona");
+    expect(window.location.hash).toBe("#q=plc+girona");
+    expect(window.history.length).toBe(before + 1);
+    pushHash("#q=plc+girona");
+    expect(window.history.length).toBe(before + 1);
+    expect(heard).toHaveBeenCalledTimes(2);
+    window.removeEventListener("hashchange", heard);
   });
 });
 

@@ -23,6 +23,7 @@ import {
   FIXTURE_VERSION,
   fixtureCatalogue,
   fixtureIndex,
+  fixtureRegions,
   fixtureOffers,
 } from "../test-fixtures";
 import {
@@ -52,6 +53,9 @@ function servePile({
 } = {}) {
   server.use(
     http.get("/pile", () => HttpResponse.json({ version, index })),
+    http.get("/pile/{version}/regions.json", () =>
+      HttpResponse.json(fixtureRegions()),
+    ),
     http.get("/pile/{version}/catalogues/{file}", ({ params }) =>
       HttpResponse.json(
         fixtureCatalogue(

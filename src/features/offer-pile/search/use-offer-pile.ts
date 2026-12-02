@@ -6,7 +6,7 @@ import { createOfferSearch, type SearchState } from "./run-search";
 import { type OfferView, viewOf } from "./view";
 
 // The search's state for a screen (FR-16): it follows the address after `#` and runs the search whenever it changes.
-// It renders nothing. locale: the page's language, for the country names typed words are matched against.
+// It renders nothing. `pile` is the pile once read (its index, catalogues and regions), for the filters (005). locale: the page's language, for the country names typed words are matched against.
 
 const ON_THE_SERVER: SearchState = { status: "loading-pile" };
 
@@ -17,6 +17,11 @@ export function useOfferPile(locale: string) {
     search.subscribe,
     search.getState,
     () => ON_THE_SERVER,
+  );
+  const pile = useSyncExternalStore(
+    search.subscribe,
+    search.getPile,
+    () => null,
   );
 
   useEffect(() => {
@@ -34,5 +39,5 @@ export function useOfferPile(locale: string) {
     [state, search],
   );
 
-  return { state, view, more: search.more, retry: search.retry };
+  return { state, view, pile, more: search.more, retry: search.retry };
 }

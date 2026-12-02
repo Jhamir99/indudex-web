@@ -11,6 +11,7 @@ import {
   FIXTURE_VERSION,
   fixtureCatalogue,
   fixtureIndex,
+  fixtureRegions,
   fixtureOffers,
 } from "../test-fixtures";
 import { useOfferPile } from "./use-offer-pile";
@@ -19,6 +20,9 @@ const http = createOpenApiHttp<paths>({ baseUrl: "http://localhost:4000" });
 const server = setupServer(
   http.get("/pile", () =>
     HttpResponse.json({ version: FIXTURE_VERSION, index: fixtureIndex() }),
+  ),
+  http.get("/pile/{version}/regions.json", () =>
+    HttpResponse.json(fixtureRegions()),
   ),
   http.get("/pile/{version}/catalogues/{file}", ({ params }) =>
     HttpResponse.json(
@@ -66,5 +70,9 @@ describe("useOfferPile (FR-16)", () => {
     expect(
       result.current.view?.offers.every((offer) => offer.cc === "be"),
     ).toBe(true);
+    expect(result.current.pile?.version).toBe(FIXTURE_VERSION);
+    expect(Object.keys(result.current.pile?.regions.regions ?? {})).toContain(
+      "es",
+    );
   });
 });

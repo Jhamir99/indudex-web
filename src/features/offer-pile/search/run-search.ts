@@ -113,6 +113,8 @@ export function createOfferSearch({
   writeHash = replaceHash,
 }: SearchDependencies = {}) {
   let state: SearchState = { status: "loading-pile" };
+  // The pile once read, for the screens that list its catalogues and regions (005).
+  let loadedPile: LoadedPile | null = null;
   const listeners = new Set<() => void>();
   let pile: Promise<LoadedPile> | null = null;
   let gazetteer: Promise<Gazetteer | null> | null = null;
@@ -133,7 +135,12 @@ export function createOfferSearch({
   const today = () => new Date(now()).toISOString().slice(0, 10);
 
   // The pile, read once; read again after its version is gone.
-  const readCurrent = () => (pile ??= readPile(files));
+  const readCurrent = () =>
+    (pile ??= readPile(files).then((loaded) => {
+      loadedPile = loaded;
+      for (const listener of listeners) listener();
+      return loaded;
+    }));
   const forgetPile = () => {
     pile = null;
     gazetteer = null;
@@ -461,6 +468,7 @@ export function createOfferSearch({
     more,
     retry: () => run(lastHash),
     getState: () => state,
+    getPile: () => loadedPile,
     subscribe: (listener: () => void) => {
       listeners.add(listener);
       return () => listeners.delete(listener);

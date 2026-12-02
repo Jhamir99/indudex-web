@@ -8,6 +8,7 @@ import {
   FIXTURE_VERSION,
   fixtureCatalogue,
   fixtureIndex,
+  fixtureRegions,
 } from "../test-fixtures";
 import { CATALOGUE_NAMES, PileRequestError } from "./pile-files";
 import { isNotPublished, readPile } from "./read-pile";
@@ -31,6 +32,10 @@ const servePile = () =>
         index: fixtureIndex(),
       });
     }),
+    http.get("/pile/{version}/regions.json", ({ params }) => {
+      asked.push(`${params.version}/regions.json`);
+      return HttpResponse.json(fixtureRegions());
+    }),
     http.get("/pile/{version}/catalogues/{file}", ({ params }) => {
       asked.push(`${params.version}/${params.file}`);
       const name = params.file.replace(
@@ -50,6 +55,7 @@ describe("the current pile (FR-1)", () => {
     expect(asked.toSorted()).toEqual(
       [
         "/pile",
+        `${FIXTURE_VERSION}/regions.json`,
         ...CATALOGUE_NAMES.map((name) => `${FIXTURE_VERSION}/${name}.json`),
       ].toSorted(),
     );
@@ -77,5 +83,20 @@ describe("the current pile (FR-1)", () => {
     const down = await readPile().catch((error: unknown) => error);
     expect(down).toBeInstanceOf(PileRequestError);
     expect(isNotPublished(down)).toBe(false);
+  });
+
+  it("reads the regions in use, and goes on with none when they fail", async () => {
+    servePile();
+    expect((await readPile()).regions).toEqual(fixtureRegions());
+    server.use(
+      http.get("/pile/{version}/regions.json", () =>
+        HttpResponse.json({ error: "no-such-file" }, { status: 404 }),
+      ),
+    );
+    expect((await readPile()).regions).toEqual({
+      v: 1,
+      regions: {},
+      provinces: {},
+    });
   });
 });

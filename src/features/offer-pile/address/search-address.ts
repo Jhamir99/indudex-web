@@ -60,21 +60,24 @@ export function hashOf(parts: AddressParts): string {
   return text ? `#${text}` : "";
 }
 
-// Writes the hash without a new entry in the history, and says so to whoever follows it (replaceState fires no
-// `hashchange`), as the plate's writePlate does.
-export function replaceHash(hash: string) {
-  if (hash === window.location.hash) return;
+// Writes the hash and says so to whoever follows it (neither replaceState nor pushState fires `hashchange`), as the
+// plate's writePlate does. A change of the filters or the words replaces the entry; a search the visitor asks for adds
+// one, so Back returns to the previous search (005 FR-2). The same hash pushed again still says so: Search with
+// nothing changed searches anyway.
+function writeHash(hash: string, add: boolean) {
+  if (!add && hash === window.location.hash) return;
   const oldURL = window.location.href;
   const { pathname, search } = window.location;
-  window.history.replaceState(
-    window.history.state,
-    "",
-    `${pathname}${search}${hash}`,
-  );
+  const url = `${pathname}${search}${hash}`;
+  if (add && hash !== window.location.hash)
+    window.history.pushState(null, "", url);
+  else window.history.replaceState(window.history.state, "", url);
   window.dispatchEvent(
     new HashChangeEvent("hashchange", { oldURL, newURL: window.location.href }),
   );
 }
+export const replaceHash = (hash: string) => writeHash(hash, false);
+export const pushHash = (hash: string) => writeHash(hash, true);
 
 // Nothing asked (FR-4): no filter in the plate, no words and no `all`. The first page shows its own content (008).
 export const isNothingAsked = (
