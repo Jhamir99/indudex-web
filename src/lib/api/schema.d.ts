@@ -40,6 +40,465 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/pile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The current version of the pile and its index
+         * @description What a search reads first: which version is current, and its index (families with their files by country, the newest offers, the word index, the sources and their credit). The version's files are then read under /pile/{version}/.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The current version and its index */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Pile"];
+                    };
+                };
+                /** @description No version published yet (`not-published`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiError"];
+                    };
+                };
+                /** @description The pointer to the current version cannot be read and no version was read before (`dataset-unavailable`) */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiError"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pile/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How the current version was built
+         * @description What the processor found, why the rest was left out, the duplicates and the offers by country. Read by people, not by a search.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The current version's status */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PublishedStatus"];
+                    };
+                };
+                /** @description No version published yet (`not-published`), or the version has no status (`no-such-file`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiError"];
+                    };
+                };
+                /** @description The pointer to the current version cannot be read and no version was read before (`dataset-unavailable`) */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiError"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pile/{version}/index.json": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A version's index */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The version, as `GET /pile` names it */
+                    version: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description A version's index, as published; never changes under this path */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PublishedIndex"];
+                    };
+                };
+                /** @description The version is not kept (`no-such-version`: read `GET /pile` again) or has no such file (`no-such-file`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiError"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pile/{version}/offers/{file}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A part of the pile: the offers of a family in a country, or the newest */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The version, as `GET /pile` names it */
+                    version: string;
+                    /** @description A file the index names under `offers/` */
+                    file: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description A part of the pile: the offers of a family in a country, or the newest, as published; never changes under this path */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OffersPart"];
+                    };
+                };
+                /** @description The version is not kept (`no-such-version`: read `GET /pile` again) or has no such file (`no-such-file`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiError"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pile/{version}/words/{file}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A file of the word index */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The version, as `GET /pile` names it */
+                    version: string;
+                    /** @description A file of the word index (`t-`, `b-`, `c-`, `o-`) */
+                    file: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description A file of the word index, as published; never changes under this path */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["WordFile"];
+                    };
+                };
+                /** @description The version is not kept (`no-such-version`: read `GET /pile` again) or has no such file (`no-such-file`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiError"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pile/{version}/places.json": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The towns with offers, and the names not to take for a town alone */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The version, as `GET /pile` names it */
+                    version: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The towns with offers, and the names not to take for a town alone, as published; never changes under this path */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PublishedPlaces"];
+                    };
+                };
+                /** @description The version is not kept (`no-such-version`: read `GET /pile` again) or has no such file (`no-such-file`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiError"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pile/{version}/regions.json": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The regions and provinces with offers */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The version, as `GET /pile` names it */
+                    version: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The regions and provinces with offers, as published; never changes under this path */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PublishedRegions"];
+                    };
+                };
+                /** @description The version is not kept (`no-such-version`: read `GET /pile` again) or has no such file (`no-such-file`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiError"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pile/{version}/today.json": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The front page's offers */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The version, as `GET /pile` names it */
+                    version: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The front page's offers, as published; never changes under this path */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Today"];
+                    };
+                };
+                /** @description The version is not kept (`no-such-version`: read `GET /pile` again) or has no such file (`no-such-file`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiError"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pile/{version}/catalogues/{file}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A catalogue of a version
+         * @description Families, occupations, countries, languages, degrees, seniority levels or vetoes, as the version was built with them, the sources and their licences in `about`. Read with the offers of the same version.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The version, as `GET /pile` names it */
+                    version: string;
+                    /** @description A catalogue: its entries' positions are what a profile code stores */
+                    file: "families.json" | "occupations.json" | "countries.json" | "languages.json" | "degrees.json" | "seniority.json" | "vetoes.json";
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The catalogue, as published; never changes under this path */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Catalogue"];
+                    };
+                };
+                /** @description The version is not kept (`no-such-version`: read `GET /pile` again), or it has no such catalogue (`no-such-file`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiError"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -47,6 +506,436 @@ export interface components {
         Health: {
             /** @enum {string} */
             status: "ok";
+        };
+        Pile: {
+            version: string;
+            index: components["schemas"]["PublishedIndex"];
+        };
+        PublishedIndex: {
+            /** @enum {number} */
+            v: 1;
+            /** Format: date-time */
+            generated_at: string;
+            /** Format: date-time */
+            crawled_at: string;
+            /** Format: date-time */
+            expires_at: string;
+            catalogue_v: number;
+            families: {
+                [key: string]: components["schemas"]["PublishedFamily"];
+            };
+            latest: {
+                files: string[];
+                n: number;
+                /** Format: date */
+                since: string;
+                optional?: {
+                    files: string[];
+                    n: number;
+                };
+            };
+            sources: {
+                [key: string]: components["schemas"]["PublishedSource"];
+            };
+            counts: {
+                offers: number;
+                optional: number;
+                found: number;
+                by_country: {
+                    [key: string]: number;
+                };
+                via: number;
+                sources: number;
+                companies: number;
+                on_map: number;
+                with_pay: number;
+                with_mode: number;
+            };
+            status: {
+                ok: boolean;
+                seconds: number;
+            };
+            words: components["schemas"]["WordIndexManifest"];
+        };
+        PublishedFamily: {
+            label: string;
+            group?: string;
+            countries: {
+                [key: string]: {
+                    files: string[];
+                    n: number;
+                    bytes: number;
+                };
+            };
+            occupations?: {
+                [key: string]: number;
+            };
+            /** @enum {boolean} */
+            optional?: true;
+        };
+        PublishedSource: {
+            name: string;
+            short: string;
+            /** Format: uri */
+            url: string;
+            licence: string;
+            credit: string;
+            needsKey: boolean;
+            kind: string;
+            enabled?: boolean;
+            /** @enum {boolean|null} */
+            via?: true | null;
+        };
+        WordIndexManifest: {
+            dir: string;
+            n: number;
+            block: number;
+            buckets: number;
+            pairs: number;
+            sizes: number[];
+            countries: string[];
+            via: number;
+        };
+        ApiError: {
+            /** @enum {string} */
+            error: "not-published" | "dataset-unavailable" | "no-such-version" | "no-such-file";
+        };
+        PublishedStatus: {
+            /** Format: date-time */
+            generated_at: string;
+            crawled_at: string | "";
+            offers: number;
+            optional: number;
+            found: number;
+            sources: number;
+            dropped: {
+                [key: string]: number;
+            };
+            duplicates: {
+                sameUrl: number;
+                sameRole: number;
+            };
+            by_country: {
+                [key: string]: number;
+            };
+            by_country_optional: {
+                [key: string]: number;
+            };
+        };
+        OffersPart: {
+            /** @enum {number} */
+            v: 1;
+            shard: string;
+            offers: components["schemas"]["Offer"][];
+        };
+        Offer: {
+            id: string;
+            t: string;
+            te?: string;
+            ts?: string;
+            tc?: string;
+            tf?: string;
+            tn?: string;
+            td?: string;
+            tl?: string;
+            nt?: string;
+            c: string;
+            /** @enum {number} */
+            ag?: 1;
+            l: string;
+            cc: string;
+            ci: string;
+            g?: [
+                number,
+                number
+            ];
+            n?: string;
+            m?: ([
+                string,
+                number,
+                number
+            ] | [
+                string
+            ])[];
+            d: string | "";
+            /** Format: date */
+            fs?: string;
+            /** Format: date */
+            x?: string;
+            /** Format: uri */
+            u: string;
+            s: string;
+            f: string[];
+            e?: string[];
+            k?: string;
+            ct?: string;
+            wt?: string;
+            /** @enum {string} */
+            w?: "o" | "h" | "r";
+            p?: [
+                number,
+                number,
+                string,
+                "y" | "m" | "w" | "d" | "h"
+            ];
+            pa?: number;
+            y?: number;
+            yl?: number;
+            dg?: string[];
+            lg?: string[];
+            tk?: string[];
+        };
+        WordFile: components["schemas"]["WordPieces"] | components["schemas"]["WordPairs"] | components["schemas"]["WordCountry"] | components["schemas"]["OffersBlock"];
+        WordPieces: {
+            w: string[];
+            p: string[];
+        };
+        WordPairs: {
+            p: {
+                [key: string]: string;
+            };
+        };
+        WordCountry: {
+            p: string;
+        };
+        OffersBlock: {
+            /** @enum {number} */
+            v: 1;
+            offers: components["schemas"]["Offer"][];
+        };
+        PublishedPlaces: {
+            /** @enum {number} */
+            v: 2;
+            places: ([
+                string,
+                string,
+                string,
+                string,
+                number,
+                number,
+                number
+            ] | [
+                string,
+                string,
+                string,
+                string,
+                number,
+                number,
+                number,
+                string[]
+            ])[];
+            ambiguous: string[];
+        };
+        PublishedRegions: {
+            /** @enum {number} */
+            v: 1;
+            regions: {
+                [key: string]: {
+                    [key: string]: (string | number)[];
+                };
+            };
+            provinces: {
+                [key: string]: {
+                    [key: string]: (string | number)[];
+                };
+            };
+        };
+        Today: {
+            /** @enum {number} */
+            v: 1;
+            offers: {
+                t: string;
+                te?: string;
+                ts?: string;
+                tc?: string;
+                tf?: string;
+                tn?: string;
+                td?: string;
+                id: string;
+                c: string;
+                ci: string;
+                cc: string;
+                /** Format: uri */
+                u: string;
+                s: string;
+                p?: [
+                    number,
+                    number,
+                    string,
+                    "y" | "m" | "w" | "d" | "h"
+                ];
+                /** @enum {string} */
+                w?: "o" | "h" | "r";
+            }[];
+            latest: {
+                [key: string]: {
+                    t: string;
+                    te?: string;
+                    ts?: string;
+                    tc?: string;
+                    tf?: string;
+                    tn?: string;
+                    td?: string;
+                    id: string;
+                    c: string;
+                    ci: string;
+                    cc: string;
+                    /** Format: uri */
+                    u: string;
+                    s: string;
+                    p?: [
+                        number,
+                        number,
+                        string,
+                        "y" | "m" | "w" | "d" | "h"
+                    ];
+                    /** @enum {string} */
+                    w?: "o" | "h" | "r";
+                    ct?: string;
+                    wt?: string;
+                    y?: number;
+                    tk?: string[];
+                    /** Format: date */
+                    x?: string;
+                }[];
+            };
+        };
+        Catalogue: components["schemas"]["Families"] | components["schemas"]["Occupations"] | components["schemas"]["Countries"] | components["schemas"]["Languages"] | components["schemas"]["Degrees"] | components["schemas"]["Seniority"] | components["schemas"]["Vetoes"];
+        Families: {
+            about: components["schemas"]["CatalogueHeader"];
+            groups: components["schemas"]["FamilyGroup"][];
+            families: components["schemas"]["Family"][];
+        };
+        CatalogueHeader: {
+            description: string;
+            sources: components["schemas"]["CatalogueSource"][];
+            /** Format: date */
+            builtAt: string;
+            builtBy: string;
+            importedFrom: string;
+        };
+        CatalogueSource: {
+            name: string;
+            /** Format: uri */
+            url: string;
+            licence: string;
+        };
+        FamilyGroup: {
+            id: string;
+            label: string;
+            es?: string;
+            ca?: string;
+            fr?: string;
+            nl?: string;
+            de?: string;
+            it?: string;
+            pl?: string;
+            isco: string[];
+            optional?: boolean;
+        };
+        Family: {
+            id: string;
+            group: string;
+            label: string;
+            es?: string;
+            ca?: string;
+            fr?: string;
+            nl?: string;
+            de?: string;
+            it?: string;
+            pl?: string;
+            isco_title: string;
+            isco: string[];
+            extra_terms?: {
+                [key: string]: string[];
+            };
+            not_terms?: {
+                [key: string]: string[];
+            };
+        };
+        Occupations: {
+            about: components["schemas"]["CatalogueHeader"];
+            occupations: components["schemas"]["Occupation"][];
+        };
+        Occupation: {
+            code: string;
+            label: string;
+            es?: string;
+            ca?: string;
+            fr?: string;
+            nl?: string;
+            de?: string;
+            it?: string;
+            pl?: string;
+            retired?: boolean;
+        };
+        Countries: {
+            about: components["schemas"]["CatalogueHeader"];
+            countries: components["schemas"]["Country"][];
+        };
+        Country: {
+            iso: string;
+            name: string;
+            aliases: string[];
+            cities: string[];
+        };
+        Languages: {
+            about: components["schemas"]["CatalogueHeader"];
+            languages: components["schemas"]["Language"][];
+        };
+        Language: {
+            code: string;
+            label: string;
+            names: string[];
+        };
+        Degrees: {
+            about: components["schemas"]["CatalogueHeader"];
+            words: string;
+            degrees: components["schemas"]["Degree"][];
+        };
+        Degree: {
+            id: string;
+            label: string;
+            es?: string;
+            ca?: string;
+            fr?: string;
+            nl?: string;
+            de?: string;
+            it?: string;
+            pl?: string;
+            stems: string;
+        };
+        Seniority: {
+            about: components["schemas"]["CatalogueHeader"];
+            levels: components["schemas"]["SeniorityLevel"][];
+        };
+        SeniorityLevel: {
+            id: string;
+            label: string;
+            es?: string;
+            ca?: string;
+            fr?: string;
+            nl?: string;
+            de?: string;
+            it?: string;
+            pl?: string;
+            negatives: string[];
+        };
+        Vetoes: {
+            about: components["schemas"]["CatalogueHeader"];
+            vetoes: components["schemas"]["Veto"][];
+        };
+        Veto: {
+            id: string;
+            label: string;
+            es?: string;
+            ca?: string;
+            fr?: string;
+            nl?: string;
+            de?: string;
+            it?: string;
+            pl?: string;
+            terms: string[];
         };
     };
     responses: never;
