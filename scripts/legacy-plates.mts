@@ -1,4 +1,4 @@
-// Writes src/features/plate/test-fixtures/legacy-plates.json: plates made and
+// Writes src/shared/plate/test-fixtures/legacy-plates.json: plates made and
 // read by the legacy site's own code, which the plate's tests hold this
 // repo's encoder and decoder to (003-plate T007).
 //
@@ -38,7 +38,7 @@ const ids = legacy.catalogueIds({
 });
 
 // The plates must be made with the catalogues this repo's tests use.
-const fixturePath = "src/features/plate/test-fixtures/catalogue-ids.json";
+const fixturePath = "src/shared/plate/test-fixtures/catalogue-ids.json";
 const ours = JSON.parse(readFileSync(fixturePath, "utf8")).ids;
 for (const name of Object.keys(ours)) {
   if (JSON.stringify(ours[name]) !== JSON.stringify(ids[name])) {
@@ -216,7 +216,7 @@ const read = oldPlates.map((plate) => ({
   reading: legacy.decodeProfile(plate, ids),
 }));
 
-const out = "src/features/plate/test-fixtures/legacy-plates.json";
+const out = "src/shared/plate/test-fixtures/legacy-plates.json";
 writeFileSync(
   out,
   `${JSON.stringify(

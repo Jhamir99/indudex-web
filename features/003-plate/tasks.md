@@ -1,5 +1,7 @@
 # Tasks: Plate
 
+> Paths: the plate's code moved from `src/features/plate/` to `src/shared/plate/` on 2026-12-02 (`004-offer-pile` T001), since the search, the filters and the CV reader all use it. The paths below are as built.
+
 Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name the functional requirements (FR) they cover and have a verifiable "Done when". Tick the box only when the "Done when" is true. Each takes 20-45 minutes; split one if it does not fit in one sitting.
 
 **Check for every task:** `pnpm lint && pnpm format:check && pnpm typecheck && pnpm test:run` is green; T010 also runs `pnpm test:e2e`.

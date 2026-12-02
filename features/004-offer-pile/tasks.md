@@ -6,8 +6,9 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 
 ## Part A — Ground
 
-- [ ] **T001 — The plate, shared** · FR: — · Depends: —
+- [x] **T001 — The plate, shared** · FR: — · Depends: —
       Done when: `src/features/plate/` is `src/shared/plate/` (moved with `git mv`, tests and fixtures along); every test passes unchanged in what it checks; ESLint's boundaries pass; `CLAUDE.md`, `docs/plate-format.md`, `features/003-plate/{plan,tasks}.md` and `scripts/legacy-plates.mts` name the new paths. A commit of its own.
+      2026-12-02: done. `git mv src/features/plate src/shared/plate`; nothing outside it imported it. Paths updated in `.prettierignore`, `CLAUDE.md`, `docs/plate-format.md`, `scripts/legacy-plates.mts`, and a note at the top of `features/003-plate/{plan,tasks}.md`. 410 tests pass.
 - [ ] **T002 — The API's types** · FR: FR-1, FR-16 · Depends: —
       Done when: `pnpm api:types` against indudex-api (`pnpm dev` there) regenerates `src/lib/api/schema.d.ts` with `/pile`, `/pile/status`, the version's files and the catalogues; `pile-files.ts` names the generated types the feature uses (offer, index, catalogues, word files) and wraps each GET; a test with `openapi-msw` answers one of each.
 - [ ] **T003 — Real fixtures** · FR: — · Depends: T002

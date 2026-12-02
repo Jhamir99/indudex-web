@@ -2,6 +2,8 @@
 
 Implements `spec.md` (FR-1 to FR-7). Status: done (2026-12-02); approved on 2026-11-29, with the decisions of section 8. Nothing here is implemented yet.
 
+> Paths: the plate's code moved from `src/features/plate/` to `src/shared/plate/` on 2026-12-02 (`004-offer-pile` T001), since the search, the filters and the CV reader all use it. The paths below are as built.
+
 ## 1. Constitution and spec check
 
 - The spec rules: every item below maps to an FR; what the spec does not say is in "Decisions" (section 8).

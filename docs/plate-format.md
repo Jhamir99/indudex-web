@@ -1,6 +1,6 @@
 # The plate format
 
-The plate is the visitor's whole search profile packed into a short code after the `#` of the address (`#p=<plate>`), so it can be copied, pasted and bookmarked and never reaches a server. This is **version 6**, the legacy site's format byte for byte (`app/lib/codec.ts` at JustJans/indudex@9fba678; its `docs/CODEC.md` was left at version 5). Implemented in `src/features/plate/` (`codec.ts`, `format/`, `profile.ts`), held to plates made by the legacy's own code (`test-fixtures/legacy-plates.json`, `scripts/legacy-plates.mts`).
+The plate is the visitor's whole search profile packed into a short code after the `#` of the address (`#p=<plate>`), so it can be copied, pasted and bookmarked and never reaches a server. This is **version 6**, the legacy site's format byte for byte (`app/lib/codec.ts` at JustJans/indudex@9fba678; its `docs/CODEC.md` was left at version 5). Implemented in `src/shared/plate/` (`codec.ts`, `format/`, `profile.ts`), held to plates made by the legacy's own code (`test-fixtures/legacy-plates.json`, `scripts/legacy-plates.mts`).
 
 ## Layout
 
