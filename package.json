@@ -21,6 +21,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.84.0",
+    "modern-ahocorasick": "3.3.0",
     "next": "16.4.5",
     "next-intl": "^4.14.9",
     "next-themes": "^0.4.6",

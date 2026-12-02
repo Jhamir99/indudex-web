@@ -31,8 +31,9 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 - [x] **T007 — The order** · FR: FR-11 · Depends: T005
       Done when: `sortOffers`, `newestFirst`, `splitVia` and `OLD_DAYS` are ported with the legacy's cases; the same offers in any arrival order give the same list.
       2026-12-02: done. `judge/order.ts`: `sortOffers`, `newestFirst`, `splitVia`, `OLD_DAYS`, `dayBefore` (the legacy's `time.ts`). An unknown country (`zz`, or the legacy's `""`) sorts after remote work, as the legacy's empty one did; the legacy ranked `zz` among the other countries only because its pile never wrote it. The legacy's cases pass, and 500 real offers give the same list in any arrival order.
-- [ ] **T008 — Places in the words** · FR: FR-13 · Depends: T005
+- [x] **T008 — Places in the words** · FR: FR-13 · Depends: T005
       Done when: `modern-ahocorasick` 3.3.0 is installed (pnpm) and imported only by `query.ts`, dynamically; `compileGazetteer`, `countryNames`, `readQuery` and `scopeCountries` pass the legacy's `test/query.test.mjs` ported, and its cases over the real `places.json` fixture ("Bergen, Norway", "Orange", "cerca de Vigo", "Valencia").
+      2026-12-02: done. `modern-ahocorasick` 3.3.0 (the legacy's own version, which it copied into `app/vendor/`) installed with pnpm and imported only by `words/query.ts`, dynamically (`loadMatcher`). The cue, link and surroundings words (17, 33, 11) copied by a script. The legacy's `query.test.mjs` cases of the reading and of the place made of it pass (its builder's cases of names used as words are the processor's); over the real `places.json` and the countries' `Intl` names: "Bergen, Norway", "cerca de Vigo", "Valencia", "PLC Girona", "Deutschland", the Catalan "Alemanya", and an ambiguous name read as a town only after "in".
 - [ ] **T009 — The word index** · FR: FR-14 · Depends: T005, T002
       Done when: `offersWithWords` and `offersNumbered` read the version's word files through `pile-files.ts`; the legacy's `test/word-index.test.mjs` passes ported; with `msw` and the real word files, only the files of the words typed are asked, and the next page asks only its blocks.
 
