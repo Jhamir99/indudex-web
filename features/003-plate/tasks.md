@@ -26,7 +26,7 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency, name th
       Done when: `plateFromHash`, `hashWithPlate` and `writePlate` (replaceState + `hashchange`) and the `usePlate` hook exist; tests cover `#p=…`, other parts kept, `p` removed for an empty plate, no history entry, and the hook updating after `writePlate`.
 - [x] **T009 — A pasted plate** · FR: FR-7 · Depends: T003
       Done when: `isPlate` and `plateFromPasted` recognise a plate alone, with `p=` and with `#p=`, and not ordinary words; tested.
-- [ ] **T010 — The plate across languages, end to end** · FR: FR-6, NFR "same in every locale" · Depends: T008
+- [x] **T010 — The plate across languages, end to end** · FR: FR-6, NFR "same in every locale" · Depends: T008
       Done when: `e2e/plate.spec.ts` opens `/es#p=<a fixture plate>&q=x`, switches to Català with the language menu and finds the same `#p=…&q=x` under `/cat`, on mobile, tablet and desktop.
 - [ ] **T011 — Close 003-plate** · FR: FR-1 to FR-7 · Depends: T007, T009, T010
       Done when: the check for every task and `pnpm test:e2e` are green; `docs/plate-format.md` documents version 6 and its history; `CLAUDE.md`, `MEMORY.md` and `features/README.md` are updated as in plan section 7.
