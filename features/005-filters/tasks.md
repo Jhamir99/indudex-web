@@ -19,10 +19,11 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 
 ## Part B — The panel's logic
 
-- [ ] **T004 — The panel's state** · FR: FR-15, FR-16 · Depends: T002
+- [x] **T004 — The panel's state** · FR: FR-15, FR-16 · Depends: T002
       Done when: `use-filters.ts` ports the legacy's `useFilters` (choose, a family's specialties dropped with it, reset from an address, clear, pending, the code) and `summaries.ts` says each section's set values and the Filters count; tests with Testing Library over the real catalogues.
+      2026-12-02: done. `panel/use-filters.ts` (`useFilters(pile, locale)`: choose, reset, clear, settle, pending, the code; the area actions `tickCountry`, `tickArea`, `tickAllAreas`, `tickAllProvinces`, `pickArea`) and `panel/summaries.ts` (`setSections`, `listed`, `summaries`). Taken from T005 to make it: `places/area-lists.ts`, the legacy's `areas`, `area-lists` and `area-names` rules as pure functions that return new ticks (the legacy changed its sets in place), with the legacy's `test/areas.test.mjs` cases ported and the real `regions.json` (Catalonia alone `ES51`, Girona alone `ES512`, Catalan names on Catalan pages). The tests read 004's fixtures from disk through `test-pile.ts`, since importing another feature's files is refused.
 - [ ] **T005 — Places** · FR: FR-6 · Depends: T003, T004
-      Done when: `area-lists.ts` passes the legacy's `test/areas.test.mjs` cases ported and the spec's cases over the real `regions.json` (Spain whole: no `a`; Catalonia alone: `ES51`; Girona alone: `ES512`; Spain unticked forgets its regions); `places-section.tsx` lists the countries with offers by name in the locale, the ticked first, Remote, the regions unfolded, the search box ticking a found area's country; component tests.
+      Done when: (`area-lists.ts` came with T004) `places-section.tsx` lists the countries with offers by name in the locale, the ticked first, Remote, the regions unfolded, the search box ticking a found area's country; component tests.
 - [ ] **T006 — Occupations** · FR: FR-7 · Depends: T003, T004
       Done when: `family-lists.ts` gives the groups' families with offers in the countries ticked, the fullest first, a named family kept at zero, a ticked family's specialties; `occupations-section.tsx` with its search box and "Nothing matches"; tests over the real index and catalogues (Belgium, 7233, "naval").
 - [ ] **T007 — The other sections** · FR: FR-8 to FR-13 · Depends: T003, T004
