@@ -54,5 +54,6 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 
 ## Part D — Close
 
-- [ ] **T013 — Close** · FR: all · Depends: T012
+- [x] **T013 — Close** · FR: all · Depends: T012
       Done when: `AGENTS.md`, `CLAUDE.md`, `MEMORY.md` and `features/README.md` (done) are updated; every check, e2e included, green.
+      2026-12-03: done. `AGENTS.md` (a feature imports another only through its `index.ts`, T001), `CLAUDE.md` (the search page, the filters' layout, the new shadcn components, the tests' fixtures), `MEMORY.md` and `features/README.md` (done) updated; every check green, the e2e suite included (108).

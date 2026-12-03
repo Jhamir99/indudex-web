@@ -1,28 +1,26 @@
 # MEMORY
 
-Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`. Last updated: 2026-12-02.
+Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`. Last updated: 2026-12-03.
 
 ## Current state
 
 **Built**
 
-- Next.js 16 App Router app with Tailwind v4 under `src/app/[locale]/`.
-- i18n with next-intl: `en`, `es`, `ca` (URL prefixes `/en`, `/es`, `/cat`), middleware in `src/proxy.ts`, messages in `messages/*.json` with a test that keeps the keys identical.
-- Typed API client `src/lib/api/client.ts` (openapi-fetch); types generated into `src/lib/api/schema.d.ts` (currently only `/health`). Base URL from `NEXT_PUBLIC_API_URL`.
-- Site shell (`002-site-shell`, done 2026-11-29): header (brand, language menu with flags keeping the `#`, theme button), skip link, 1200 px page frame, `src/shared/page` headings, 404 in the address's language; the legacy's look (colours on shadcn's tokens, Barlow, Barlow Condensed, Archivo).
-- Plate (`003-plate`, done 2026-12-02): the legacy's profile code at version 6, byte for byte (held to 267 plates made by the legacy's own code and its hand-written v2-v5 plates), in the address's `p` part; not decoded on a page yet. Format in `docs/plate-format.md`.
-- Placeholder home page (its content is `008-home`).
-- Tooling: Vitest + Testing Library, Playwright e2e on mobile/tablet/desktop with axe (`e2e/`), ESLint, Prettier, husky + lint-staged, GitHub Actions CI, Dependabot, Dockerfile, licence, README.
-
-**Not built yet**
-
-- Every feature from `004` on: CV reading, client-side matching and filtering, offer list and detail, filters UI, source attribution, "last rebuilt" notice, real API data (the API has no data endpoints yet).
+- Next.js 16 App Router, Tailwind v4, next-intl (`en`, `es`, `ca` under `/en`, `/es`, `/cat`; message keys kept identical by a test).
+- API client `src/lib/api/client.ts` (openapi-fetch), types from indudex-api's `/openapi.json` (`pnpm api:types`, run with indudex-api's `pnpm dev`): `/pile`, a version's files and catalogues.
+- Site shell (`002`, done 2026-11-29): header, language menu keeping the `#`, theme, 404; the legacy's look on shadcn's tokens.
+- Plate (`003`, done 2026-12-02), in `src/shared/plate/`: the legacy's code v6 byte for byte, in the address's `p`.
+- Search engine (`004`, done 2026-12-02): `useOfferPile(locale)`; held to the legacy's own answers over indudex.com's files (24,426 verdicts, 0 different).
+- Search page (`005`, done 2026-12-03) at `/[locale]`: the bar, the distance, the Filters panel, a status line until 006.
+- Tooling: Vitest + Testing Library + msw, Playwright on mobile/tablet/desktop with axe, ESLint (feature boundaries), Prettier, husky, CI, Docker.
 
 **Next**
 
-- `indudex-api` (sibling repo, github.com/Jhamir99/indudex-api) serves the pile since 2026-12-02 (its `002-published-dataset`): `GET /pile` → `{ version, index }`, then `/pile/{version}/offers/{file}`, `/words/{file}`, `places.json`, `regions.json`, `today.json`, cached for good; 404 `no-such-version` means read `/pile` again. Its `003-catalogues` serves each version's seven catalogues at `/pile/{version}/catalogues/{file}` (`families.json`, `occupations.json`, `countries.json`, `languages.json`, `degrees.json`, `seniority.json`, `vetoes.json`; indudex.com's are in the same order); the sources and their credit are in `/pile`'s index. `004-offer-pile` done (2026-12-02): the whole search engine, no screen; held to the legacy's own answers over real indudex.com files (24,426 verdicts, their order, the files chosen, 30 queries: 0 different). `005-filters` spec drafted 2026-12-02 (the search page at `/[locale]` with its bar and panel; the CV button waits for 007; a choice searched as the legacy did). Plan and tasks drafted (13 tasks; T001 lets a feature import another feature's `index.ts`, the owner's decision of 2026-12-02). Next: approve them, then build.
+- `006-results`: the list and the cards under the bar (source attribution, more on scroll), spec first. Then `007-cv-reader`, `008-home` (the page when nothing is asked), `009-about`, `010-company-directory`.
 
 ## Decisions
+
+- 2026-12-02 (owner, 005): a feature may import another feature's `index.ts` (ESLint checks it); 005 builds the search page at `/[locale]`; the CV button waits for 007; a choice is searched as the legacy did. Plan: a Search adds a history entry, a tick or a key does not; the words are written after a 400 ms pause over a page of the whole pile (words alone, the newest), since 004 searches whenever the address changes.
 
 - 2026-12-02 (owner, 004): the whole engine in 004 with no screen; Argus's title filter copied into TypeScript; `q`, `r`, `a`, `all`, `co`, `dbg` read with the legacy's names; a result's text folded in idle time, so the first word typed over a long list is as fast as the rest. Why: the screens of 005 and 006 build on one tested engine; the legacy's links keep working; typing over 20,000 offers took 250 ms on the first key on a slow phone.
 - 2026-12-02 (004): the plate moved to `src/shared/plate/` (the search, the filters and the CV reader all use it; ESLint forbids importing another feature's code).

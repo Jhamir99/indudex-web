@@ -1,6 +1,6 @@
 # Plan: Filters
 
-Implements `spec.md` (FR-1 to FR-17). Status: approved (2026-12-02). A port of the legacy's search page, bar and panel (`web/app/features/search/{SearchPage.tsx,hash.ts,filters/*}`, `web/app/components/places/*`, `app/lib/{areas,area-lists}.ts` and `test/areas.test.mjs` at `26dba50`) onto `004-offer-pile`'s engine, with this repo's UI (shadcn/ui on Base UI, Tailwind v4, the legacy's look carried by the tokens of `002-site-shell`).
+Implements `spec.md` (FR-1 to FR-17). Status: done (2026-12-03). A port of the legacy's search page, bar and panel (`web/app/features/search/{SearchPage.tsx,hash.ts,filters/*}`, `web/app/components/places/*`, `app/lib/{areas,area-lists}.ts` and `test/areas.test.mjs` at `26dba50`) onto `004-offer-pile`'s engine, with this repo's UI (shadcn/ui on Base UI, Tailwind v4, the legacy's look carried by the tokens of `002-site-shell`).
 
 ## 1. Constitution and spec check
 
