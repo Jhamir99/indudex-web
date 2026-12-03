@@ -87,6 +87,21 @@ describe("the search page (FR-1, FR-16)", () => {
     expect(screen.getByRole("checkbox", { name: "Bélgica" })).toBeChecked();
   });
 
+  it("lists the search's offers under the count, with when they were updated", async () => {
+    renderIn("es", <SearchPage />);
+    go(`#p=${plate}`);
+    await waitFor(
+      () =>
+        expect(
+          screen.getAllByRole("heading", { level: 3 }).length,
+        ).toBeGreaterThan(0),
+      {
+        timeout: 5000,
+      },
+    );
+    expect(screen.getByText(/Ofertas actualizadas/)).toBeInTheDocument();
+  });
+
   it("says when the pile is not published, and offers Try again on an error", async () => {
     server.use(
       http.get("/pile", () =>

@@ -13,6 +13,7 @@ import {
 import { decodePlate } from "@/shared/plate/codec";
 import { plateFromPasted } from "@/shared/plate/address/pasted-plate";
 import { normaliseProfile } from "@/shared/plate/profile";
+import { Results } from "@/features/results";
 import { useLocationHash } from "@/shared/use-location-hash";
 import { Button } from "@/shared/ui/button";
 import { DistancePill } from "./bar/distance-pill";
@@ -26,14 +27,14 @@ import { useFilters } from "./panel/use-filters";
 import { StatusLine } from "./status-line";
 
 // The search page (spec FR-1 to FR-16): the bar, the Filters button and the panel over 004's search, which follows
-// the address after `#`. The results are 006's; until then, a status line says what the search is doing.
+// the address after `#`. Under the status line, the results (006).
 
 const PANEL_ID = "filters-panel";
 
 export function SearchPage() {
   const locale = useLocale();
   const t = useTranslations("SearchPage");
-  const { state, view, pile, retry } = useOfferPile(locale);
+  const { state, view, pile, retry, more } = useOfferPile(locale);
   const hash = useLocationHash();
   const filters = useFilters(pile, locale);
   const [open, setOpen] = useState(false);
@@ -165,6 +166,13 @@ export function SearchPage() {
         />
       )}
       <StatusLine state={state} view={view} onRetry={retry} />
+      <Results
+        state={state}
+        view={view}
+        pile={pile}
+        more={more}
+        locale={locale}
+      />
     </div>
   );
 }
