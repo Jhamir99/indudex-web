@@ -16,7 +16,7 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 
 **Next**
 
-- `006-results`: the list and the cards under the bar (source attribution, more on scroll), spec first. Then `007-cv-reader`, `008-home` (the page when nothing is asked), `009-about`, `010-company-directory`.
+- `006-results`: spec drafted 2026-12-03 (cards with the town to Maps and the employer as text until 010, Show original, the seen marks on this device, more on scroll, the empty state with `dbg`, the update line always). Plan and tasks drafted (10 tasks; a feature of its own that 005's page renders). Next: approve them, then build. Then `007-cv-reader`, `008-home` (the page when nothing is asked), `009-about`, `010-company-directory`.
 
 ## Decisions
 
