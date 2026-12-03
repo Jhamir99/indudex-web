@@ -15,7 +15,7 @@ test("Catalan is served under /cat with lang=ca", async ({ page }) => {
 
   await expect(page.locator("html")).toHaveAttribute("lang", "ca");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Troba la teva propera feina",
+    "Cercador de feina tècnica a Europa",
   );
 });
 

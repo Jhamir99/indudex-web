@@ -39,6 +39,13 @@ describe("what Search asks for (FR-2, FR-3)", () => {
       });
   });
 
+  it("takes a plate by its checksum while the pile is not in yet", () => {
+    expect(
+      searchHash({ typed: plate, code: "", areas: [], hash: "", ids: null })
+        .plateRead,
+    ).toBe(true);
+  });
+
   it("says what looks like a code but does not read, and searches it as words", () => {
     const broken = `${plate.slice(0, -2)}Z9`;
     expect(looksLikeCode(broken)).toBe(true);

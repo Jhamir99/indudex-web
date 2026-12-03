@@ -36,11 +36,13 @@ export function searchHash({
     r: address.r !== 100 ? String(address.r) : "",
     dbg: address.dbg ? "1" : "",
   };
-  // A pasted plate is known by its checksum (003); a broken one is not a plate, but may still look like one.
+  // A pasted plate is known by its checksum (003); a broken one is not a plate, but may still look like one. Before
+  // the pile is in there are no catalogue ids to read it with: the checksum is enough, and the search says so if it
+  // then cannot be read.
   const pasted = plateFromPasted(typed);
-  if (pasted && ids) {
+  if (pasted) {
     try {
-      decodePlate(pasted, ids);
+      if (ids) decodePlate(pasted, ids);
       return {
         hash: hashOf({ p: pasted, ...kept }),
         unreadable: false,
