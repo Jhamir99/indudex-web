@@ -29,8 +29,9 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 
 ## Part C — The list and the page
 
-- [ ] **T006 — The list** · FR: FR-1, FR-2 · Depends: T005
+- [x] **T006 — The list** · FR: FR-1, FR-2 · Depends: T005
       Done when: `list/offer-list.tsx` and `list/use-show-more.ts`: the employers' offers, then "Via intermediaries (N)" and theirs; 40, then 40 more, the count kept for the same search and reset for a new one; the button pressing itself near the view (a mocked `IntersectionObserver`); a words-only result asking `more()` once per press and never while a page loads; tests.
+      2026-12-03: done. `list/use-show-more.ts` (`useShowMore(key)`: forty, kept for the same key, reset for a new one; `useAutoPress`: an `IntersectionObserver` one screen ahead) and `list/offer-list.tsx` (`OfferList`: the employers' cards, "Via intermediaries (N)" and theirs once the employers' are shown, Show more with what is left, a words-only search's `more()` past its page, disabled while loading). The test helpers now pass the provider as a `wrapper`, so a `rerender` keeps it (both features). Tests with a stand-in `IntersectionObserver`.
 - [ ] **T007 — No results, dbg and the update line** · FR: FR-9, FR-10 · Depends: T002, T006
       Done when: `empty/empty-state.tsx` (0 of N, the stages that left some out with their counts, how to loosen), `empty/dropped-box.tsx` (with `dbg`, the first 300 with their stage and reason), `update-line.tsx` (updated N ago from `generated_at`, every offer links to its source, the warning when `crawled_at` is more than two days old); `results.tsx` choosing list or empty state; tests with a fixed clock.
 - [ ] **T008 — On the search page** · FR: FR-1, FR-11 · Depends: T007
