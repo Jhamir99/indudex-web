@@ -31,8 +31,10 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 - [x] **T007 — The other sections** · FR: FR-8 to FR-13 · Depends: T003, T004
       Done when: experience, languages, degrees, title includes and excludes (`words-box.tsx`: commas, 8 words, 24 bytes, said back as typed), date posted, work mode, contract and pay (0 to 999, pay stated) set the plate's fields; component tests for each.
       2026-12-03: done. `choices/`: `option-group.tsx` (one or several options, Base UI toggle group), `experience-section.tsx` (the levels named by the seniority catalogue, the plate's years), `tick-list-section.tsx` (languages by the browser's names, degrees by the catalogue's), `words-box.tsx` (`wordsIn`; the plate's own normalising keeps 8 words of 24 bytes), `more-sections.tsx` (date posted, work mode, contract, pay; `payOf` keeps more than 999 at 999, as `normaliseProfile` does). The plan's one file per section became four files for six sections: they are a few lines each. Tests in Spanish for each.
-- [ ] **T008 — The code row** · FR: FR-14 · Depends: T004
+- [x] **T008 — The code row** · FR: FR-14 · Depends: T004
       Done when: `code-row.tsx` shows the code, copies it (the note announced; selected when the browser refuses), reads a code committed over it (ticks it; a broken one said; empty clears; one with a town searched at once); component tests with the clipboard mocked and the legacy's plates.
+
+      2026-12-03: done. `panel/code-row.tsx` (`CodeRow({ code, onCode })`): the code shown and replaced when the filters change it; Copy (Lucide's copy icon, a tick for 2 s) writes the clipboard and says so in a `role="status"` line; a refusal selects the code and says so; a code committed (Enter, or leaving the box) is handed to `onCode`, which answers `read`, `cleared` or `unreadable` (said under the box). What a code does (tick its filters, or search at once when it holds a town) is the page's, T009 and T011. Tests with the clipboard mocked and a plate made by the legacy's own code, with `#p=` in front too.
 
 ## Part C — The page
 
