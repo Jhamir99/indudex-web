@@ -65,6 +65,15 @@ describe("writing the address", () => {
     expect(window.history.length).toBe(before);
     expect(heard).toHaveBeenCalledOnce();
   });
+
+  it("never passes the router's own state, so Next's router learns the new address", () => {
+    // Next's patched replaceState ignores a write carrying its `__NA` state, then writes its older address back.
+    window.history.replaceState({ __NA: true }, "", "/en#q=old");
+    const spy = vi.spyOn(window.history, "replaceState");
+    replaceHash("#q=new");
+    expect(spy).toHaveBeenCalledWith(null, "", "/en#q=new");
+    spy.mockRestore();
+  });
 });
 
 describe("a search the visitor asks for (005 FR-2)", () => {

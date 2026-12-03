@@ -48,6 +48,14 @@ describe("writePlate", () => {
     expect(history.length).toBe(entries);
   });
 
+  it("never passes the router's own state, so Next's router learns the new address", () => {
+    history.replaceState({ __NA: true }, "", "/es#q=naval");
+    const spy = vi.spyOn(history, "replaceState");
+    writePlate("BgAAAA");
+    expect(spy).toHaveBeenCalledWith(null, "", "/es#q=naval&p=BgAAAA");
+    spy.mockRestore();
+  });
+
   it("tells whoever follows the hash that it changed", () => {
     const heard = vi.fn();
     window.addEventListener("hashchange", heard);

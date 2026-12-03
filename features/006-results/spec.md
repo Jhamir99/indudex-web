@@ -1,6 +1,6 @@
 # Spec: Results
 
-Status: approved (2026-12-03). Written from the outline, the legacy's results (`web/app/features/search/results/{OfferList,OfferCard,OfferMeta,OfferDetails,ShareButton,Empty}.tsx`, `useDetails.ts`, `web/app/hooks/useAutoMore.ts`, `web/app/lib/memory.ts`, the result lines of `SearchPage.tsx` and `view.ts`, `app/lib/contract.ts` at `26dba50`), the search engine of `004-offer-pile` and the page of `005-filters`, and the owner's answers of 2026-12-03: a card's town opens Google Maps and its employer stays text until the company directory (`010`) links it; a translated title keeps "Show original", and an untranslated one says why; the results always end with when the offers were updated, warning when the sources were read more than two days ago.
+Status: done (2026-12-03). Written from the outline, the legacy's results (`web/app/features/search/results/{OfferList,OfferCard,OfferMeta,OfferDetails,ShareButton,Empty}.tsx`, `useDetails.ts`, `web/app/hooks/useAutoMore.ts`, `web/app/lib/memory.ts`, the result lines of `SearchPage.tsx` and `view.ts`, `app/lib/contract.ts` at `26dba50`), the search engine of `004-offer-pile` and the page of `005-filters`, and the owner's answers of 2026-12-03: a card's town opens Google Maps and its employer stays text until the company directory (`010`) links it; a translated title keeps "Show original", and an untranslated one says why; the results always end with when the offers were updated, warning when the sources were read more than two days ago.
 
 ## 1. Context and goal
 

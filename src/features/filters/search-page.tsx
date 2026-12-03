@@ -53,15 +53,8 @@ export function SearchPage() {
     window.addEventListener("popstate", back);
     return () => window.removeEventListener("popstate", back);
   }, []);
-  // The addresses this page writes itself: the bar takes words from the address only when someone else wrote it (a
-  // link, Back), never from a change of its own that React draws late, after newer typing (found by e2e under load).
-  const written = useRef<string | null>(null);
-  const write = (next: string) => {
-    written.current = next;
-    replaceHash(next);
-  };
   const commit = (next: string) => {
-    write(next);
+    replaceHash(next);
     committed.current = next;
   };
 
@@ -75,7 +68,6 @@ export function SearchPage() {
     commit,
   );
   const bar = useBar({
-    write,
     pageOfPile: Boolean(result?.words || result?.newestOnly),
   });
 
@@ -87,7 +79,6 @@ export function SearchPage() {
   // over (found by e2e: the second search asked for the first's words).
   useEffect(() => {
     const address = readSearchAddress(hash);
-    if (hash === written.current) return;
     if (typed.trim() !== address.q) setTyped(address.q);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- typed is read as it is when the address changes
   }, [hash]);
@@ -129,14 +120,9 @@ export function SearchPage() {
     const before = committed.current;
     if (before !== null && before !== window.location.hash) {
       const { pathname, search: query } = window.location;
-      window.history.replaceState(
-        window.history.state,
-        "",
-        `${pathname}${query}${before}`,
-      );
+      window.history.replaceState(null, "", `${pathname}${query}${before}`);
     }
     committed.current = asked.hash;
-    written.current = asked.hash;
     pushHash(asked.hash);
   };
 

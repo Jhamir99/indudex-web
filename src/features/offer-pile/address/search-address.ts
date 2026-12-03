@@ -71,7 +71,9 @@ function writeHash(hash: string, add: boolean) {
   const url = `${pathname}${search}${hash}`;
   if (add && hash !== window.location.hash)
     window.history.pushState(null, "", url);
-  else window.history.replaceState(window.history.state, "", url);
+  // null, never history.state: Next's router (which keeps its own copy of the address and writes it back when it next
+  // draws) is told of the change only when its state is not passed in; it copies that state into the entry itself.
+  else window.history.replaceState(null, "", url);
   window.dispatchEvent(
     new HashChangeEvent("hashchange", { oldURL, newURL: window.location.href }),
   );

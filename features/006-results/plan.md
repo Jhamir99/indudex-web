@@ -1,6 +1,6 @@
 # Plan: Results
 
-Implements `spec.md` (FR-1 to FR-12). Status: approved (2026-12-03). A port of the legacy's results (`web/app/features/search/results/*`, `web/app/hooks/useAutoMore.ts`, `web/app/lib/memory.ts`, `app/lib/{contract,i18n}.ts`'s card words, `view.ts`'s stages at `26dba50`) onto `004-offer-pile`'s view and `005-filters`' search page, in this repo's UI (shadcn/ui on Base UI, Tailwind v4, the legacy's look on the site's tokens).
+Implements `spec.md` (FR-1 to FR-12). Status: done (2026-12-03). A port of the legacy's results (`web/app/features/search/results/*`, `web/app/hooks/useAutoMore.ts`, `web/app/lib/memory.ts`, `app/lib/{contract,i18n}.ts`'s card words, `view.ts`'s stages at `26dba50`) onto `004-offer-pile`'s view and `005-filters`' search page, in this repo's UI (shadcn/ui on Base UI, Tailwind v4, the legacy's look on the site's tokens).
 
 ## 1. Constitution and spec check
 

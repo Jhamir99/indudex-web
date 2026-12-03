@@ -33,11 +33,9 @@ export function writePlate(plate: string) {
   if (hash === window.location.hash) return;
 
   const { pathname, search } = window.location;
-  window.history.replaceState(
-    window.history.state,
-    "",
-    `${pathname}${search}${hash}`,
-  );
+  // null, not history.state: Next's router is told of a write only when its own state is not passed in, and an
+  // entry it was not told of is written back over later with its older address (found by e2e under load).
+  window.history.replaceState(null, "", `${pathname}${search}${hash}`);
   window.dispatchEvent(
     new HashChangeEvent("hashchange", { oldURL, newURL: window.location.href }),
   );

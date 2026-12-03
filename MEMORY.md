@@ -11,14 +11,19 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 - Site shell (`002`, done 2026-11-29): header, language menu keeping the `#`, theme, 404; the legacy's look on shadcn's tokens.
 - Plate (`003`, done 2026-12-02), in `src/shared/plate/`: the legacy's code v6 byte for byte, in the address's `p`.
 - Search engine (`004`, done 2026-12-02): `useOfferPile(locale)`; held to the legacy's own answers over indudex.com's files (24,426 verdicts, 0 different).
-- Search page (`005`, done 2026-12-03) at `/[locale]`: the bar, the distance, the Filters panel, a status line until 006.
+- Search page (`005`, done 2026-12-03) at `/[locale]`: the bar, the distance, the Filters panel, the status line.
+- Results (`006`, done 2026-12-03): the cards (town to Maps, employer as text until 010, Show original, Share, Details), forty at a time and more on scroll, the seen marks on this device, the empty state with `dbg`, the update line.
 - Tooling: Vitest + Testing Library + msw, Playwright on mobile/tablet/desktop with axe, ESLint (feature boundaries), Prettier, husky, CI, Docker.
 
 **Next**
 
-- `006-results`: spec drafted 2026-12-03 (cards with the town to Maps and the employer as text until 010, Show original, the seen marks on this device, more on scroll, the empty state with `dbg`, the update line always). Plan and tasks drafted (10 tasks; a feature of its own that 005's page renders). Next: approve them, then build. Then `007-cv-reader`, `008-home` (the page when nothing is asked), `009-about`, `010-company-directory`.
+- `007-cv-reader`: write its spec. Then `008-home` (the page when nothing is asked; reuses 006's `OfferCard`), `009-about`, `010-company-directory`.
+- For `009`'s privacy page: it must say what the results keep in this browser (`localStorage` `indudex:seen`: the ids of offers opened, the last 3,000 for 90 days; `sessionStorage` `indudex:opened`: the cards with details open, this tab only) and offer to forget them.
+- Open question for the owner: the Filters' minimum pay is a number box; the legacy offered a fixed list of amounts.
 
 ## Decisions
+
+- 2026-12-03 (owner, 006): the town opens Google Maps, the employer waits for 010; "Show original" and "Untranslated" kept; the update line always, the warning past two days. Plan: the results are a feature of their own (`src/features/results/`) that 005's page renders; the legacy's storage keys and limits, so marks made on indudex.com keep working.
 
 - 2026-12-02 (owner, 005): a feature may import another feature's `index.ts` (ESLint checks it); 005 builds the search page at `/[locale]`; the CV button waits for 007; a choice is searched as the legacy did. Plan: a Search adds a history entry, a tick or a key does not; the words are written after a 400 ms pause over a page of the whole pile (words alone, the newest), since 004 searches whenever the address changes.
 
@@ -37,6 +42,8 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 
 ## Mistakes to avoid
 
+- A Playwright run that hangs for minutes: a stale `next start` still holds port 3100 (the config reuses it). Free it first: `lsof -ti tcp:3100 | xargs kill`.
+- `history.replaceState(history.state, …)` is a trap with the App Router: Next's patch skips a write carrying its own state (`__NA`), and its router later writes its older address back over ours. Pass `null` (found by logging history calls in e2e; it failed one run in four, only under load).
 - A check script piped into `tail` (`sh ci.sh | tail`) hides its failure and the commit goes through (the hook only lints and formats): run checks without a pipe.
 - openapi-fetch keeps the `fetch` of when the client was made: tests' msw is installed later, so `client.ts` looks it up at each call.
 
