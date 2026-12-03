@@ -57,7 +57,7 @@ _Acceptance:_ The legacy's `test/areas.test.mjs` cases of the ticks and codes (`
 
 **FR-7 — Occupations.**
 The occupations section shall list the families grouped as the catalogue groups them, each group's families with offers in the countries ticked (all countries when none is), the fullest first (by the index's counts; the counts are not shown), and any family the plate names even at zero. A ticked family shows its specialties (the catalogue's occupations of that family with offers, the fullest first); unticking a family drops its specialties. A search box narrows the rows by name, in the page's language; "Nothing matches" when no row holds the words; a ticked row stays listed.
-_Acceptance:_ Tests over the real index and catalogues: Belgium ticked lists Belgium's families, the fullest first; ticking 7233 shows its specialties; unticking it drops them from the plate; "naval" in the box keeps only rows naming it.
+_Acceptance:_ Tests over the real index and catalogues: Belgium ticked lists Belgium's families, the fullest first; ticking 7233 shows its specialties; unticking it drops them from the plate; a word in the box keeps only the families, and the specialties shown under ticked ones, whose names hold it (as the legacy: a specialty is found only under a ticked family).
 
 **FR-8 — Experience.**
 The experience section shall offer the level (any, junior, mid-level, senior) and "Up to N years" (the plate's steps: any, 1, 2, 3, 5, 7, 10, 15).
