@@ -12,8 +12,10 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 - [x] **T002 — The reasons in words** · FR: FR-9, FR-12 · Depends: T001
       Done when: `words/reasons.ts` turns each of 004's reason codes and its values into a message ("requires German", "more than 25 km from Vigo", "the title has the blocked word «senior»"); a test proves every code of 004's `Stop` has its words in the three languages; the stages' names ("left out by country", …) likewise.
       2026-12-03: done. `words/reasons.ts`: `REASON_KEYS` and `STAGE_KEYS` typed by 004's `Stop` and stages (a code without words does not compile), `reasonText` wording each code's values (a country's name, places joined by "or", languages by "and", the pay in euros). New namespaces `Reasons` (23 keys) and `Stages` (13): the legacy's Spanish and Catalan, and new translations for Argus's three title explanations, which the legacy showed in English on every page. A test checks every key in the three files.
-- [ ] **T003 — What the visitor opened** · FR: FR-8 · Depends: —
+- [x] **T003 — What the visitor opened** · FR: FR-8 · Depends: —
       Done when: `marks/marks.ts` ports the legacy's `memory.ts` (keys `indudex:seen` and `indudex:opened`, 3,000 for 90 days, 50 for the tab), every storage call guarded; `marks/use-marks.ts` reads them after hydration only; tests: marking, reading back after a reload of the module, expiry at 90 days, the old marks without a day counted from today, a throwing storage keeping marks for the page, nothing marked on the server's render.
+
+      2026-12-03: done. `marks/marks.ts` (`isSeen`, `markSeen`, `isOpened`, `keepOpened`, `subscribeToMarks`; the legacy's keys `indudex:seen` as `[id, day]` pairs, 3,000 for 90 days, and `indudex:opened`, 50; every storage call guarded) and `marks/use-marks.ts` (`useSeen`, `useOpened` through `useSyncExternalStore`, nothing marked on the server). Tests: the key and its pairs, a reload, 90 days, an old mark without a day, the 3,000 and the 50, a storage that throws, the server's render and a mark followed.
 
 ## Part B — The card
 
