@@ -11,6 +11,9 @@ import { OfferCard } from "../card/offer-card";
 import { useResultsWords } from "../card/use-words";
 import { useAutoPress, useShowMore } from "./use-show-more";
 
+// Numbers grouped as the legacy wrote them: 1.234 in Spanish too, which Intl leaves as 1234 by default.
+const GROUPED = { useGrouping: "always" } as const;
+
 // The list (spec FR-1, FR-2): the employers' own offers, then the intermediaries' after a line of their own; forty at
 // a time, Show more for the next forty, pressing itself as the visitor nears it. A words-only search holds a page of
 // the whole pile: Show more past it fetches the next page (`more`), never while one downloads.
@@ -63,7 +66,9 @@ export function OfferList({
       {view.via.length > 0 && count >= view.offers.length && (
         <>
           <p className="pt-2 font-head text-xs tracking-wide text-muted-foreground uppercase">
-            {t("viaIntermediaries", { count: format.number(viaCount) })}
+            {t("viaIntermediaries", {
+              count: format.number(viaCount, GROUPED),
+            })}
           </p>
           <ul className="flex flex-col gap-3">
             {theirs.map((offer) => (
@@ -87,7 +92,7 @@ export function OfferList({
           disabled={loading}
           onClick={press}
         >
-          {t("showMore", { count: format.number(left) })}
+          {t("showMore", { count: format.number(left, GROUPED) })}
         </Button>
       )}
     </div>
