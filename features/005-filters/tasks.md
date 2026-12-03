@@ -38,8 +38,9 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 
 ## Part C — The page
 
-- [ ] **T009 — The panel assembled and when it searches** · FR: FR-5, FR-15 · Depends: T005 to T008
+- [x] **T009 — The panel assembled and when it searches** · FR: FR-5, FR-15 · Depends: T005 to T008
       Done when: `filter-panel.tsx` and `section.tsx` put the code row, Clear and the sections in one column, two from `md`, each folding with what it has set; the Filters button counts the sections set; a choice is searched on close, on Search, and 400 ms after the last change when results are on screen (fake-timer tests), writing `p` and `a` with `replaceHash`.
+      2026-12-03: done. `panel/section.tsx` (a Base UI Collapsible: name, what it has set, a mark; the summary inside the trigger's name), `panel/filter-panel.tsx` (the code row, Clear, eleven sections in one column and two from `md`, the places and occupations open at first and spanning both columns), `panel/search-choices.ts` (`hashWithChoices` keeps the words, distance, `co` and `dbg`, drops `all` once a filter is set; `useSearchChoices` searches on demand, and 400 ms after the last change over results, through `replaceHash`). The Filters button and its count are the page's (T011). The panel's latest state reaches the search on close through a ref updated in an effect (React's rules refuse a write during render). Tests: the address written, fake-timer timing with and without results, the panel's sections and a summary following a tick, Clear.
 - [ ] **T010 — The bar** · FR: FR-2 to FR-4 · Depends: T002, T003
       Done when: `search-bar.tsx`, `distance-pill.tsx` and `use-bar.ts`: typing writes `q` (replace), Search pushes one entry (empty: `all`), the 400 ms re-search over words-only or newest results, a pasted plate read (or the note under the bar), the pill only with a town read; tests.
 - [ ] **T011 — The search page** · FR: FR-1, FR-16 · Depends: T009, T010
