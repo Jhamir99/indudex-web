@@ -139,7 +139,7 @@ export function PlacesSection({
                 {ticked && lists.regions.length > 1 && (
                   <button
                     type="button"
-                    className="min-h-11 rounded-md px-2 text-xs text-muted-foreground hover:bg-accent md:min-h-9"
+                    className="min-h-11 rounded-md px-2 text-xs text-muted-foreground hover:bg-accent hover:text-foreground aria-expanded:text-foreground md:min-h-9"
                     aria-expanded={unfolded}
                     onClick={() => toggleOpen(cc)}
                   >
