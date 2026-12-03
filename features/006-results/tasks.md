@@ -19,8 +19,9 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 
 ## Part B — The card
 
-- [ ] **T004 — Title, meta line and tags** · FR: FR-3, FR-4, FR-5 · Depends: T001
+- [x] **T004 — Title, meta line and tags** · FR: FR-3, FR-4, FR-5 · Depends: T001
       Done when: `card/title.tsx` (the link at the source, new tab, `noopener noreferrer`; Show original / Show translation; Untranslated and its reason), `card/meta-line.tsx` (employer as text; the town to Google Maps when the offer has a position, else text; the age), `card/tags.tsx` (the source credited, "via agency site", Adzuna's "Jobs by Adzuna" linked per country; pay, mode, contract, time, years); component tests in Spanish on real offers.
+      2026-12-03: done. `card/title.tsx` (`Title`, `sourceAddress`: only an http(s) address is a link; a click or a middle-button click marks the offer seen), `card/meta-line.tsx` (`MetaLine`: the employer as text, the town to `https://www.google.com/maps/search/?api=1&query=<lat>,<lon>` when the offer has a position and is not a campaign, named "Open … in Google Maps"; the age), `card/tags.tsx` (`SourceTag`, `Tags`), `card/use-words.ts`. The feature's test helpers: `test-render.tsx` (as 005's) and `test-offers.ts` (004's fixtures read from disk). Tests in Spanish: the link and its rel, the seen mark, Show original, Untranslated, no link for a `mailto:`, the Maps link, Adzuna per country, "vía la web de la agencia", each fact's tag. Spanish says two days ago "anteayer", as the legacy did.
 - [ ] **T005 — Details and Share** · FR: FR-6, FR-7 · Depends: T004
       Done when: `card/details.tsx` and `card/use-details.ts` (a disclosure with the rows of tools, languages, degree, towns, closing day; the card's own click, not on links or controls, not ending a selection, not the second of a double click); `card/share-button.tsx` (the share menu, else the copy with its tick and note, a refusal said); `card/offer-card.tsx` assembling the card, drawn as seen from T003's marks, an offer with no address having no link and no Share; component tests with `navigator.share` and the clipboard mocked.
 

@@ -1,0 +1,54 @@
+"use client";
+
+import type { Offer } from "@/features/offer-pile";
+import { ageText, townLine } from "../words/card-words";
+import { useResultsWords } from "./use-words";
+
+// Under a card's title (spec FR-4): the employer (text until the directory links it, 010), the town and its country
+// (opening Google Maps at the offer's position, on the visitor's click only), how long ago it was posted.
+export function MetaLine({
+  offer,
+  locale,
+  typedTowns,
+  now,
+}: {
+  offer: Offer;
+  locale: string;
+  typedTowns: readonly { lat: number; lon: number }[];
+  now?: number;
+}) {
+  const t = useResultsWords();
+  const town = townLine(offer, locale, typedTowns, t);
+  const age = ageText(offer.d || offer.fs, locale, now);
+  const mapped = !offer.m?.length && offer.ci && offer.g;
+  const bits = [
+    offer.c ? <span key="employer">{offer.c}</span> : null,
+    town ? (
+      mapped && offer.g ? (
+        <a
+          key="town"
+          href={`https://www.google.com/maps/search/?api=1&query=${offer.g[0]},${offer.g[1]}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t("openInMaps", { town })}
+          className="underline decoration-from-font underline-offset-2 hover:text-foreground"
+        >
+          {town}
+        </a>
+      ) : (
+        <span key="town">{town}</span>
+      )
+    ) : null,
+    age ? <span key="age">{age}</span> : null,
+  ].filter(Boolean);
+  return (
+    <p className="flex flex-wrap gap-x-2 text-sm text-muted-foreground">
+      {bits.map((bit, i) => (
+        <span key={i} className="flex gap-x-2">
+          {i > 0 && <span aria-hidden="true">·</span>}
+          {bit}
+        </span>
+      ))}
+    </p>
+  );
+}
