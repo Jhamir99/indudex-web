@@ -38,8 +38,10 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 - [x] **T008 — On the search page** · FR: FR-1, FR-11 · Depends: T007
       Done when: `results/index.ts` exports `Results` and `OfferCard`; 005's `search-page.tsx` renders `Results` under its status line; anything `Results` needs from 004 is exported by `offer-pile/index.ts`; the page's test shows a search's cards under the count.
       2026-12-03: done. `results/index.ts` exports `Results` and `OfferCard`; 005's `search-page.tsx` renders `Results` under its status line with `useOfferPile`'s `more` (004's entry already gave everything needed). The page's test lists a search's cards with the update line.
-- [ ] **T009 — End to end** · FR: FR-1 to FR-12 · Depends: T008
+- [x] **T009 — End to end** · FR: FR-1 to FR-12 · Depends: T008
       Done when: `e2e/results.spec.ts` passes on mobile, tablet and desktop: cards and tags, Show more by scrolling, details by the button and by a click on the card, Share's copy (Chromium), a followed title viewed after a reload, zero results' stages, `dbg`'s box, the update line, `/es` and `/cat`, no horizontal scroll at 360 px; axe with a card's details open, light and dark.
+
+      2026-12-03: done. `e2e/results.spec.ts` (a Belgian profile's plate; `navigator.share` removed so Share copies; no results with an occupation nobody has, and `dbg`), and `e2e/api-fixtures.ts` (`serveApi`, `legacyPlates`), now shared with 005's spec. With 40 cards drawn, 005's "Back after two searches" failed about one run in three under the full suite: the bar took back the first search's words from an address change React drew after newer typing, and a Search pushed over an entry typing had replaced. `search-page.tsx` now remembers the last search asked for (`committed`: a Search first puts it back on the current entry, then pushes its own) and the addresses it wrote itself (`written`: the bar follows only addresses someone else wrote, a link or Back). Five full runs since, 135 of 135 each.
 
 ## Part D — Close
 

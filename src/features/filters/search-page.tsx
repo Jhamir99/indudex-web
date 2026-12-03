@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { SlidersHorizontalIcon } from "lucide-react";
 import {
@@ -41,12 +41,41 @@ export function SearchPage() {
   const [leading, setLeading] = useState<string[]>([]);
   const [unreadable, setUnreadable] = useState(false);
 
+  // The address of the last search asked for (Search, a choice, the distance, or the browser's Back and Forward). Typing
+  // replaces the current entry with the words as they come; a Search first gives that entry its search back, then adds
+  // its own, so Back always returns to the previous search (FR-2).
+  const committed = useRef<string | null>(null);
+  useEffect(() => {
+    committed.current = window.location.hash;
+    const back = () => {
+      committed.current = window.location.hash;
+    };
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, []);
+  // The addresses this page writes itself: the bar takes words from the address only when someone else wrote it (a
+  // link, Back), never from a change of its own that React draws late, after newer typing (found by e2e under load).
+  const written = useRef<string | null>(null);
+  const write = (next: string) => {
+    written.current = next;
+    replaceHash(next);
+  };
+  const commit = (next: string) => {
+    write(next);
+    committed.current = next;
+  };
+
   const result =
     state.status === "done" || state.status === "searching"
       ? state.result
       : null;
-  const searchChoices = useSearchChoices(filters, state.status === "done");
+  const searchChoices = useSearchChoices(
+    filters,
+    state.status === "done",
+    commit,
+  );
   const bar = useBar({
+    write,
     pageOfPile: Boolean(result?.words || result?.newestOnly),
   });
 
@@ -54,9 +83,16 @@ export function SearchPage() {
   // stay as they are; words still being typed stay as typed.
   const { pending, reset } = filters;
   const { typed, setTyped } = bar;
+  // The bar follows the address only: the pile arriving later must not put back words the visitor has since typed
+  // over (found by e2e: the second search asked for the first's words).
   useEffect(() => {
     const address = readSearchAddress(hash);
+    if (hash === written.current) return;
     if (typed.trim() !== address.q) setTyped(address.q);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- typed is read as it is when the address changes
+  }, [hash]);
+  useEffect(() => {
+    const address = readSearchAddress(hash);
     if (!pile || pending) return;
     try {
       reset(
@@ -90,6 +126,17 @@ export function SearchPage() {
     setUnreadable(asked.unreadable);
     if (asked.plateRead) bar.setTyped("");
     filters.settle();
+    const before = committed.current;
+    if (before !== null && before !== window.location.hash) {
+      const { pathname, search: query } = window.location;
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${pathname}${query}${before}`,
+      );
+    }
+    committed.current = asked.hash;
+    written.current = asked.hash;
     pushHash(asked.hash);
   };
 
@@ -105,7 +152,7 @@ export function SearchPage() {
     try {
       const profile = decodePlate(plate, pile.ids);
       if (profile.place) {
-        replaceHash(hashOf({ p: plate }));
+        commit(hashOf({ p: plate }));
         return "read";
       }
       filters.reset(profile, []);
@@ -139,7 +186,7 @@ export function SearchPage() {
               );
               if (km === 100) parts.delete("r");
               else parts.set("r", String(km));
-              replaceHash(`#${parts}`);
+              commit(`#${parts}`);
             }}
           />
         )}
