@@ -22,12 +22,12 @@
     "cn": "^0.5.2",
     "lucide-react": "^1.84.0",
     "modern-ahocorasick": "3.3.0",
-    "next": "16.4.5",
+    "next": "16.4.6",
     "next-intl": "^4.14.9",
     "next-themes": "^0.4.6",
     "openapi-fetch": "^0.17.0",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -42,7 +42,7 @@
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^9",
-    "eslint-config-next": "16.4.5",
+    "eslint-config-next": "16.4.6",
     "eslint-config-prettier": "^10.1.8",
     "husky": "^9.1.7",
     "jsdom": "^31.0.0",
