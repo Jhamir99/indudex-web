@@ -14,6 +14,12 @@ describe("names in the page's language (FR-17)", () => {
     expect(labelOf(family, "ca")).toBe("Industrials i de producció");
     expect(labelOf(family, "en")).toBe("Industrial and production");
     expect(labelOf({ label: "Mechanical" }, "ca")).toBe("Mechanical");
+    expect(labelOf({ label: "Mechanical", es: "Mecánica" }, "ca")).toBe(
+      "Mecánica",
+    );
+    expect(labelOf({ label: "Mechanical", es: "Mecánica" }, "en")).toBe(
+      "Mechanical",
+    );
   });
 
   it("names languages and countries as the browser does in that language", () => {

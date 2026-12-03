@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { LoadedPile } from "@/features/offer-pile";
 import { Input } from "@/shared/ui/input";
-import { countryName } from "../labels";
+import { countryName } from "@/shared/labels";
 import type { Filters } from "../panel/use-filters";
 import { TickRow } from "../panel/tick-row";
 import { areaHits } from "./area-lists";

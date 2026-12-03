@@ -1,12 +1,15 @@
-// A catalogue entry's name in the page's language (spec FR-17): the catalogue's own label for it (es, ca, …), the
-// English `label` when it has none; languages and countries by the browser's own names, which the catalogues do not
-// carry in every language.
+// A catalogue entry's name in the page's language (the search page, the results): the catalogue's own label for it
+// (es, ca, …); a Catalan page takes the Spanish one where there is no Catalan, as the legacy did; else the English
+// `label`. Languages and countries by the browser's own names, which the catalogues do not carry in every language.
 
 type Labelled = { label: string } & Partial<Record<string, unknown>>;
 
 export function labelOf(entry: Labelled, locale: string): string {
-  const own = entry[locale];
-  return typeof own === "string" && own ? own : entry.label;
+  const named = (language: string) => {
+    const own = entry[language];
+    return typeof own === "string" && own ? own : "";
+  };
+  return named(locale) || (locale === "ca" ? named("es") : "") || entry.label;
 }
 
 const names = new Map<string, Intl.DisplayNames>();

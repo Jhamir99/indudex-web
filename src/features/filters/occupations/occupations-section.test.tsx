@@ -1,6 +1,6 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { labelOf } from "../labels";
+import { labelOf } from "@/shared/labels";
 import { useFilters } from "../panel/use-filters";
 import { testPile } from "../test-pile";
 import { renderIn } from "../test-render";

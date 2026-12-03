@@ -17,3 +17,4 @@ export {
   replaceHash,
   type SearchAddress,
 } from "./address/search-address";
+export { distanceKm } from "./judge/distance";

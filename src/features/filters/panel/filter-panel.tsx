@@ -12,7 +12,7 @@ import {
 } from "../choices/more-sections";
 import { TickListSection } from "../choices/tick-list-section";
 import { WordsBox } from "../choices/words-box";
-import { labelOf, languageName } from "../labels";
+import { labelOf, languageName } from "@/shared/labels";
 import { OccupationsSection } from "../occupations/occupations-section";
 import { PlacesSection } from "../places/places-section";
 import { type CodeAnswer, CodeRow } from "./code-row";

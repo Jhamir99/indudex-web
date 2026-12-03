@@ -1,5 +1,5 @@
 import type { LoadedPile } from "@/features/offer-pile";
-import { labelOf } from "../labels";
+import { labelOf } from "@/shared/labels";
 
 // The occupations section's lists (spec FR-7; the legacy's FilterPanel): each group's families with offers in the
 // countries ticked (all countries when none is), the fullest first by the index's counts, and any family the plate

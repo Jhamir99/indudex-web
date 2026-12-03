@@ -6,8 +6,9 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 
 ## Part A — Words and memory
 
-- [ ] **T001 — The card's words** · FR: FR-3, FR-4, FR-5, FR-12 · Depends: —
+- [x] **T001 — The card's words** · FR: FR-3, FR-4, FR-5, FR-12 · Depends: —
       Done when: `words/card-words.ts` gives the title for a locale, the town line (the legacy's `townWithCountry` and campaign cases), the pay ("€30,000–34,000 a year", one figure, "up to"), the contract and working-time texts (the legacy's `contract.ts` cases), the years and the age (fixed clock); `messages/{en,es,ca}.json` gain the `Results` namespace (from the legacy's translations where they exist); tests in the three languages over the legacy's cases and real offers; whether the country's name is shared with 005 (moved to `src/shared/`) or the results' own is decided and noted here.
+      2026-12-03: done. `words/card-words.ts`: `titleOf`, `untranslated`, `townWithCountry`, `townLine` (a campaign's nearest town, through 004's `distanceKm`, now exported), `payText` (Intl currency and range, grouping always as the legacy), `contractText`, `hoursText`, `ageText`, `dayText`; `messages` gained `Results` (48 keys; the legacy's Spanish and Catalan for all but "Viewed", "Open … in Google Maps" and "Offers updated …"). The call on country names: shared. 005's `labels.ts` moved to `src/shared/labels.ts` (with its test), and `labelOf` now falls back from Catalan to Spanish before English, as the legacy did (005's sections had gone straight to English). Tests through next-intl's `createTranslator` over the real messages in the three languages, with the legacy's contract and pay cases.
 - [ ] **T002 — The reasons in words** · FR: FR-9, FR-12 · Depends: T001
       Done when: `words/reasons.ts` turns each of 004's reason codes and its values into a message ("requires German", "more than 25 km from Vigo", "the title has the blocked word «senior»"); a test proves every code of 004's `Stop` has its words in the three languages; the stages' names ("left out by country", …) likewise.
 - [ ] **T003 — What the visitor opened** · FR: FR-8 · Depends: —

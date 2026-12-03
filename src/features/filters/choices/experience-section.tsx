@@ -7,7 +7,7 @@ import {
   MAX_YEARS_STEPS,
   type MaxYears,
 } from "@/shared/plate/profile";
-import { labelOf } from "../labels";
+import { labelOf } from "@/shared/labels";
 import type { Filters } from "../panel/use-filters";
 import { OptionGroup } from "./option-group";
 

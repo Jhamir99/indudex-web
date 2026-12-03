@@ -1,6 +1,6 @@
 import type { Catalogues } from "@/features/offer-pile";
 import type { Profile } from "@/shared/plate/profile";
-import { countryName, labelOf, languageName } from "../labels";
+import { countryName, labelOf, languageName } from "@/shared/labels";
 
 // What each folded section says it has set, and which sections have something set (the Filters button counts them):
 // the legacy's activeGroups and section values (FilterPanel.tsx), spec FR-5.

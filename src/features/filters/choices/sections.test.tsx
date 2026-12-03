@@ -2,7 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import type { Profile } from "@/shared/plate/profile";
-import { labelOf, languageName } from "../labels";
+import { labelOf, languageName } from "@/shared/labels";
 import { type Filters, useFilters } from "../panel/use-filters";
 import { testPile } from "../test-pile";
 import { renderIn } from "../test-render";
