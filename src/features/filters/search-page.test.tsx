@@ -170,8 +170,10 @@ describe("the first page, with nothing asked (008 FR-1 to FR-4)", () => {
     // Before the pile: the address alone says nothing is asked.
     expect(how()).toBeInTheDocument();
     expect(screen.getByText(/ofertas publicadas/)).toBeInTheDocument();
-    await waitFor(() =>
-      expect(screen.getByText(/^464\.837$/)).toBeInTheDocument(),
+    // The figures land in about a second and a half (roll.ts).
+    await waitFor(
+      () => expect(screen.getByText(/^464\.837$/)).toBeInTheDocument(),
+      { timeout: 4000 },
     );
     expect(screen.getByText(/Ofertas actualizadas/)).toBeInTheDocument();
   });

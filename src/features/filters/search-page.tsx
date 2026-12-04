@@ -155,11 +155,13 @@ export function SearchPage() {
 
   const setCount = setSections(filters.profile).size;
   const address = readSearchAddress(hash);
-  // The first page (008): nothing asked. Until the pile is in, the address alone says it, so the server's HTML (which
-  // never sees the hash) and the first render draw it; then 004's search decides (an empty plate asks nothing).
+  // The first page (008): nothing asked. An address with no plate, words, `all` or areas asks nothing whatever the
+  // search is doing, so the server's HTML (which never sees the hash) and every render while the pile loads draw it
+  // without a blink (found by e2e: keyed on the pile, it went away for a render as the pile arrived); a plate that
+  // names no filter asks nothing too, once 004's search has read it.
   const asksNothing =
     !address.plate && !address.q && !address.all && !address.areas.length;
-  const firstPage = state.status === "nothing-asked" || (!pile && asksNothing);
+  const firstPage = asksNothing || state.status === "nothing-asked";
   const pileFailed =
     state.status === "error" || state.status === "not-published";
 
