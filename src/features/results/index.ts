@@ -5,3 +5,5 @@ export { OfferCard } from "./card/offer-card";
 export { UpdateLine } from "./update-line";
 // The privacy page (009) forgets the marks.
 export { forgetMarks, SEEN_DAYS } from "./marks/marks";
+// The Index's company panel (010) writes a pay as the cards do.
+export { payText, type Translate } from "./words/card-words";
