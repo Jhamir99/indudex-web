@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { SiteFooter } from "@/features/site-shell/footer/site-footer";
 import { SiteHeader } from "@/features/site-shell/header/site-header";
 import { MAIN_ID } from "@/features/site-shell/header/main-id";
 import { ThemeProvider } from "@/features/site-shell/theme/theme-provider";
@@ -55,6 +56,7 @@ export default async function LocaleLayout({
               <main id={MAIN_ID} tabIndex={-1} className="outline-none">
                 {children}
               </main>
+              <SiteFooter />
             </div>
           </ThemeProvider>
         </NextIntlClientProvider>

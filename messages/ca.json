@@ -8,7 +8,12 @@
     "siteMenu": "Lloc",
     "language": "Idioma",
     "darkMode": "Mode fosc",
-    "lightOrDark": "Clar o fosc"
+    "lightOrDark": "Clar o fosc",
+    "privacy": "Privacitat",
+    "sources": "Fonts",
+    "contact": "Contacte",
+    "ourBot": "El nostre bot",
+    "aboutMenu": "Sobre aquest lloc"
   },
   "NotFound": {
     "title": "No trobada · Indudex",

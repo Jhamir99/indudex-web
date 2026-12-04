@@ -24,8 +24,9 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 
 ## Part C — Links, end to end, close
 
-- [ ] **T005 — Header and footer** · FR: FR-7 · Depends: T001, T002, T003
+- [x] **T005 — Header and footer** · FR: FR-7 · Depends: T001, T002, T003
       Done when: `nav-items.ts` lists Privacy and Sources (wide) and Contact; `site-footer.tsx` with the four links is on every page (the layout); site-shell's tests and e2e updated (the menu still fits one line at 320 px); tests: the footer's four links in Spanish, the current page marked.
+      2026-12-04: done. `nav-items.ts`: Privacy and Sources (`wide`) and Contact, as the legacy's `SiteNav`; `footer/site-footer.tsx` (`SiteFooter`: a `<footer>` with a `nav` named "About this site" and the four links, through `NavLink`, which gains `block` for a 44 px target on a phone), drawn by `src/app/[locale]/layout.tsx` after `main` on every page; `SiteShell` messages (the four names, the footer's name; the legacy's Spanish and Catalan for Privacy, Sources and Contact). Tests: the footer's four links in Spanish with their localized addresses and the current one marked, the menu's three items. site-shell's e2e unchanged and green (57), the menu still on one line at 320 px.
 - [ ] **T006 — End to end** · FR: FR-1 to FR-8 · Depends: T004, T005
       Done when: `e2e/mock-api.mts` runs as Playwright's second web server and the site's server reads it through `API_URL`; `e2e/about.spec.ts` passes on mobile, tablet and desktop: each page and its title, `/es` and `/cat`, the redirect of `/about/our-bot`, the sources' table in the server's HTML, Forget clearing a viewed card, the header's links by width and the footer's four, the key directory with a test key verified, no horizontal scroll at 360 px, axe light and dark on each page.
 - [ ] **T007 — Close** · FR: all · Depends: T006

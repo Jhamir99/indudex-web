@@ -8,7 +8,12 @@
     "siteMenu": "Site",
     "language": "Language",
     "darkMode": "Dark mode",
-    "lightOrDark": "Light or dark"
+    "lightOrDark": "Light or dark",
+    "privacy": "Privacy",
+    "sources": "Sources",
+    "contact": "Contact",
+    "ourBot": "Our bot",
+    "aboutMenu": "About this site"
   },
   "NotFound": {
     "title": "Not found · Indudex",
