@@ -247,3 +247,29 @@ describe("a company's panel (spec FR-7, FR-8)", () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe("an employer an offer's card asked for (spec FR-9)", () => {
+  it("opens the Index with that employer's panel open by its row", async () => {
+    go("#employer/Sander");
+    renderIn("es", <DirectoryPage />);
+    const dialog = await screen.findByRole("dialog", { name: "Sander" });
+    expect(dialog).toHaveTextContent(/130 ofertas/);
+    expect(screen.getByRole("button", { name: /^Sander/ })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+  });
+
+  it("searches a name the directory does not hold", async () => {
+    go(`#employer/${encodeURIComponent("Nobody Known Ltd")}`);
+    renderIn("es", <DirectoryPage />);
+    await waitFor(() =>
+      expect(screen.getByRole("searchbox", { name: "Buscar" })).toHaveValue(
+        "Nobody Known Ltd",
+      ),
+    );
+    await waitFor(() =>
+      expect(status()).toHaveTextContent(/Ninguna empresa coincide/),
+    );
+  });
+});

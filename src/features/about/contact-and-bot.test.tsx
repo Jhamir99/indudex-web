@@ -28,6 +28,11 @@ describe("the contact page", () => {
     expect(
       screen.getByRole("link", { name: "contact@indudex.com" }),
     ).toHaveAttribute("href", "mailto:contact@indudex.com");
+    expect(
+      screen.getByText(
+        "Para quitar tu nombre del Índice, escribe con el nombre tal como aparece.",
+      ),
+    ).toBeInTheDocument();
   });
 
   it("never writes the address in plain letters in its HTML", () => {

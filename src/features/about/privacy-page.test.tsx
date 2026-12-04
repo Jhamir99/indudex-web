@@ -16,6 +16,7 @@ describe("the privacy page", () => {
       /cf_clearance/,
       /durante 90 días/,
       /propio servidor de Indudex a través de Cloudflare/,
+      /El Índice muestra los nombres de los empleadores/,
     ])
       expect(screen.getByText(said)).toBeInTheDocument();
     expect(

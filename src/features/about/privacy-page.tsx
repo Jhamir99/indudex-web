@@ -5,7 +5,7 @@ import { ForgetButton } from "./forget-button";
 import { CONTACT } from "./site-facts";
 
 // The privacy page (spec FR-2; the legacy's about/privacy.tsx): what the site does with a visitor's data, and who
-// serves the pages. The company Index's lines come with 010.
+// serves the pages, and the company Index's names (010).
 
 const outLink = "underline underline-offset-2 hover:text-foreground";
 
@@ -20,6 +20,8 @@ export function PrivacyPage() {
         <p className="m-0">{t("privacyCookies")}</p>
         <p className="m-0">{t("privacySeen", { days: SEEN_DAYS })}</p>
         <ForgetButton />
+        {/* The Index's names (010), and how to leave it. */}
+        <p className="m-0">{t("privacyIndex")}</p>
         <p className="m-0 mt-2 text-[13px] leading-5 text-muted-foreground">
           {t.rich("privacySmall", {
             contact: CONTACT,

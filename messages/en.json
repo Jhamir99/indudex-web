@@ -244,7 +244,9 @@
     "sourcesRebuilt": "{n} offers, rebuilt {when}.",
     "sourcesNone": "The pile is not published yet.",
     "sourcesSource": "Source",
-    "sourcesLicence": "Licence and credit"
+    "sourcesLicence": "Licence and credit",
+    "privacyIndex": "The Index shows employers' names as public adverts give them. Anyone can ask for theirs to be removed on the contact page, and complain to their data protection authority (in Spain, the AEPD).",
+    "contactIndex": "To take your name off the Index, write with the name as it appears there."
   },
   "Places": {
     "searchPlaces": "Search countries, regions and provinces",

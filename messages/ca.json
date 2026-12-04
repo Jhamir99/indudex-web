@@ -244,7 +244,9 @@
     "sourcesRebuilt": "{n} ofertes · llista actualitzada el {when}.",
     "sourcesNone": "La llista encara no està publicada.",
     "sourcesSource": "Font",
-    "sourcesLicence": "Llicències i crèdits"
+    "sourcesLicence": "Llicències i crèdits",
+    "privacyIndex": "L'Índex mostra els noms dels ocupadors tal com surten en ofertes públiques. Qualsevol pot demanar que es tregui el seu a la pàgina de contacte, i reclamar davant la seva autoritat de protecció de dades (a Espanya, l'AEPD).",
+    "contactIndex": "Per treure el teu nom de l'Índex, escriu amb el nom tal com hi surt."
   },
   "Places": {
     "searchPlaces": "Cerca països, comunitats i províncies",

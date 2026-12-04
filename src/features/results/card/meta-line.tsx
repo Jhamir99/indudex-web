@@ -1,10 +1,13 @@
 "use client";
 
 import type { Offer } from "@/features/offer-pile";
+import { Link } from "@/i18n/navigation";
 import { ageText, townLine } from "../words/card-words";
 import { useResultsWords } from "./use-words";
 
-// Under a card's title (spec FR-4): the employer (text until the directory links it, 010), the town and its country
+// Under a card's title (spec FR-4): the employer (linking to its row in the Index, its panel open: 010 FR-9; the
+// address written here, as the directory's `employerAddress` writes it, so the two features do not import each other),
+// the town and its country
 // (opening Google Maps at the offer's position, on the visitor's click only), how long ago it was posted.
 export function MetaLine({
   offer,
@@ -22,7 +25,15 @@ export function MetaLine({
   const age = ageText(offer.d || offer.fs, locale, now);
   const mapped = !offer.m?.length && offer.ci && offer.g;
   const bits = [
-    offer.c ? <span key="employer">{offer.c}</span> : null,
+    offer.c ? (
+      <Link
+        key="employer"
+        href={`/directory#employer/${encodeURIComponent(offer.c)}`}
+        className="underline decoration-from-font underline-offset-2 hover:text-foreground"
+      >
+        {offer.c}
+      </Link>
+    ) : null,
     town ? (
       mapped && offer.g ? (
         <a

@@ -16,6 +16,8 @@ import { DirectoryList } from "./directory-list";
 import { CardFailed, CompanyPanel } from "./panel/company-panel";
 import { PanelLayer } from "./panel/panel-layer";
 import { useCompanyPanel } from "./panel/use-company-panel";
+import { rowKey } from "./panel/row-key";
+import { cardKey } from "./rows/card-key";
 import type { CompanyRow } from "./rows/companies";
 import { readSearch } from "./rows/index-search";
 import { listFor, type Query, type Sort, type View } from "./rows/list";
@@ -28,6 +30,8 @@ import { usePlaceChoices } from "./use-place-choices";
 // the last key, and a country named in it lists that country's employers. The address keeps the view and the places.
 
 const ROWS_A_DRAW = 200;
+// The employer an offer's card asked for is drawn a few rows under "Show earlier".
+const ABOVE = 4;
 const TYPING_PAUSE_MS = 150;
 const NO_QUERY: Query = { named: [], words: [], whole: [] };
 const GROUPED = { useGrouping: "always" } as const;
@@ -164,6 +168,35 @@ export function DirectoryPage() {
   );
   const { opened } = panel;
 
+  // The employer an offer's card asked for (#employer/<name>), once the employers are in: the whole list in its order,
+  // drawn from a few rows above it, its panel open by its row; a name the directory does not hold is searched for.
+  // Worked out while drawing (React's way to follow a change), the panel opened by the row's ref once it exists.
+  const [askedFor, setAskedFor] = useState("");
+  const [pending, setPending] = useState<string | null>(null);
+  if (data.loaded && asked.employer && askedFor !== asked.employer) {
+    setAskedFor(asked.employer);
+    const key = cardKey(asked.employer);
+    const at = list.findIndex(
+      (row) => !("cc" in row) && !row.country && cardKey(row.name) === key,
+    );
+    if (at >= 0) {
+      const from = Math.max(0, at - ABOVE);
+      setStretch({ from, to: from + ROWS_A_DRAW });
+      setPending(rowKey(list[at] as CompanyRow));
+    } else {
+      setTyped(asked.employer);
+      setQuery(readSearch(asked.employer, data.gazetteer));
+    }
+  }
+  const rowRef = (key: string, element: HTMLElement | null) => {
+    if (!element || key !== pending) return;
+    const row = list.find((item) => !("cc" in item) && rowKey(item) === key);
+    setPending(null);
+    if (!row || "cc" in row) return;
+    element.scrollIntoView?.({ block: "center" });
+    panel.open(row, element.querySelector("button"));
+  };
+
   const waiting = view === "companies" && !data.loaded;
   const status = data.failed
     ? t("failed", { error: data.failed })
@@ -248,6 +281,7 @@ export function DirectoryPage() {
           onMore={() =>
             setStretch((now) => ({ ...now, to: now.to + ROWS_A_DRAW }))
           }
+          rowRef={rowRef}
         />
       )}
       <PanelLayer

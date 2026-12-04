@@ -92,12 +92,16 @@ describe("under the title (FR-4)", () => {
     expect(screen.getByText("hace 4 días")).toBeInTheDocument();
   });
 
-  it("keeps a town without a position, and the employer, as text", () => {
+  it("keeps a town without a position as text, and links the employer to its row in the Index (010 FR-9)", () => {
     renderIn(
       "es",
       <MetaLine offer={offer({})} locale="es" typedTowns={[]} now={NOW} />,
     );
-    expect(screen.queryByRole("link")).toBeNull();
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0]?.getAttribute("href")).toMatch(
+      /^\/es\/directory#employer\/.+/,
+    );
   });
 });
 

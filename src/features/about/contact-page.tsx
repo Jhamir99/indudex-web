@@ -4,7 +4,7 @@ import { CONTACT } from "./site-facts";
 
 // The contact page (spec FR-4; the legacy's about/contact.tsx): the project's address, large. Its link is written in
 // the page's HTML as character references, which bots that collect addresses read less often (the legacy wrote it so
-// after its build). The Index's line about removing a name comes with 010.
+// after its build); and how to take a name off the Index (010).
 
 // Every character as its numeric reference: "a" → "&#97;". The browser reads it back as the address.
 export const asReferences = (text: string) =>
@@ -19,9 +19,13 @@ export function ContactPage() {
     <TextColumn>
       <PageHead title={t("contactTitle")} lead={t("contactLead")} />
       <p
-        className="m-0 pb-12"
+        className="m-0"
         dangerouslySetInnerHTML={{ __html: mailLink(CONTACT) }}
       />
+      {/* Quiet on purpose: a person named as an employer asks here, and the processor's takedowns do it (010). */}
+      <p className="m-0 mt-6 pb-12 text-sm text-muted-foreground">
+        {t("contactIndex")}
+      </p>
     </TextColumn>
   );
 }

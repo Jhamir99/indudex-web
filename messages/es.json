@@ -244,7 +244,9 @@
     "sourcesRebuilt": "{n} ofertas · lista actualizada el {when}.",
     "sourcesNone": "La lista aún no está publicada.",
     "sourcesSource": "Fuente",
-    "sourcesLicence": "Licencias y créditos"
+    "sourcesLicence": "Licencias y créditos",
+    "privacyIndex": "El Índice muestra los nombres de los empleadores tal como salen en ofertas públicas. Cualquiera puede pedir que se quite el suyo en la página de contacto, y reclamar ante su autoridad de protección de datos (en España, la AEPD).",
+    "contactIndex": "Para quitar tu nombre del Índice, escribe con el nombre tal como aparece."
   },
   "Places": {
     "searchPlaces": "Buscar países, comunidades y provincias",
