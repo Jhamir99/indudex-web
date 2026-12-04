@@ -188,5 +188,15 @@
     "undo": "Desfés",
     "undone": "S'han tret les marques del teu CV.",
     "drop": "Deixa anar el teu CV per llegir-lo en aquest dispositiu"
+  },
+  "Home": {
+    "offersListed": "{count, plural, one {oferta publicada} other {ofertes publicades}}",
+    "howTitle": "Com funciona",
+    "filterName": "Filtra al teu dispositiu",
+    "filterLine": "El teu CV i els teus filtres no s'envien enlloc.",
+    "codeName": "Desa el teu codi",
+    "codeLine": "Tots els teus filtres en un codi. Sense compte.",
+    "sourceName": "Inscriu-te a la font",
+    "sourceLine": "Cada oferta enllaça a la seva font."
   }
 }

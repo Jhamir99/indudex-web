@@ -188,5 +188,15 @@
     "undo": "Deshacer",
     "undone": "Se han quitado las marcas de tu CV.",
     "drop": "Suelta tu CV para leerlo en este dispositivo"
+  },
+  "Home": {
+    "offersListed": "{count, plural, one {oferta publicada} other {ofertas publicadas}}",
+    "howTitle": "Cómo funciona",
+    "filterName": "Filtra en tu dispositivo",
+    "filterLine": "Tu CV y tus filtros no se envían a ningún sitio.",
+    "codeName": "Guarda tu código",
+    "codeLine": "Todos tus filtros en un código. Sin cuenta.",
+    "sourceName": "Inscríbete en la fuente",
+    "sourceLine": "Cada oferta enlaza a su fuente."
   }
 }

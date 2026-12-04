@@ -188,5 +188,15 @@
     "undo": "Undo",
     "undone": "The ticks from your CV were taken back.",
     "drop": "Drop your CV to read it on this device"
+  },
+  "Home": {
+    "offersListed": "{count, plural, one {offer listed} other {offers listed}}",
+    "howTitle": "How it works",
+    "filterName": "Filter on your device",
+    "filterLine": "Your CV and filters are never sent anywhere.",
+    "codeName": "Keep your code",
+    "codeLine": "All your filters in one code. No account.",
+    "sourceName": "Apply at the source",
+    "sourceLine": "Every offer links to its source."
   }
 }
