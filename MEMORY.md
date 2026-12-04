@@ -17,7 +17,7 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 
 **Next**
 
-- `007-cv-reader`: write its spec. Then `008-home` (the page when nothing is asked; reuses 006's `OfferCard`), `009-about`, `010-company-directory`.
+- `007-cv-reader`: spec drafted 2026-12-03 (PDF and text up to 20 MB, read on the device; up to four families, degrees, languages added with Undo; "Read my CV" in the panel and a file dropped on the page). It needs a catalogue of job titles per family (ESCO's titles and alternative titles plus the families' own terms, never the processor's `titles`): first a feature in indudex-scrapper that publishes it, then one in indudex-api that serves it, then 007's plan. Then `008-home` (the page when nothing is asked; reuses 006's `OfferCard`), `009-about`, `010-company-directory`.
 - For `009`'s privacy page: it must say what the results keep in this browser (`localStorage` `indudex:seen`: the ids of offers opened, the last 3,000 for 90 days; `sessionStorage` `indudex:opened`: the cards with details open, this tab only) and offer to forget them.
 - Open question for the owner: the Filters' minimum pay is a number box; the legacy offered a fixed list of amounts.
 

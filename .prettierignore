@@ -7,3 +7,5 @@ src/shared/plate/test-fixtures/legacy-plates.json
 src/features/offer-pile/test-fixtures/
 # Argus's title filter, copied in Argus's own layout so a newer Argus can be compared with it (offer pile FR-9).
 src/features/offer-pile/argus/
+# The CV reader's fixtures: the scrapper's catalogue as written, and CVs made by hand (src/features/cv-reader/test-fixtures/README.md).
+src/features/cv-reader/test-fixtures/

@@ -455,7 +455,7 @@ export interface paths {
         };
         /**
          * A catalogue of a version
-         * @description Families, occupations, countries, languages, degrees, seniority levels or vetoes, as the version was built with them, the sources and their licences in `about`. Read with the offers of the same version.
+         * @description Families, occupations, countries, languages, degrees, seniority levels, vetoes, or each family's job titles (for reading a CV in the browser), as the version was built with them, the sources and their licences in `about`. Read with the offers of the same version.
          */
         get: {
             parameters: {
@@ -464,8 +464,8 @@ export interface paths {
                 path: {
                     /** @description The version, as `GET /pile` names it */
                     version: string;
-                    /** @description A catalogue: its entries' positions are what a profile code stores */
-                    file: "families.json" | "occupations.json" | "countries.json" | "languages.json" | "degrees.json" | "seniority.json" | "vetoes.json";
+                    /** @description A catalogue: the positional ones' order is what a profile code stores; family-titles.json is keyed by family id */
+                    file: "families.json" | "occupations.json" | "countries.json" | "languages.json" | "degrees.json" | "seniority.json" | "vetoes.json" | "family-titles.json";
                 };
                 cookie?: never;
             };
@@ -800,7 +800,7 @@ export interface components {
                 }[];
             };
         };
-        Catalogue: components["schemas"]["Families"] | components["schemas"]["Occupations"] | components["schemas"]["Countries"] | components["schemas"]["Languages"] | components["schemas"]["Degrees"] | components["schemas"]["Seniority"] | components["schemas"]["Vetoes"];
+        Catalogue: components["schemas"]["Families"] | components["schemas"]["Occupations"] | components["schemas"]["Countries"] | components["schemas"]["Languages"] | components["schemas"]["Degrees"] | components["schemas"]["Seniority"] | components["schemas"]["Vetoes"] | components["schemas"]["FamilyTitles"];
         Families: {
             about: components["schemas"]["CatalogueHeader"];
             groups: components["schemas"]["FamilyGroup"][];
@@ -936,6 +936,18 @@ export interface components {
             it?: string;
             pl?: string;
             terms: string[];
+        };
+        FamilyTitles: {
+            about: components["schemas"]["CatalogueHeader"];
+            families: {
+                [key: string]: components["schemas"]["TitlesOfFamily"];
+            };
+        };
+        TitlesOfFamily: {
+            labels: {
+                [key: string]: string[];
+            };
+            preferred: string[];
         };
     };
     responses: never;
