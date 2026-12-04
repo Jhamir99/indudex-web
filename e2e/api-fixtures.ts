@@ -31,6 +31,20 @@ export async function serveApi(page: Page) {
         }),
       );
     const inVersion = path.replace(`/pile/${VERSION}/`, "");
+    // The Index's files (010): the directory's real slice; a register or card file not in it is empty or missing.
+    const directory = (path: string) =>
+      readFileSync(
+        join(process.cwd(), "src/features/directory/test-fixtures", path),
+        "utf8",
+      );
+    if (inVersion === "companies.json")
+      return json(directory("companies.json"));
+    if (inVersion === "catalogues/activities.json")
+      return json(directory("activities.json"));
+    if (inVersion === "companies/no.json")
+      return json(directory("companies/no.json"));
+    if (inVersion === "cards/0.json") return json(directory("cards/0.json"));
+    if (inVersion.startsWith("cards/")) return json('{"v":2,"cards":{}}');
     // The CV reader's job titles (007), the scrapper's own catalogue.
     if (inVersion === "catalogues/family-titles.json")
       return json(

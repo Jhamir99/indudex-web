@@ -111,7 +111,13 @@ export function DirectoryList({
                     {row.name}
                   </span>
                   {row.note && (
-                    <span className="text-xs text-muted-foreground">
+                    // On an open row's tint the muted colour falls short of 4.5:1 (found by axe).
+                    <span
+                      className={cn(
+                        "text-xs",
+                        open ? "text-foreground" : "text-muted-foreground",
+                      )}
+                    >
                       {row.note}
                     </span>
                   )}

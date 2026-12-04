@@ -3,7 +3,7 @@
 import type { RefObject } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { CONTACT } from "@/features/about";
+import { CONTACT } from "@/shared/contact";
 import { buttonVariants } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils";
 import type { CardModel } from "./card-model";
@@ -11,7 +11,8 @@ import type { CardModel } from "./card-model";
 // A company's panel, drawn whole from its model (spec FR-8; the legacy's CompanyPanel): its name over its row's note,
 // today's offers and how many in the places chosen, what it hires for (each group with its count, a bar of its share
 // and its occupations), the facts its card gives, its offers on the search page and its careers page or website, the
-// registers its figures come from, and how to send a logo (none is shown).
+// registers its figures come from, and how to send a logo (none is shown). Its secondary lines are in the text's own
+// colour: the muted one does not reach 4.5:1 on the panel's raised ground in dark mode (found by axe).
 
 const GROUPED = { useGrouping: "always" } as const;
 // The panel's dialog is named by the company's name.
@@ -36,7 +37,7 @@ function Head({
       >
         {name}
       </h2>
-      {note && <p className="text-sm text-muted-foreground">{note}</p>}
+      {note && <p className="text-sm text-foreground">{note}</p>}
     </header>
   );
 }
@@ -69,18 +70,16 @@ export function CompanyPanel({
                 {model.count === 1 ? t("offer") : t("offers")}
               </>
             ) : (
-              <span className="text-muted-foreground">
-                {t("noOffersToday")}
-              </span>
+              <span className="text-foreground">{t("noOffersToday")}</span>
             )}
           </p>
-          {model.here && <p className="text-muted-foreground">{model.here}</p>}
+          {model.here && <p className="text-foreground">{model.here}</p>}
         </div>
       )}
       {model.whose && <p>{model.whose}</p>}
       {model.seeks.length > 0 && (
         <section className="flex flex-col gap-2">
-          <h3 className="font-head text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+          <h3 className="font-head text-xs font-semibold tracking-wide text-foreground uppercase">
             {t("hiring")}
           </h3>
           <ul className="flex flex-col gap-2">
@@ -102,7 +101,7 @@ export function CompanyPanel({
                   />
                 </span>
                 {seek.roles.length > 0 && (
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-foreground">
                     {seek.roles.join(" · ")}
                   </p>
                 )}
@@ -115,13 +114,13 @@ export function CompanyPanel({
         <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5">
           {model.facts.map((fact) => (
             <div key={fact.name} className="contents">
-              <dt className="font-head text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              <dt className="font-head text-xs font-semibold tracking-wide text-foreground uppercase">
                 {fact.name}
               </dt>
               <dd className="m-0">
                 {fact.value}
                 {fact.note && (
-                  <span className="block text-xs text-muted-foreground">
+                  <span className="block text-xs text-foreground">
                     {fact.note}
                   </span>
                 )}
@@ -153,11 +152,11 @@ export function CompanyPanel({
         </div>
       )}
       {model.notes.map((note) => (
-        <p key={note} className="text-xs text-muted-foreground">
+        <p key={note} className="text-xs text-foreground">
           {note}
         </p>
       ))}
-      <p className="text-xs text-muted-foreground">
+      <p className="text-xs text-foreground">
         <a
           className="underline-offset-2 hover:underline"
           href={`mailto:${CONTACT}?${mail.toString().replace(/\+/g, "%20")}`}
@@ -183,7 +182,7 @@ export function CardFailed({
   return (
     <div className="flex flex-col gap-3 text-sm">
       <Head name={name} note={note} heading={heading} />
-      <p className="text-muted-foreground">{t("cardFailed")}</p>
+      <p className="text-foreground">{t("cardFailed")}</p>
     </div>
   );
 }

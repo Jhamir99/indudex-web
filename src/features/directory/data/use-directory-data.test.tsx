@@ -31,6 +31,9 @@ const VERSION = "20261202T210919Z";
 
 let asked: string[] = [];
 let companiesFail = false;
+// The directory's answer held back until a test lets it go (the countries' step is then seen for sure).
+let letGo: () => void = () => {};
+let held: Promise<void> = Promise.resolve();
 const http = createOpenApiHttp<paths>({ baseUrl: "http://localhost:4000" });
 const server = setupServer(
   http.get("/pile", () => HttpResponse.json({ version: VERSION, index })),
@@ -42,7 +45,7 @@ const server = setupServer(
   ),
   http.get("/pile/{version}/companies.json", async () => {
     asked.push("companies.json");
-    await delay(50);
+    await held;
     if (companiesFail)
       return HttpResponse.json({ error: "no-such-file" } as never, {
         status: 404,
@@ -61,6 +64,7 @@ beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 beforeEach(() => {
   asked = [];
   companiesFail = false;
+  held = Promise.resolve();
   forgetFiles();
 });
 afterEach(() => server.resetHandlers());
@@ -70,9 +74,13 @@ const countryName = (cc: string) => cc.toUpperCase();
 
 describe("what the Index reads", () => {
   it("draws the countries first, then the employers, then the registers' companies", async () => {
+    held = new Promise((resolve) => {
+      letGo = resolve;
+    });
     const { result } = renderHook(() => useDirectoryData("es", countryName));
     await waitFor(() => expect(result.current.ready).toBe(true));
     expect(result.current.loaded).toBe(false);
+    letGo();
     expect(result.current.countries.map((c) => c.cc)).toContain("es");
     expect(result.current.countries.find((c) => c.cc === "es")?.count).toBe(
       index.counts.by_country.es,

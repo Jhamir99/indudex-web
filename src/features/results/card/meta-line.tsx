@@ -8,7 +8,8 @@ import { useResultsWords } from "./use-words";
 // Under a card's title (spec FR-4): the employer (linking to its row in the Index, its panel open: 010 FR-9; the
 // address written here, as the directory's `employerAddress` writes it, so the two features do not import each other),
 // the town and its country
-// (opening Google Maps at the offer's position, on the visitor's click only), how long ago it was posted.
+// (opening Google Maps at the offer's position, on the visitor's click only), how long ago it was posted. Its links are
+// 24 px high (WCAG 2.2's target size: the employer's and the town's side by side, found by axe on a phone).
 export function MetaLine({
   offer,
   locale,
@@ -29,7 +30,7 @@ export function MetaLine({
       <Link
         key="employer"
         href={`/directory#employer/${encodeURIComponent(offer.c)}`}
-        className="underline decoration-from-font underline-offset-2 hover:text-foreground"
+        className="inline-block py-0.5 underline decoration-from-font underline-offset-2 hover:text-foreground"
       >
         {offer.c}
       </Link>
@@ -42,7 +43,7 @@ export function MetaLine({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t("openInMaps", { town })}
-          className="underline decoration-from-font underline-offset-2 hover:text-foreground"
+          className="inline-block py-0.5 underline decoration-from-font underline-offset-2 hover:text-foreground"
         >
           {town}
         </a>

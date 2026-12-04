@@ -99,7 +99,8 @@ test("a CV dropped on the page is read, with the hint while it is dragged", asyn
     "dropping files is a desktop gesture",
   );
   await page.goto("/en");
-  await expect(filtersButton(page)).toBeEnabled();
+  // The pile is in (the first page's count has landed): a file dropped before is not read, as the button waits for it.
+  await expect(page.getByText("464,837", { exact: true })).toBeVisible();
   const text = readFileSync(fixture("cv-en.txt"), "utf8");
   const dataTransfer = await page.evaluateHandle((content) => {
     const transfer = new DataTransfer();
