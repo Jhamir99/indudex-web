@@ -15,8 +15,9 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 
 ## Part B — The rules
 
-- [ ] **T003 — Keys and search** · FR: FR-4, FR-9 · Depends: T001
+- [x] **T003 — Keys and search** · FR: FR-4, FR-9 · Depends: T001
       Done when: `rows/card-key.ts` (`cardKey`, `cardFile`) and `rows/index-search.ts` (the legacy's, over 004's exports); tests: the legacy's `index-search.test.mjs` cases; three fixture companies' keys in the files the processor wrote them in.
+      2026-12-04: done. `rows/index-search.ts` (`searchForms`, `readSearch` over 004's `readQuery` and `nameKey`, `holds`, `holdsHere`, `closeness`, `rank`, `findEmployers`) and `rows/card-key.ts` (`cardKey`, `cardFile`: 004's `companyKey` and `bucketOf` over 512), the legacy's as they were. Tests: every case of the legacy's `index-search.test.mjs` over 004's real countries catalogue; and more than the plan's three: every fixture employer and Norwegian register company whose card is in `cards/0.json` (over 30 and over 5) has `cardFile` 0, as the processor filed them.
 - [ ] **T004 — Rows and lists** · FR: FR-2, FR-3, FR-4, FR-5 · Depends: T002, T003
       Done when: `rows/companies.ts` and `rows/list.ts` ported; tests: the legacy's `directory.test.ts` cases (counts in places, register companies at 0, a country named, the closest first, both orders), and a row's work done once.
 - [ ] **T005 — The card's model** · FR: FR-8 · Depends: T003
