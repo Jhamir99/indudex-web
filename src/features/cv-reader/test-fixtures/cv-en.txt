@@ -1,0 +1,12 @@
+Jane Doe
+Naval architect with 2 years in offshore mooring design.
+EXPERIENCE
+Mooring Engineer, Acme Offshore, 2024-2026
+Naval Architect (graduate), Shipyard BV, 2023-2024
+EDUCATION
+MSc Naval Architecture and Marine Engineering, Delft University of Technology, 2023
+BSc Mechanical Engineering, University of Cadiz, 2021
+LANGUAGES
+Spanish (native), English (C1), Dutch (A2)
+SKILLS
+OrcaFlex, AutoCAD, Python

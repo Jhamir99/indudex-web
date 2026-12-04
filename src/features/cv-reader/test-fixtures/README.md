@@ -1,3 +1,4 @@
 # CV reader test fixtures
 
 - `family-titles.json`: the job titles' catalogue indudex-scrapper publishes in each version (`catalogues/family-titles.json`, its `019-cv-titles`), written by `node scripts/cv-titles.mts <scrapper checkout>` from indudex-scrapper@28b7fdb's committed catalogues. Its 71 families are those of `004-offer-pile`'s fixture pile. Rebuild it when the scrapper's catalogues or title rules change.
+- `cv-en.pdf`, `cv-long.pdf`, `cv-scanned.pdf`, `cv-protected.pdf`, `cv-damaged.pdf`, `cv-en.txt`, `cv.docx`: written by `node scripts/cv-pdfs.mts`, which writes each PDF byte by byte (no PDF tool needed): the legacy's English CV over two pages; eleven pages, "Electrical engineer" only on the eleventh; one page with only a picture; the CV under the standard security handler (RC4, 40 bits, user password `secret`); a PDF header with nothing usable; the CV as text; a few bytes under a Word name.
