@@ -1,6 +1,6 @@
 # Plan: CV reader
 
-Implements `spec.md` (FR-1 to FR-13). Status: approved (2026-12-04). A port of the legacy's reader (`app/lib/cv.ts`, `app/lib/titles.ts`, `web/app/features/search/filters/useCvReader.ts`, its test `test/cv.test.mjs`, at `847ee526`) onto `005-filters`' search page and panel, reading the job titles indudex-scrapper's `019-cv-titles` publishes and indudex-api's `004-cv-titles` serves (both done, 2026-12-04: FR-13).
+Implements `spec.md` (FR-1 to FR-13). Status: done (2026-12-04). A port of the legacy's reader (`app/lib/cv.ts`, `app/lib/titles.ts`, `web/app/features/search/filters/useCvReader.ts`, its test `test/cv.test.mjs`, at `847ee526`) onto `005-filters`' search page and panel, reading the job titles indudex-scrapper's `019-cv-titles` publishes and indudex-api's `004-cv-titles` serves (both done, 2026-12-04: FR-13).
 
 ## 1. Constitution and spec check
 

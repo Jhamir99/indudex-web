@@ -12,16 +12,19 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 - Plate (`003`, done 2026-12-02), in `src/shared/plate/`: the legacy's code v6 byte for byte, in the address's `p`.
 - Search engine (`004`, done 2026-12-02): `useOfferPile(locale)`; held to the legacy's own answers over indudex.com's files (24,426 verdicts, 0 different).
 - Search page (`005`, done 2026-12-03) at `/[locale]`: the bar, the distance, the Filters panel, the status line.
+- CV reader (`007`, done 2026-12-04): a PDF or text CV (up to 20 MB) chosen in the panel or dropped on the page is read in the browser and ticks up to four families, its degrees and languages, with Undo; the job titles from indudex-scrapper's `019-cv-titles` through indudex-api's `004-cv-titles`; read in a Web Worker (first reading 0.86 s with the CPU slowed four times, longest task 160 ms).
 - Results (`006`, done 2026-12-03): the cards (town to Maps, employer as text until 010, Show original, Share, Details), forty at a time and more on scroll, the seen marks on this device, the empty state with `dbg`, the update line.
 - Tooling: Vitest + Testing Library + msw, Playwright on mobile/tablet/desktop with axe, ESLint (feature boundaries), Prettier, husky, CI, Docker.
 
 **Next**
 
-- `007-cv-reader`: spec drafted 2026-12-03 (PDF and text up to 20 MB, read on the device; up to four families, degrees, languages added with Undo; "Read my CV" in the panel and a file dropped on the page). It needs a catalogue of job titles per family (ESCO's titles and alternative titles plus the families' own terms, never the processor's `titles`): first a feature in indudex-scrapper that publishes it, then one in indudex-api that serves it, then 007's plan. Then `008-home` (the page when nothing is asked; reuses 006's `OfferCard`), `009-about`, `010-company-directory`.
-- For `009`'s privacy page: it must say what the results keep in this browser (`localStorage` `indudex:seen`: the ids of offers opened, the last 3,000 for 90 days; `sessionStorage` `indudex:opened`: the cards with details open, this tab only) and offer to forget them.
+- Next: indudex-api's PR #1 (`004-cv-titles`) to merge (`pnpm api:types` was run against its branch). Then `008-home` (the page when nothing is asked; reuses 006's `OfferCard`), `009-about`, `010-company-directory`.
+- For `009`'s privacy page: it must say what the results keep in this browser (`localStorage` `indudex:seen`: the ids of offers opened, the last 3,000 for 90 days; `sessionStorage` `indudex:opened`: the cards with details open, this tab only) and offer to forget them. And that a CV is read on the device only: the file and its text are never sent or kept, only the ticks it leaves in the profile code.
 - Open question for the owner: the Filters' minimum pay is a number box; the legacy offered a fixed list of amounts.
 
 ## Decisions
+
+- 2026-12-03 (owner, 007): PDF and text up to 20 MB, no Word or OCR; what a CV finds is added with Undo; "Read my CV" in the panel and a file dropped on the page; up to four families, never a specialty; the job titles are ESCO's and the families' own, published by the scrapper (never its national indexes' titles). Plan: the legacy's reader and title rules copied; the reading moved into a Web Worker when the first reading blocked the page for 500 ms (T008).
 
 - 2026-12-03 (owner, 006): the town opens Google Maps, the employer waits for 010; "Show original" and "Untranslated" kept; the update line always, the warning past two days. Plan: the results are a feature of their own (`src/features/results/`) that 005's page renders; the legacy's storage keys and limits, so marks made on indudex.com keep working.
 
@@ -42,6 +45,7 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 
 ## Mistakes to avoid
 
+- pdf.js 6 has no `PDFDocumentProxy.destroy()`: destroy the loading task (`getDocument(...)`).
 - A Playwright run that hangs for minutes: a stale `next start` still holds port 3100 (the config reuses it). Free it first: `lsof -ti tcp:3100 | xargs kill`.
 - `history.replaceState(history.state, …)` is a trap with the App Router: Next's patch skips a write carrying its own state (`__NA`), and its router later writes its older address back over ours. Pass `null` (found by logging history calls in e2e; it failed one run in four, only under load).
 - A check script piped into `tail` (`sh ci.sh | tail`) hides its failure and the commit goes through (the hook only lints and formats): run checks without a pipe.

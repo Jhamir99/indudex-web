@@ -2,13 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { LoadedPile } from "@/features/offer-pile";
-import { api } from "@/lib/api/client";
 import type { Profile } from "@/shared/plate/profile";
 import { CvFileError, fileText, MIN_CHARACTERS } from "./read/file-text";
-import { type FamilyTitles, readCv } from "./read/read-cv";
+import { defaultSuggest, type Suggest } from "./read/suggest";
 
-// A CV read on this device and turned into ticks (spec FR-4, FR-9 to FR-11): its text, then the version's job titles
-// (downloaded the first time a CV is read), then what it suggests, added to the panel's ticks through the filters'
+// A CV read on this device and turned into ticks (spec FR-4, FR-9 to FR-11): its text, then what it suggests with the
+// version's job titles (downloaded the first time a CV is read; read in a Web Worker, read/suggest.ts), added to the panel's ticks through the filters'
 // `choose`, so 005 searches it as any choice. Undo puts the three lists back while they are still what the reading
 // left. Nothing of the file or its text is kept: only the ticks.
 
@@ -47,28 +46,11 @@ const sameLists = (a: Lists, b: Lists) =>
       a[key].every((id) => b[key].includes(id)),
   );
 
-// The job titles of each version, asked once; a failed download is forgotten, so the next CV asks again.
-const titlesByVersion = new Map<string, Promise<FamilyTitles>>();
-export function titlesOf(version: string): Promise<FamilyTitles> {
-  let titles = titlesByVersion.get(version);
-  if (!titles) {
-    titles = api
-      .GET("/pile/{version}/catalogues/{file}", {
-        params: { path: { version, file: "family-titles.json" } },
-      })
-      .then(({ data, error }) => {
-        if (error || !data) throw new Error("no titles");
-        return data as FamilyTitles;
-      });
-    titlesByVersion.set(version, titles);
-    titles.catch(() => titlesByVersion.delete(version));
-  }
-  return titles;
-}
-// Tests start each case with nothing downloaded.
-export const forgetTitles = () => titlesByVersion.clear();
-
-export function useCvReader(pile: LoadedPile | null, filters: CvFilters) {
+export function useCvReader(
+  pile: LoadedPile | null,
+  filters: CvFilters,
+  suggest: Suggest = defaultSuggest,
+) {
   const [state, setState] = useState<CvState>({ status: "idle" });
   // The filters as last drawn, for a reading that ends after the visitor ticked more.
   const latest = useRef(filters);
@@ -90,8 +72,7 @@ export function useCvReader(pile: LoadedPile | null, filters: CvFilters) {
         const text = await fileText(file);
         if (text.trim().length < MIN_CHARACTERS)
           return settle({ status: "empty" });
-        const titles = await titlesOf(pile.version);
-        const found = readCv(text, { ...pile.catalogues, titles });
+        const found = await suggest(text, pile);
         if (turn.current !== mine) return;
         if (
           !found.families.length &&
@@ -123,7 +104,7 @@ export function useCvReader(pile: LoadedPile | null, filters: CvFilters) {
         });
       }
     },
-    [pile],
+    [pile, suggest],
   );
 
   // Undo while the ticks are still what the reading left (spec FR-10).

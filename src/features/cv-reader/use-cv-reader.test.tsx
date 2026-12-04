@@ -19,7 +19,8 @@ import { normaliseProfile, type Profile } from "@/shared/plate/profile";
 import { useCvLine } from "./cv-words";
 import { renderIn } from "./test-render";
 import { testPile } from "./test-pile";
-import { type CvState, forgetTitles, useCvReader } from "./use-cv-reader";
+import { forgetTitles } from "./read/suggest";
+import { type CvState, useCvReader } from "./use-cv-reader";
 
 // The reading's states, the ticks and Undo (spec FR-4, FR-9 to FR-12), over the real titles and pile, with the
 // legacy's English CV as a text file (PDFs are file-text's tests: jsdom has no Worker for pdf.js).
