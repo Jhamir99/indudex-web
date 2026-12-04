@@ -13,7 +13,9 @@ import { readAddress, writeAddress } from "./data/address";
 import { useDirectoryData } from "./data/use-directory-data";
 import { DirectoryControls } from "./directory-controls";
 import { DirectoryList } from "./directory-list";
-import { rowKey } from "./panel/row-key";
+import { CardFailed, CompanyPanel } from "./panel/company-panel";
+import { PanelLayer } from "./panel/panel-layer";
+import { useCompanyPanel } from "./panel/use-company-panel";
 import type { CompanyRow } from "./rows/companies";
 import { readSearch } from "./rows/index-search";
 import { listFor, type Query, type Sort, type View } from "./rows/list";
@@ -32,6 +34,7 @@ const GROUPED = { useGrouping: "always" } as const;
 
 export function DirectoryPage() {
   const t = useTranslations("Directory");
+  const tResults = useTranslations("Results");
   const locale = useLocale();
   const format = useFormatter();
   const number = (n: number) => format.number(n, GROUPED);
@@ -52,7 +55,6 @@ export function DirectoryPage() {
   const [query, setQuery] = useState<Query>(NO_QUERY);
   const [viewFound, setViewFound] = useState<View | null>(null);
   const [stretch, setStretch] = useState({ from: 0, to: ROWS_A_DRAW });
-  const [openKey, setOpenKey] = useState<string | null>(null);
   const typing = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(typing.current), []);
 
@@ -137,6 +139,31 @@ export function DirectoryPage() {
     ...chosenAreas.map(data.areaName),
   ].join(", ");
 
+  // A company's panel: its links lead to the offers in the places chosen when its row counts them there.
+  const heading = useRef<HTMLHeadingElement>(null);
+  const panel = useCompanyPanel(
+    data.pile?.version ?? null,
+    (row) => ({
+      where: row.there
+        ? Object.fromEntries(
+            [
+              ["p", data.hashOf(chosen).replace(/^#p=/, "")],
+              ["a", chosenAreas.join(",")],
+            ].filter(([, value]) => value),
+          )
+        : {},
+      whereName: row.there ? placeNames : "",
+      families: data.pile?.catalogues.families,
+      countryName,
+    }),
+    {
+      t: t as unknown as Translate,
+      results: tResults as unknown as Translate,
+      locale,
+    },
+  );
+  const { opened } = panel;
+
   const waiting = view === "companies" && !data.loaded;
   const status = data.failed
     ? t("failed", { error: data.failed })
@@ -208,11 +235,10 @@ export function DirectoryPage() {
           from={Math.min(stretch.from, list.length)}
           to={view === "countries" ? list.length : stretch.to}
           hashOf={data.hashOf}
-          openKey={openKey}
-          onOpen={(row: CompanyRow) =>
-            setOpenKey((now) => (now === rowKey(row) ? null : rowKey(row)))
-          }
-          onNear={() => {}}
+          openKey={opened?.key ?? null}
+          loading={Boolean(opened && !opened.model && !opened.failed)}
+          onOpen={(row: CompanyRow, element) => panel.open(row, element)}
+          onNear={panel.readAhead}
           onEarlier={() =>
             setStretch((now) => ({
               ...now,
@@ -224,6 +250,23 @@ export function DirectoryPage() {
           }
         />
       )}
+      <PanelLayer
+        open={Boolean(opened && (opened.model || opened.failed))}
+        anchor={opened?.anchor ?? null}
+        name={heading}
+        returnTo={panel.returnTo}
+        onClose={panel.close}
+      >
+        {opened?.model ? (
+          <CompanyPanel model={opened.model} heading={heading} />
+        ) : opened?.failed ? (
+          <CardFailed
+            name={opened.row.name}
+            note={opened.row.note}
+            heading={heading}
+          />
+        ) : null}
+      </PanelLayer>
     </div>
   );
 }

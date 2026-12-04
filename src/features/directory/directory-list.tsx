@@ -21,6 +21,7 @@ export function DirectoryList({
   to,
   hashOf,
   openKey,
+  loading = false,
   onOpen,
   onNear,
   onEarlier,
@@ -32,6 +33,8 @@ export function DirectoryList({
   to: number;
   hashOf: (ccs: readonly string[]) => string;
   openKey: string | null;
+  // The open row's card is still being read.
+  loading?: boolean;
   onOpen: (row: CompanyRow, element: HTMLElement) => void;
   // A row about to be pressed: its card read ahead.
   onNear: (row: CompanyRow) => void;
@@ -93,6 +96,7 @@ export function DirectoryList({
                 type="button"
                 aria-expanded={open}
                 aria-haspopup="dialog"
+                aria-busy={open && loading ? true : undefined}
                 className={cn(
                   "flex min-h-11 w-full items-baseline justify-between gap-3 rounded-sm px-1 py-2 text-left hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
                   open && "bg-accent",

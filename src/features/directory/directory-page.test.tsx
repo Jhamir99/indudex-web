@@ -18,7 +18,9 @@ import {
   describe,
   expect,
   it,
+  vi,
 } from "vitest";
+import es from "@messages/es.json";
 import type { paths } from "@/lib/api/schema";
 import { forgetFiles } from "./data/directory-files";
 import { DirectoryPage } from "./directory-page";
@@ -35,6 +37,8 @@ const json = (folder: string, path: string) =>
   JSON.parse(readFileSync(join(folder, path), "utf8"));
 const index = json(pileFolder, "index.json");
 
+let cardsAsked: string[] = [];
+let cardsFail = false;
 const http = createOpenApiHttp<paths>({ baseUrl: "http://localhost:4000" });
 const server = setupServer(
   http.get("/pile", () =>
@@ -44,11 +48,27 @@ const server = setupServer(
     HttpResponse.json(json(pileFolder, "regions.json")),
   ),
   http.get("/pile/{version}/catalogues/{file}", ({ params }) =>
-    HttpResponse.json(json(pileFolder, `catalogues/${params.file}`)),
+    HttpResponse.json(
+      params.file === "activities.json"
+        ? json(directoryFolder, "activities.json")
+        : json(pileFolder, `catalogues/${params.file}`),
+    ),
   ),
   http.get("/pile/{version}/companies.json", () =>
     HttpResponse.json(json(directoryFolder, "companies.json")),
   ),
+  http.get("/pile/{version}/cards/{file}", ({ params }) => {
+    cardsAsked.push(params.file);
+    if (cardsFail)
+      return HttpResponse.json({ error: "no-such-file" } as never, {
+        status: 404,
+      });
+    return HttpResponse.json(
+      params.file === "0.json"
+        ? json(directoryFolder, "cards/0.json")
+        : { v: 2, cards: {} },
+    );
+  }),
   http.get("/pile/{version}/companies/{file}", ({ params }) =>
     params.file === "no.json"
       ? HttpResponse.json(json(directoryFolder, "companies/no.json"))
@@ -56,7 +76,11 @@ const server = setupServer(
   ),
 );
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
-beforeEach(() => forgetFiles());
+beforeEach(() => {
+  forgetFiles();
+  cardsAsked = [];
+  cardsFail = false;
+});
 afterEach(() => {
   server.resetHandlers();
   window.history.replaceState(null, "", "/es/directory");
@@ -147,5 +171,79 @@ describe("the Index", () => {
     expect(norway).toBeChecked();
     fireEvent.click(norway);
     expect(window.location.hash).toBe("#companies");
+  });
+});
+
+describe("a company's panel (spec FR-7, FR-8)", () => {
+  const openRow = async (search: string, name: RegExp) => {
+    go("#companies");
+    renderIn("es", <DirectoryPage />);
+    await waitFor(() => expect(status()).toHaveTextContent(/642 empresas/));
+    fireEvent.change(screen.getByRole("searchbox", { name: "Buscar" }), {
+      target: { value: search },
+    });
+    const row = await screen.findByRole("button", { name });
+    fireEvent.click(row);
+    return row;
+  };
+
+  it("opens beside its row, named by the company, the focus on its name, and closes on Escape", async () => {
+    const row = await openRow("Sander", /^Sander/);
+    const dialog = await screen.findByRole("dialog", { name: "Sander" });
+    expect(row).toHaveAttribute("aria-expanded", "true");
+    await waitFor(() =>
+      expect(
+        within(dialog).getByRole("heading", { name: "Sander" }),
+      ).toHaveFocus(),
+    );
+    expect(dialog).toHaveTextContent(/130 ofertas/);
+    expect(
+      within(dialog).getByRole("link", { name: /Ver sus ofertas/ }),
+    ).toHaveAttribute("href", expect.stringMatching(/^\/es\/?#q=Sander&co=1$/));
+    fireEvent.keyDown(dialog, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(row).toHaveFocus());
+  });
+
+  it("says a register company's sector, size and register", async () => {
+    await openRow("Arctic Energy", /^Arctic Energy AS/);
+    const dialog = await screen.findByRole("dialog", {
+      name: "Arctic Energy AS",
+    });
+    expect(dialog).toHaveTextContent("14 personas");
+    expect(dialog).toHaveTextContent(/Brønnøysund/);
+    expect(within(dialog).getByText("Sector")).toBeInTheDocument();
+  });
+
+  it("reads a row's card ahead, as the pointer nears it", async () => {
+    go("#companies");
+    renderIn("es", <DirectoryPage />);
+    await waitFor(() => expect(status()).toHaveTextContent(/642 empresas/));
+    fireEvent.change(screen.getByRole("searchbox", { name: "Buscar" }), {
+      target: { value: "Sander" },
+    });
+    const row = await screen.findByRole("button", { name: /^Sander/ });
+    fireEvent.pointerEnter(row);
+    await waitFor(() => expect(cardsAsked).toContain("0.json"));
+  });
+
+  it("says a card that could not be read", async () => {
+    cardsFail = true;
+    await openRow("Sander", /^Sander/);
+    const dialog = await screen.findByRole("dialog", { name: "Sander" });
+    expect(dialog).toHaveTextContent(es.Directory.cardFailed);
+  });
+
+  it("rises from the foot of the screen on a phone, with a close button in the page's language", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query.includes("48rem"),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    await openRow("Sander", /^Sander/);
+    const dialog = await screen.findByRole("dialog", { name: "Sander" });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cerrar" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    vi.unstubAllGlobals();
   });
 });
