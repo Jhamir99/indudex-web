@@ -1,5 +1,6 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { useCvReader } from "@/features/cv-reader";
 import { testPile } from "../test-pile";
 import { renderIn } from "../test-render";
 import { FilterPanel } from "./filter-panel";
@@ -9,6 +10,7 @@ const pile = testPile();
 
 function Panel() {
   const filters = useFilters(pile, "es");
+  const cv = useCvReader(pile, filters);
   return (
     <FilterPanel
       id="filters"
@@ -17,6 +19,7 @@ function Panel() {
       locale="es"
       leading={[]}
       onCode={() => "read"}
+      cv={cv}
     />
   );
 }
@@ -27,6 +30,9 @@ describe("the panel (FR-5)", () => {
     expect(
       screen.getByRole("textbox", { name: "Tu código" }),
     ).toBeInTheDocument();
+    // Read my CV (007) beside Clear, with its line.
+    expect(screen.getByLabelText("Leer mi CV")).toBeEnabled();
+    expect(screen.getByText(/leído en este dispositivo/)).toBeInTheDocument();
     for (const name of [
       "Lugares",
       "Ocupaciones",

@@ -13,6 +13,7 @@ import {
 import { decodePlate } from "@/shared/plate/codec";
 import { plateFromPasted } from "@/shared/plate/address/pasted-plate";
 import { normaliseProfile } from "@/shared/plate/profile";
+import { CvDrop, CvLine, useCvReader } from "@/features/cv-reader";
 import { Results } from "@/features/results";
 import { useLocationHash } from "@/shared/use-location-hash";
 import { Button } from "@/shared/ui/button";
@@ -37,6 +38,8 @@ export function SearchPage() {
   const { state, view, pile, retry, more } = useOfferPile(locale);
   const hash = useLocationHash();
   const filters = useFilters(pile, locale);
+  // A CV read on this device (007): its ticks go into the panel's choices, searched as any choice.
+  const cv = useCvReader(pile, filters);
   const [open, setOpen] = useState(false);
   const [leading, setLeading] = useState<string[]>([]);
   const [unreadable, setUnreadable] = useState(false);
@@ -154,6 +157,7 @@ export function SearchPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-page flex-col gap-4 px-4 py-6 md:px-6 md:py-10">
+      <CvDrop reader={cv} />
       <h1 className="font-wide text-2xl font-semibold stretch-display md:text-4xl">
         {t("title")}
       </h1>
@@ -188,6 +192,9 @@ export function SearchPage() {
           {setCount ? t("filtersSet", { count: setCount }) : t("filters")}
         </Button>
       </SearchBar>
+      {!open && cv.state.status !== "idle" && (
+        <CvLine reader={cv} pile={pile} />
+      )}
       {open && pile && (
         <FilterPanel
           id={PANEL_ID}
@@ -196,6 +203,7 @@ export function SearchPage() {
           locale={locale}
           leading={leading}
           onCode={onCode}
+          cv={cv}
         />
       )}
       <StatusLine state={state} view={view} onRetry={retry} />

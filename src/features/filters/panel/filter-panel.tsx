@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { CvButton, CvLine, type CvReader } from "@/features/cv-reader";
 import type { LoadedPile } from "@/features/offer-pile";
 import { Button } from "@/shared/ui/button";
 import { ExperienceSection } from "../choices/experience-section";
@@ -20,8 +21,8 @@ import { Section } from "./section";
 import { setSections, summaries, type Translate } from "./summaries";
 import type { Filters } from "./use-filters";
 
-// The filter panel (spec FR-5): the code on top, Clear, then the folding sections, one column on a phone and two from
-// tablet width. The places and occupations open at first, as the legacy's did.
+// The filter panel (spec FR-5): the code on top, Read my CV (007) and Clear, then the folding sections, one column on a
+// phone and two from tablet width. The places and occupations open at first, as the legacy's did.
 
 export function FilterPanel({
   id,
@@ -30,6 +31,7 @@ export function FilterPanel({
   locale,
   leading,
   onCode,
+  cv,
 }: {
   id: string;
   filters: Filters;
@@ -37,6 +39,7 @@ export function FilterPanel({
   locale: string;
   leading: readonly string[];
   onCode: (typed: string) => CodeAnswer;
+  cv: CvReader;
 }) {
   const t = useTranslations("Filters");
   const translate: Translate = (key, values) =>
@@ -75,7 +78,8 @@ export function FilterPanel({
       className="rounded-lg border border-border bg-background p-4 shadow-pop md:p-6"
     >
       <CodeRow code={filters.code} onCode={onCode} />
-      <div className="flex justify-end py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-3">
+        <CvButton reader={cv} />
         <Button
           type="button"
           variant="ghost"
@@ -84,6 +88,9 @@ export function FilterPanel({
         >
           {t("clear")}
         </Button>
+      </div>
+      <div className="pt-1 pb-2">
+        <CvLine reader={cv} pile={pile} />
       </div>
       <div className="grid grid-cols-1 gap-x-8 md:grid-cols-2">
         <Section
