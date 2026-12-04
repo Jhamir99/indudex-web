@@ -22,6 +22,21 @@
     "back": "Tot és a la <link>primera pàgina</link>. Enganxa el teu codi a la seva barra de cerca per recuperar els teus filtres.",
     "backToSearch": "Torna al cercador"
   },
+  "OfferPage": {
+    "title": "Una oferta",
+    "lead": "Compartida des d’Indudex. El seu títol porta a l’anunci complet a la seva font.",
+    "similar": "Veure ofertes semblants",
+    "backToSearch": "Cercar totes les ofertes",
+    "goneTitle": "Aquesta oferta ja no està publicada",
+    "goneLead": "«{title}» es va cobrir o la seva font la va retirar.",
+    "unknownTitle": "Oferta no trobada",
+    "unknownLead": "Cap oferta té aquesta adreça: pot estar mal escrita, o l’oferta va tancar fa més de 60 dies.",
+    "failedTitle": "No s’ha pogut llegir l’oferta",
+    "failedLead": "Les ofertes no han respost. Torna-ho a provar d’aquí a un moment.",
+    "metaGone": "Oferta ja no publicada · Indudex",
+    "metaUnknown": "Oferta no trobada · Indudex",
+    "metaFailed": "Una oferta · Indudex"
+  },
   "SearchPage": {
     "title": "Cercador de feina tècnica a Europa",
     "placeholder": "Lloc de feina, empresa, ciutat o enganxa el teu codi",

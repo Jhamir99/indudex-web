@@ -50,7 +50,7 @@ test("a card opens its details by Details and by a click on the card", async ({
   await expect(details).toHaveAttribute("aria-expanded", "false");
 });
 
-test("Share copies the offer's link", async ({
+test("Share copies the offer's own page, which shows that offer", async ({
   page,
   context,
   browserName,
@@ -58,10 +58,7 @@ test("Share copies the offer's link", async ({
   test.skip(browserName !== "chromium", "clipboard permissions are Chromium's");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto(`/en#p=${belgium}`);
-  const title = await cards(page)
-    .first()
-    .getByRole("link")
-    .getAttribute("href");
+  const title = await cards(page).first().getByRole("link").textContent();
   await page
     .getByRole("button", { name: /^Share this offer/ })
     .first()
@@ -69,7 +66,10 @@ test("Share copies the offer's link", async ({
   await expect(
     page.getByRole("status").filter({ hasText: "Link copied" }),
   ).toBeAttached();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(title);
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toMatch(/^http:\/\/localhost:3100\/en\/offer\/[\w-]{8}$/);
+  await page.goto(copied);
+  await expect(page.getByRole("heading", { level: 3 })).toHaveText(title ?? "");
 });
 
 test("an offer whose page was opened is drawn as viewed, after a reload too", async ({

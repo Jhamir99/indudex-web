@@ -656,6 +656,59 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/pile/{version}/lookup/{file}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A file of offers by id
+         * @description The offers whose ids hash to this file, each under its id, and those gone from the pile in the last 60 days (title, families, country), for a similar search.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The version, as `GET /pile` names it */
+                    version: string;
+                    /** @description A file of the offers by id, 0 to 4095: the web works out an offer's from its id (FNV-1a modulo 4096) */
+                    file: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The offers, as published; never changes under this path */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PublishedOfferLookup"];
+                    };
+                };
+                /** @description The version is not kept (`no-such-version`: read `GET /pile` again), or it has no such file (`no-such-file`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiError"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1225,6 +1278,21 @@ export interface components {
             b?: string;
             n?: number;
             w?: string;
+        };
+        PublishedOfferLookup: {
+            /** @enum {number} */
+            v: 1;
+            offers: {
+                [key: string]: components["schemas"]["Offer"];
+            };
+            gone?: {
+                [key: string]: components["schemas"]["PublishedGoneOffer"];
+            };
+        };
+        PublishedGoneOffer: {
+            t: string;
+            f: string[];
+            cc: string;
         };
     };
     responses: never;

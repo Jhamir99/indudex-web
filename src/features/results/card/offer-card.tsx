@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import type { LoadedPile, Offer } from "@/features/offer-pile";
+import type { Catalogues, LoadedPile, Offer } from "@/features/offer-pile";
 import { cn } from "@/shared/lib/utils";
 import { useSeen } from "../marks/use-marks";
 import { titleOf } from "../words/card-words";
@@ -29,7 +29,11 @@ export function OfferCard({
 }: {
   offer: Offer;
   locale: string;
-  pile: Pick<LoadedPile, "index" | "catalogues">;
+  // Only what a card reads: the sources' credits and the degrees' names (011's page sends no more to the browser).
+  pile: {
+    index: Pick<LoadedPile["index"], "sources">;
+    catalogues: Pick<Catalogues, "degrees">;
+  };
   typedTowns?: readonly { lat: number; lon: number }[];
 }) {
   const t = useResultsWords();
@@ -52,7 +56,7 @@ export function OfferCard({
     >
       <div className="flex items-start gap-2">
         <Title offer={offer} locale={locale} headingId={`${id}-title`} />
-        {href && <ShareButton offer={offer} title={shown} href={href} />}
+        {href && <ShareButton offer={offer} title={shown} />}
       </div>
       <div className="mt-1 flex flex-col gap-2">
         <MetaLine offer={offer} locale={locale} typedTowns={typedTowns} />

@@ -2,23 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CheckIcon, Share2Icon } from "lucide-react";
+import { useLocale } from "next-intl";
 import type { Offer } from "@/features/offer-pile";
+import { getPathname } from "@/i18n/navigation";
 import { useResultsWords } from "./use-words";
 
-// Share (spec FR-7): the offer's own link, with its title, employer and town, through the device's share menu; where
-// there is none, the link is copied and the icon turns into a tick for two seconds, said to screen readers.
+// Share (spec FR-7): the offer's own page on this site (011's /<locale>/offer/<id>), with its title, employer and town,
+// through the device's share menu; where there is none, the link is copied and the icon turns into a tick for two
+// seconds, said to screen readers.
 const TICK_MS = 2000;
 
-export function ShareButton({
-  offer,
-  title,
-  href,
-}: {
-  offer: Offer;
-  title: string;
-  href: string;
-}) {
+export function ShareButton({ offer, title }: { offer: Offer; title: string }) {
   const t = useResultsWords();
+  const locale = useLocale();
   const [note, setNote] = useState<{ text: string; done: boolean } | null>(
     null,
   );
@@ -30,6 +26,10 @@ export function ShareButton({
     timer.current = setTimeout(() => setNote(null), TICK_MS);
   };
   const share = async () => {
+    const href = new URL(
+      getPathname({ locale, href: `/offer/${offer.id}` }),
+      window.location.origin,
+    ).href;
     const text = [title, offer.c, offer.ci].filter(Boolean).join(" · ");
     if (typeof navigator.share === "function") {
       try {

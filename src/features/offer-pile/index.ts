@@ -21,6 +21,15 @@ export { distanceKm } from "./judge/distance";
 // For the Index (010): the pile without starting a search, and the rules it shares with the search: how words and
 // countries are read, how a company's name becomes its key, and the hash that files a key.
 export { readPile } from "./pile/read-pile";
+// For the offer's page (011): the files through the site's server's client, the offers by id, the plate's ids.
+export {
+  PileRequestError,
+  pileFilesOf,
+  type GoneOffer,
+  type OfferLookup,
+  type PileIndex,
+} from "./pile/pile-files";
+export { catalogueIdsOf } from "./pile/read-pile";
 export {
   compileGazetteer,
   countryNames,

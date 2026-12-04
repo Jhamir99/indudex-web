@@ -22,6 +22,21 @@
     "back": "Everything lives on the <link>first page</link>. Paste your code in its search bar to get your filters back.",
     "backToSearch": "Back to search"
   },
+  "OfferPage": {
+    "title": "An offer",
+    "lead": "Shared from Indudex. Its title leads to the whole advert at its source.",
+    "similar": "See similar offers",
+    "backToSearch": "Search all offers",
+    "goneTitle": "This offer is no longer listed",
+    "goneLead": "“{title}” was filled, or taken down by its source.",
+    "unknownTitle": "Offer not found",
+    "unknownLead": "No offer has this address: it may be mistyped, or the offer closed more than 60 days ago.",
+    "failedTitle": "The offer could not be read",
+    "failedLead": "The offers did not answer. Try again in a moment.",
+    "metaGone": "Offer no longer listed · Indudex",
+    "metaUnknown": "Offer not found · Indudex",
+    "metaFailed": "An offer · Indudex"
+  },
   "SearchPage": {
     "title": "Technical job search across Europe",
     "placeholder": "Title, company, town, or paste your code",

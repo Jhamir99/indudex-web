@@ -83,7 +83,7 @@ describe("a card's details (FR-6)", () => {
   });
 });
 
-describe("Share (FR-7)", () => {
+describe("Share (FR-7; 011: the offer's page on this site)", () => {
   it("uses the device's share menu when there is one", async () => {
     const share = vi.fn().mockResolvedValue(undefined);
     Object.assign(navigator, { share });
@@ -98,7 +98,7 @@ describe("Share (FR-7)", () => {
     expect(share).toHaveBeenCalledWith({
       title: "Técnico de mantenimiento",
       text: "Técnico de mantenimiento · Acme · Vic",
-      url: "https://example.org/jobs/1",
+      url: "http://localhost:3000/es/offer/o1",
     });
     Object.assign(navigator, { share: undefined });
   });
@@ -113,7 +113,7 @@ describe("Share (FR-7)", () => {
       fireEvent.click(screen.getByRole("button", { name: /^Compartir/ })),
     );
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
-      "https://example.org/jobs/1",
+      "http://localhost:3000/es/offer/o1",
     );
     expect(screen.getByRole("status")).toHaveTextContent("Enlace copiado");
     Object.assign(navigator, {

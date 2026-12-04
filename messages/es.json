@@ -22,6 +22,21 @@
     "back": "Todo está en la <link>primera página</link>. Pega tu código en su barra de búsqueda para recuperar tus filtros.",
     "backToSearch": "Volver al buscador"
   },
+  "OfferPage": {
+    "title": "Una oferta",
+    "lead": "Compartida desde Indudex. Su título lleva al anuncio completo en su fuente.",
+    "similar": "Ver ofertas parecidas",
+    "backToSearch": "Buscar todas las ofertas",
+    "goneTitle": "Esta oferta ya no está publicada",
+    "goneLead": "«{title}» se cubrió o su fuente la retiró.",
+    "unknownTitle": "Oferta no encontrada",
+    "unknownLead": "Ninguna oferta tiene esta dirección: puede estar mal escrita, o la oferta cerró hace más de 60 días.",
+    "failedTitle": "No se pudo leer la oferta",
+    "failedLead": "Las ofertas no respondieron. Inténtalo de nuevo en un momento.",
+    "metaGone": "Oferta ya no publicada · Indudex",
+    "metaUnknown": "Oferta no encontrada · Indudex",
+    "metaFailed": "Una oferta · Indudex"
+  },
   "SearchPage": {
     "title": "Buscador de empleo técnico en Europa",
     "placeholder": "Puesto, empresa, ciudad o pega tu código",

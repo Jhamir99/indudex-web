@@ -7,5 +7,7 @@ export { UpdateLine } from "./update-line";
 export { forgetMarks, SEEN_DAYS } from "./marks/marks";
 // The Index's company panel (010) writes a pay as the cards do.
 export { payText, type Translate } from "./words/card-words";
+// The offer's page (011) names it in its title as the card does.
+export { titleOf } from "./words/card-words";
 // The Index's list (010) presses its Show more as the results' does.
 export { useAutoPress } from "./list/use-show-more";
