@@ -14,7 +14,8 @@ import { decodePlate } from "@/shared/plate/codec";
 import { plateFromPasted } from "@/shared/plate/address/pasted-plate";
 import { normaliseProfile } from "@/shared/plate/profile";
 import { CvDrop, CvLine, useCvReader } from "@/features/cv-reader";
-import { Results } from "@/features/results";
+import { HowItWorks, OfferCount } from "@/features/home";
+import { Results, UpdateLine } from "@/features/results";
 import { useLocationHash } from "@/shared/use-location-hash";
 import { Button } from "@/shared/ui/button";
 import { DistancePill } from "./bar/distance-pill";
@@ -154,6 +155,13 @@ export function SearchPage() {
 
   const setCount = setSections(filters.profile).size;
   const address = readSearchAddress(hash);
+  // The first page (008): nothing asked. Until the pile is in, the address alone says it, so the server's HTML (which
+  // never sees the hash) and the first render draw it; then 004's search decides (an empty plate asks nothing).
+  const asksNothing =
+    !address.plate && !address.q && !address.all && !address.areas.length;
+  const firstPage = state.status === "nothing-asked" || (!pile && asksNothing);
+  const pileFailed =
+    state.status === "error" || state.status === "not-published";
 
   return (
     <div className="mx-auto flex w-full max-w-page flex-col gap-4 px-4 py-6 md:px-6 md:py-10">
@@ -161,6 +169,12 @@ export function SearchPage() {
       <h1 className="font-wide text-2xl font-semibold stretch-display md:text-4xl">
         {t("title")}
       </h1>
+      {firstPage && (
+        <OfferCount
+          offers={pile ? pile.index.counts.offers : null}
+          failed={pileFailed}
+        />
+      )}
       <SearchBar
         typed={bar.typed}
         onType={bar.type}
@@ -206,6 +220,7 @@ export function SearchPage() {
           cv={cv}
         />
       )}
+      {firstPage && !open && <HowItWorks />}
       <StatusLine state={state} view={view} onRetry={retry} />
       <Results
         state={state}
@@ -214,6 +229,7 @@ export function SearchPage() {
         more={more}
         locale={locale}
       />
+      {firstPage && pile && <UpdateLine index={pile.index} locale={locale} />}
     </div>
   );
 }

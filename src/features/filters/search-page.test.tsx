@@ -161,3 +161,41 @@ describe("the search page (FR-1, FR-16)", () => {
     );
   });
 });
+
+describe("the first page, with nothing asked (008 FR-1 to FR-4)", () => {
+  const how = () => screen.queryByRole("region", { name: "Cómo funciona" });
+
+  it("shows the count, How it works and, once the pile is in, when the offers were updated", async () => {
+    renderIn("es", <SearchPage />);
+    // Before the pile: the address alone says nothing is asked.
+    expect(how()).toBeInTheDocument();
+    expect(screen.getByText(/ofertas publicadas/)).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByText(/^464\.837$/)).toBeInTheDocument(),
+    );
+    expect(screen.getByText(/Ofertas actualizadas/)).toBeInTheDocument();
+  });
+
+  it("gives way to a search's results, and comes back when nothing is asked again", async () => {
+    renderIn("es", <SearchPage />);
+    await waitFor(() =>
+      expect(screen.getByText(/Ofertas actualizadas/)).toBeInTheDocument(),
+    );
+    go(`#p=${plate}`);
+    await waitFor(() => expect(how()).toBeNull(), { timeout: 5000 });
+    expect(screen.queryByText(/ofertas publicadas/)).toBeNull();
+    go("");
+    await waitFor(() => expect(how()).toBeInTheDocument(), { timeout: 5000 });
+  });
+
+  it("puts How it works away while the Filters panel is open", async () => {
+    renderIn("es", <SearchPage />);
+    await waitFor(() =>
+      expect(screen.getByText(/Ofertas actualizadas/)).toBeInTheDocument(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Filtros" }));
+    expect(how()).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Filtros" }));
+    expect(how()).toBeInTheDocument();
+  });
+});
