@@ -27,8 +27,9 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 
 ## Part C — The page
 
-- [ ] **T006 — Data and address** · FR: FR-5, FR-6, FR-9 · Depends: T001, T004
+- [x] **T006 — Data and address** · FR: FR-5, FR-6, FR-9 · Depends: T001, T004
       Done when: `data/directory-files.ts`, `data/use-directory-data.ts`, `data/address.ts`; tests with msw: the countries before the employers, the registers one by one, each file once per version, a failure with Try again; every address form read and written back.
+      2026-12-04: done. `data/address.ts` (`readAddress`, the legacy's; `writeAddress`, the bare page for the countries with nothing chosen; `employerAddress`), `data/directory-files.ts` (`directoryFiles`: companies, a register, a card file, the activities, each once per version and forgotten when it fails), `data/use-directory-data.ts` (`useDirectoryData(locale, countryName)`: 004's `readPile`, the countries with their search forms in every name (`countryNames`) and the search page's plate for them (`hashOf`), the gazetteer, the area names in the page's language (`areaLabel`); then the employers; then the registers of every country `local` names, all at once, as the legacy read them (the plan had said one by one: the legacy's way kept); a failure said, `retry` reads again). openapi-fetch widens the rows' tuples into arrays: cast to the schema's row types. Tests: the address (the legacy's cases, each choice written back and read the same, an employer's name with `&` and `/`); the data with msw over the real slices: the countries before the employers (219) before the registers (642), Norway's, France's and Spain's registers asked, a country's plate, a missing directory said and read again.
 - [ ] **T007 — The Index page** · FR: FR-1 to FR-6, FR-11 · Depends: T006
       Done when: `directory-page.tsx` and the route `/[locale]/directory` with its title; "Index" first in the header's menu; the views, order, search (150 ms), places, status line (live), 200 rows and Show more pressing itself, Show earlier; tests in Spanish for each.
 - [ ] **T008 — The panel** · FR: FR-7, FR-8 · Depends: T005, T007
