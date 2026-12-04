@@ -3,8 +3,15 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  // The @/ and @messages/ aliases of tsconfig.json, resolved by Vite itself.
-  resolve: { tsconfigPaths: true },
+  resolve: {
+    // The @/ and @messages/ aliases of tsconfig.json, resolved by Vite itself.
+    tsconfigPaths: true,
+    // `import "server-only"` (Next 16 resolves it without the package): tests run server modules as Node does, so it
+    // is Next's own empty module here, as on the server.
+    alias: {
+      "server-only": "next/dist/compiled/server-only/empty.js",
+    },
+  },
   test: {
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],

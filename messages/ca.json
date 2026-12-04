@@ -225,6 +225,22 @@
     "botOut": "Afegeix aquestes línies al teu robots.txt:",
     "botSignatureTitle": "Signatura",
     "botSignature": "Cada petició va signada amb Web Bot Auth (HTTP Message Signatures, RFC 9421). Les seves claus públiques són al <keys>seu directori de claus</keys>.",
-    "botContact": "Preguntes, queixes o un web que cal deixar fora: <mail>{contact}</mail>."
+    "botContact": "Preguntes, queixes o un web que cal deixar fora: <mail>{contact}</mail>.",
+    "credit1": "Les ocupacions, els anys, les titulacions i els idiomes es llegeixen amb les regles d'Indubot, un bot de cerca de feina fet per a un enginyer.",
+    "credit2": "Els llocs se situen al mapa amb <geonames>GeoNames</geonames> (CC BY 4.0). Les ocupacions s'anomenen amb <esco>ESCO</esco>, © Unió Europea, i amb els títols dels índexs de codificació de l'<ons>Office for National Statistics</ons> (Open Government Licence v3.0), de <cbs>Statistics Netherlands</cbs> (CBS, CC BY 4.0), de la <ba>Statistik der Bundesagentur für Arbeit</ba> i de l'<bfs>Oficina Federal d'Estadística de Suïssa</bfs>.",
+    "credit3": "Alguns títols alemanys provenen de les paraules de cerca del <baportal>Downloadportal der Bundesagentur für Arbeit</baportal>, www.arbeitsagentur.de – Stand 11/26.",
+    "credit4": "Les regions i províncies segueixen la classificació <nuts>NUTS</nuts> d'Eurostat i les seves taules de municipis; © EuroGeographics per als límits administratius. L'Índex recull les empreses dels registres oberts de Noruega (<brreg>Brønnøysundregistrene</brreg>, NLOD 2.0), França (<sirene>base Sirene</sirene>, INSEE, Licence Ouverte 2.0) i la província de Barcelona (<diba>cens d'activitats</diba>, Diputació de Barcelona, llicència CC BY 4.0).",
+    "credit5": "Les fonts es llegeixen com les llegeixen els cercadors: serveis públics d'ocupació i dades obertes, portals i agències, sistemes de selecció mitjançant les mateixes crides que fan les seves pròpies pàgines, i les pàgines d'ocupació de les empreses (el seu mapa del lloc i el bloc JobPosting que publiquen per als cercadors). Una font que diu que no vol robots com aquest, al seu robots.txt o a les seves condicions, no es llegeix; una que demana permís per escrit no es llegeix fins que el doni. Cada oferta enllaça a la pàgina on és: aquest web mostra el títol, l'empresa i la ubicació, mai el text de l'anunci. Per retirar una font o un anunci, escriu a <mail>{contact}</mail> o bloqueja «Indudex» al teu robots.txt; s'atén en 72 hores.",
+    "credit6": "El programa que les llegeix és <bot>IndudexBot</bot>. Ho diu a cada petició, segueix el robots.txt de cada web i la pausa que demana, i espaia les seves peticions a cada servidor. Per deixar-lo fora d'un web, afegeix «User-agent: IndudexBot» i «Disallow: /» al seu robots.txt; per escriure'ns: <mail>{contact}</mail>.",
+    "credit7": "Els títols en una altra llengua que la de la pàgina els tradueix el mateix Indudex, amb <firefox>els models de traducció del Firefox</firefox> (Mozilla, MPL 2.0), i del castellà al català amb <aina>el model del Projecte Aina</aina> (Barcelona Supercomputing Center, Apache-2.0); cadascun mostra l'original amb un clic. Les fonts les condicions de les quals demanen no alterar les ofertes conserven els títols tal com venen. Les traduccions dels títols de Le Forem es comparteixen amb la seva llicència, CC BY-SA 4.0.",
+    "credit8": "Indudex no està associat amb Mozilla ni amb els seus productes; Firefox és una marca de la Mozilla Foundation.",
+    "sourcesTitle": "Fonts",
+    "sourcesMeta": "Fonts · Indudex",
+    "sourcesLead": "D'on venen les ofertes, i amb quines condicions.",
+    "sourcesToday": "Fonts de la llista d'avui",
+    "sourcesRebuilt": "{n} ofertes · llista actualitzada el {when}.",
+    "sourcesNone": "La llista encara no està publicada.",
+    "sourcesSource": "Font",
+    "sourcesLicence": "Llicències i crèdits"
   }
 }

@@ -225,6 +225,22 @@
     "botOut": "Add these lines to your robots.txt:",
     "botSignatureTitle": "Signature",
     "botSignature": "Every request is signed with Web Bot Auth (HTTP Message Signatures, RFC 9421). Its public keys are in <keys>its key directory</keys>.",
-    "botContact": "Questions, complaints or a site to leave out: <mail>{contact}</mail>."
+    "botContact": "Questions, complaints or a site to leave out: <mail>{contact}</mail>.",
+    "credit1": "The occupations, years, degrees and languages are read with the matching rules of Indubot, a job-search bot built for one engineer.",
+    "credit2": "Towns are put on the map with <geonames>GeoNames</geonames> (CC BY 4.0). Occupations are named with <esco>ESCO</esco>, © European Union, and with the job titles of the coding indexes of the <ons>Office for National Statistics</ons> (Open Government Licence v3.0), <cbs>Statistics Netherlands</cbs> (CBS, CC BY 4.0), the <ba>Statistik der Bundesagentur für Arbeit</ba> and the <bfs>Swiss Federal Statistical Office</bfs>.",
+    "credit3": "Some German job titles come from the search words of the <baportal>Downloadportal der Bundesagentur für Arbeit</baportal>, www.arbeitsagentur.de – Stand 11/26.",
+    "credit4": "Regions and provinces follow Eurostat's <nuts>NUTS</nuts> classification and its tables of municipalities; © EuroGeographics for the administrative boundaries. The Index lists the companies of the open registers of Norway (<brreg>Brønnøysundregistrene</brreg>, NLOD 2.0), France (<sirene>base Sirene</sirene>, INSEE, Licence Ouverte 2.0) and the province of Barcelona (<diba>cens d'activitats</diba>, Diputació de Barcelona, CC BY 4.0 licence).",
+    "credit5": "Sources are read the way search engines read them: public employment services and open data, job boards and agencies, applicant-tracking systems through the same calls their own pages make, and employers' careers pages (their sitemap and the JobPosting block they publish for search engines). A source that says it does not want robots like this one, in its robots.txt or its terms, is not read; one that asks for written permission is not read until it gives it. Every offer links to the page it lives on: this site shows its title, the employer and the place, never the advert's own text. To have a source or an advert removed, write to <mail>{contact}</mail> or block “Indudex” in your robots.txt; it is acted on within 72 hours.",
+    "credit6": "The program that reads them is <bot>IndudexBot</bot>. It says so in every request, follows each site's robots.txt and the pause it asks for, and spaces out its requests to each server. To keep it out of a site, add «User-agent: IndudexBot» and «Disallow: /» to its robots.txt; to write to us: <mail>{contact}</mail>.",
+    "credit7": "Titles in another language than the page's are translated by Indudex itself, with <firefox>Firefox's translation models</firefox> (Mozilla, MPL 2.0), and from Spanish into Catalan with <aina>Projecte Aina's model</aina> (Barcelona Supercomputing Center, Apache-2.0); each shows its original a click away. Sources whose terms ask for their offers not to be altered keep their titles as written. Translations of Le Forem's titles are shared under its licence, CC BY-SA 4.0.",
+    "credit8": "Indudex is not affiliated with Mozilla or its products; Firefox is a trademark of the Mozilla Foundation.",
+    "sourcesTitle": "Sources",
+    "sourcesMeta": "Sources · Indudex",
+    "sourcesLead": "Where the offers come from, and under which terms.",
+    "sourcesToday": "Sources in today's pile",
+    "sourcesRebuilt": "{n} offers, rebuilt {when}.",
+    "sourcesNone": "The pile is not published yet.",
+    "sourcesSource": "Source",
+    "sourcesLicence": "Licence and credit"
   }
 }
