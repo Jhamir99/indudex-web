@@ -3,6 +3,7 @@ import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   forgetLoadedMarks,
+  forgetMarks,
   isOpened,
   isSeen,
   keepOpened,
@@ -82,5 +83,30 @@ describe("what the visitor opened (FR-8)", () => {
     expect(result.current).toBe(false);
     act(() => markSeen("s2"));
     expect(result.current).toBe(true);
+  });
+});
+
+describe("forgetting every mark (009 FR-2)", () => {
+  it("removes both keys, empties the page's marks and redraws what showed them", () => {
+    markSeen("a");
+    keepOpened("b", true);
+    const { result } = renderHook(() => useSeen("a"));
+    expect(result.current).toBe(true);
+    act(() => forgetMarks());
+    expect(localStorage.getItem("indudex:seen")).toBeNull();
+    expect(sessionStorage.getItem("indudex:opened")).toBeNull();
+    expect([isSeen("a"), isOpened("b")]).toEqual([false, false]);
+    expect(result.current).toBe(false);
+    forgetLoadedMarks(() => NOW);
+    expect(isSeen("a")).toBe(false);
+  });
+
+  it("forgets the page's marks when the storage refuses (a private window)", () => {
+    markSeen("a");
+    vi.spyOn(Storage.prototype, "removeItem").mockImplementation(() => {
+      throw new Error("refused");
+    });
+    forgetMarks();
+    expect(isSeen("a")).toBe(false);
   });
 });

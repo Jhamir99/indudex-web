@@ -198,5 +198,18 @@
     "codeLine": "Tots els teus filtres en un codi. Sense compte.",
     "sourceName": "Inscriu-te a la font",
     "sourceLine": "Cada oferta enllaça a la seva font."
+  },
+  "About": {
+    "privacyMeta": "Privacitat · Indudex",
+    "privacyTitle": "Privacitat",
+    "privacyLead": "Què fa aquest lloc amb les teves dades.",
+    "privacyCv": "El teu CV es llegeix al teu navegador. No es puja ni es desa.",
+    "privacyCode": "El teu codi desa els teus filtres i res més. Es queda a la barra d'adreces, que els navegadors mai no envien als servidors.",
+    "privacyCookies": "Sense anuncis. L'única galeta és la de seguretat de Cloudflare (cf_clearance), que distingeix les persones dels bots. Cloudflare Web Analytics compta les visites sense galetes, per ajudar a millorar el web.",
+    "privacySeen": "Les ofertes que obres es marquen com a vistes només en aquest dispositiu, durant {days} dies, i les targetes que deixes obertes continuen obertes en aquesta pestanya; res d'això no surt del teu navegador. Les pots oblidar aquí quan vulguis.",
+    "forget": "Oblida el que he vist",
+    "forgotten": "Oblidat.",
+    "privacySmall": "Les pàgines surten del servidor propi d'Indudex a través de Cloudflare, que desa els seus propis <logs>registres d'accés</logs>. Cada oferta enllaça al lloc on està publicada, sense dir-li d'on vens; el que faci aquest lloc és cosa seva. Un projecte personal i no comercial de qui manté Indubot. Preguntes o retirades: <mail>{contact}</mail>.",
+    "cloudflarePolicy": "https://www.cloudflare.com/es-es/privacypolicy/"
   }
 }

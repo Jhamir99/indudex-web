@@ -85,6 +85,23 @@ export function subscribeToMarks(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
+// Forget every mark, in this browser and for the page (009's privacy page: "Forget what I have seen").
+export function forgetMarks() {
+  seen = new Map();
+  opened = new Set();
+  try {
+    localStorage.removeItem(SEEN);
+  } catch {
+    // a private window: nothing kept but the page's, now empty
+  }
+  try {
+    sessionStorage.removeItem(OPENED);
+  } catch {
+    // likewise
+  }
+  tell();
+}
+
 // Tests read the storage again, as a new page would, on a clock of their own.
 export function forgetLoadedMarks(newClock: Clock = () => Date.now()) {
   seen = null;

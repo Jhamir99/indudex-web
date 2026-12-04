@@ -198,5 +198,18 @@
     "codeLine": "Todos tus filtros en un código. Sin cuenta.",
     "sourceName": "Inscríbete en la fuente",
     "sourceLine": "Cada oferta enlaza a su fuente."
+  },
+  "About": {
+    "privacyMeta": "Privacidad · Indudex",
+    "privacyTitle": "Privacidad",
+    "privacyLead": "Qué hace este sitio con tus datos.",
+    "privacyCv": "Tu CV se lee en tu navegador. No se sube ni se guarda.",
+    "privacyCode": "Tu código guarda tus filtros y nada más. Se queda en la barra de direcciones, que los navegadores nunca envían a los servidores.",
+    "privacyCookies": "Sin anuncios. La única cookie es la de seguridad de Cloudflare (cf_clearance), que distingue a las personas de los bots. Cloudflare Web Analytics cuenta las visitas sin cookies, para ayudar a mejorar la web.",
+    "privacySeen": "Las ofertas que abres se marcan como vistas solo en este dispositivo, durante {days} días, y las tarjetas que dejas abiertas siguen abiertas en esta pestaña; nada de ello sale de tu navegador. Puedes olvidarlas aquí cuando quieras.",
+    "forget": "Olvidar lo visto",
+    "forgotten": "Olvidado.",
+    "privacySmall": "Las páginas salen del propio servidor de Indudex a través de Cloudflare, que guarda sus propios <logs>registros de acceso</logs>. Cada oferta enlaza al sitio donde está publicada, sin decirle de dónde vienes; lo que haga ese sitio es cosa suya. Un proyecto personal y no comercial de quien mantiene Indubot. Preguntas o retiradas: <mail>{contact}</mail>.",
+    "cloudflarePolicy": "https://www.cloudflare.com/es-es/privacypolicy/"
   }
 }

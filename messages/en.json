@@ -198,5 +198,18 @@
     "codeLine": "All your filters in one code. No account.",
     "sourceName": "Apply at the source",
     "sourceLine": "Every offer links to its source."
+  },
+  "About": {
+    "privacyMeta": "Privacy · Indudex",
+    "privacyTitle": "Privacy",
+    "privacyLead": "What this site does with your data.",
+    "privacyCv": "Your CV is read in your browser. It is not uploaded or stored.",
+    "privacyCode": "Your code holds your filters, nothing else. It stays in the address bar, which browsers never send to servers.",
+    "privacyCookies": "No ads. The only cookie is Cloudflare's security one (cf_clearance), which tells visitors from bots. Cloudflare Web Analytics counts visits without cookies, to help improve the site.",
+    "privacySeen": "The offers you open are marked as seen on this device only, for {days} days, and the cards you leave open stay open in this tab; nothing of it leaves your browser. You can forget them here at any time.",
+    "forget": "Forget what I have seen",
+    "forgotten": "Forgotten.",
+    "privacySmall": "Pages come from Indudex's own server through Cloudflare, which keeps its own <logs>access logs</logs>. Every offer links to the site it lives on, without a referrer; what those sites do is theirs. A personal, non-commercial project by the maintainer of Indubot. Questions or removals: <mail>{contact}</mail>.",
+    "cloudflarePolicy": "https://www.cloudflare.com/privacypolicy/"
   }
 }
