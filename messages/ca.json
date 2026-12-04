@@ -169,5 +169,24 @@
     "REGION": "fora per regió o província",
     "POSTED": "fora per data de publicació",
     "WORDS": "fora per paraules de cerca"
+  },
+  "CvReader": {
+    "readMyCv": "Llegeix el meu CV",
+    "hint": "Un PDF o un fitxer de text, llegit en aquest dispositiu: marca les teves ocupacions, titulacions i idiomes.",
+    "reading": "Llegint {name}…",
+    "ticked": "Marcat a partir del teu CV: {found}.",
+    "group": "{name}: {list}",
+    "degrees": "titulacions: {list}",
+    "languages": "idiomes: {list}",
+    "none": "No hem trobat en aquest CV res del que busquem; marca els filtres a mà.",
+    "empty": "Aquest fitxer no té text per llegir (un CV escanejat?); marca els filtres a mà.",
+    "type": "Només es llegeixen fitxers PDF i de text; aquest no ho és.",
+    "size": "Aquest fitxer passa de 20 MB; un CV rarament passa de 2 MB.",
+    "protected": "Aquest PDF està protegit amb contrasenya i no es pot llegir aquí.",
+    "damaged": "Aquest PDF està malmès i no es pot llegir.",
+    "failed": "No s'ha pogut llegir aquest fitxer; torna-ho a provar.",
+    "undo": "Desfés",
+    "undone": "S'han tret les marques del teu CV.",
+    "drop": "Deixa anar el teu CV per llegir-lo en aquest dispositiu"
   }
 }

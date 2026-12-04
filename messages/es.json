@@ -169,5 +169,24 @@
     "REGION": "fuera por región o provincia",
     "POSTED": "fuera por fecha de publicación",
     "WORDS": "fuera por palabras de búsqueda"
+  },
+  "CvReader": {
+    "readMyCv": "Leer mi CV",
+    "hint": "Un PDF o un archivo de texto, leído en este dispositivo: marca tus ocupaciones, titulaciones e idiomas.",
+    "reading": "Leyendo {name}…",
+    "ticked": "Marcado a partir de tu CV: {found}.",
+    "group": "{name}: {list}",
+    "degrees": "titulaciones: {list}",
+    "languages": "idiomas: {list}",
+    "none": "No hemos reconocido nada en ese CV; marca los filtros a mano.",
+    "empty": "Ese archivo no tiene texto que leer (¿un CV escaneado?); marca los filtros a mano.",
+    "type": "Solo se leen archivos PDF y de texto; ese no lo es.",
+    "size": "Ese archivo pasa de 20 MB; un CV rara vez pasa de 2 MB.",
+    "protected": "Ese PDF está protegido con contraseña y no se puede leer aquí.",
+    "damaged": "Ese PDF está dañado y no se puede leer.",
+    "failed": "No se pudo leer ese archivo; inténtalo de nuevo.",
+    "undo": "Deshacer",
+    "undone": "Se han quitado las marcas de tu CV.",
+    "drop": "Suelta tu CV para leerlo en este dispositivo"
   }
 }

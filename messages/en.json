@@ -169,5 +169,24 @@
     "REGION": "left out by region or province",
     "POSTED": "left out by date posted",
     "WORDS": "left out by search words"
+  },
+  "CvReader": {
+    "readMyCv": "Read my CV",
+    "hint": "A PDF or text file, read on this device: it ticks your occupations, degrees and languages.",
+    "reading": "Reading {name}…",
+    "ticked": "Ticked from your CV: {found}.",
+    "group": "{name}: {list}",
+    "degrees": "degrees: {list}",
+    "languages": "languages: {list}",
+    "none": "Nothing of ours found in that CV; tick the filters by hand.",
+    "empty": "That file has no text to read (a scanned CV?); tick the filters by hand.",
+    "type": "Only PDF and text files are read; that one was not.",
+    "size": "That file is over 20 MB; a CV is seldom over 2 MB.",
+    "protected": "That PDF is protected by a password and cannot be read here.",
+    "damaged": "That PDF is damaged and cannot be read.",
+    "failed": "Could not read that file; try again.",
+    "undo": "Undo",
+    "undone": "The ticks from your CV were taken back.",
+    "drop": "Drop your CV to read it on this device"
   }
 }
