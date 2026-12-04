@@ -36,8 +36,9 @@ describe("the footer", () => {
 });
 
 describe("the menu's links", () => {
-  it("are the legacy's: Privacy and Sources from desktop width, Contact always", () => {
+  it("are the legacy's: the Index first and Contact always, Privacy and Sources from desktop width", () => {
     expect(navItems).toEqual([
+      { href: "/directory", label: "index" },
       { href: "/about/privacy", label: "privacy", wide: true },
       { href: "/about/sources", label: "sources", wide: true },
       { href: "/about/contact", label: "contact" },

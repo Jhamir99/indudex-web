@@ -9,7 +9,7 @@ import {
 } from "@/shared/plate/profile";
 import { labelOf } from "@/shared/labels";
 import type { Filters } from "../panel/use-filters";
-import { OptionGroup } from "./option-group";
+import { OptionGroup } from "@/shared/ui/option-group";
 
 // Experience (spec FR-8): the level, named as the seniority catalogue names it, and "Up to N years" in the plate's
 // steps.

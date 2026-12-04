@@ -13,7 +13,8 @@
     "sources": "Sources",
     "contact": "Contact",
     "ourBot": "Our bot",
-    "aboutMenu": "About this site"
+    "aboutMenu": "About this site",
+    "index": "Index"
   },
   "NotFound": {
     "title": "Not found · Indudex",
@@ -308,6 +309,7 @@
     "employersToday": "{count, plural, one {1 employer · {m} with offers today} other {{n} employers · {m} with offers today}}",
     "aToZ": "A to Z",
     "offer": "offer",
-    "offers": "offers"
+    "offers": "offers",
+    "tryAgain": "Try again"
   }
 }

@@ -13,7 +13,8 @@
     "sources": "Fonts",
     "contact": "Contacte",
     "ourBot": "El nostre bot",
-    "aboutMenu": "Sobre aquest lloc"
+    "aboutMenu": "Sobre aquest lloc",
+    "index": "Índex"
   },
   "NotFound": {
     "title": "No trobada · Indudex",
@@ -308,6 +309,7 @@
     "employersToday": "{count, plural, one {1 empresa · {m} amb ofertes avui} other {{n} empreses · {m} amb ofertes avui}}",
     "aToZ": "De l'A a la Z",
     "offer": "oferta",
-    "offers": "ofertes"
+    "offers": "ofertes",
+    "tryAgain": "Torna-ho a provar"
   }
 }

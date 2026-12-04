@@ -11,7 +11,7 @@ import {
 import { Input } from "@/shared/ui/input";
 import type { Filters } from "../panel/use-filters";
 import { TickRow } from "@/shared/ui/tick-row";
-import { OptionGroup, OptionsGroup } from "./option-group";
+import { OptionGroup, OptionsGroup } from "@/shared/ui/option-group";
 
 // Date posted, work mode, contract and pay (spec FR-11 to FR-13).
 
