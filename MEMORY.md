@@ -12,6 +12,7 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 - Plate (`003`, done 2026-12-02), in `src/shared/plate/`: the legacy's code v6 byte for byte, in the address's `p`.
 - Search engine (`004`, done 2026-12-02): `useOfferPile(locale)`; held to the legacy's own answers over indudex.com's files (24,426 verdicts, 0 different).
 - Search page (`005`, done 2026-12-03) at `/[locale]`: the bar, the distance, the Filters panel, the status line.
+- Index (`010`, done 2026-12-04): countries, companies (employers and the open registers'), search, order and places in the address, each company's panel (popover or bottom sheet), the employer's link from every card, the Index's lines on privacy and contact; served by indudex-api's `005-company-directory` (PR #3, the types generated against its branch) with the scrapper's `020` activities.
 - About (`009`, done 2026-12-04): privacy (Forget clears the seen and opened marks), sources (the pile's sources from the API on the server, revalidated every 10 minutes, and the legacy's credits), contact, our bot, IndudexBot's key directory signed at each request, the legacy's header links and a footer with the four.
 - Home (`008`, done 2026-12-04): with nothing asked, the search page shows the rolling offer count (the legacy's `roll.ts`), How it works with the legacy's drawings, and the update line; not the newest offers' cards, the top employers and groups or the backdrop (owner).
 - CV reader (`007`, done 2026-12-04): a PDF or text CV (up to 20 MB) chosen in the panel or dropped on the page is read in the browser and ticks up to four families, its degrees and languages, with Undo; the job titles from indudex-scrapper's `019-cv-titles` through indudex-api's `004-cv-titles`; read in a Web Worker (first reading 0.86 s with the CPU slowed four times, longest task 160 ms).
@@ -20,10 +21,12 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 
 **Next**
 
-- Next: `010-company-directory`, which also adds the Index's lines to the privacy and contact pages (employers' names as adverts give them, how to have one's name removed, the data protection authority). indudex-api's branch `chore/web-server-env` (compose: `API_URL` and `BOT_SIGNING_KEY` for the web) waits for the owner's push.
+- Next: the web's ten features are built. indudex-api's PR #3 (`005-company-directory`) to merge. What remains across the repos is to be asked of the owner in one round (see the batch preference).
 - Open question for the owner: the Filters' minimum pay is a number box; the legacy offered a fixed list of amounts.
 
 ## Decisions
+
+- 2026-12-04 (owner, 010): all of the legacy's Index; the employer's link from every card; a popover beside the row and a bottom sheet on a phone; the API's directory as its 005 (offer detail 006); the activities published by the scrapper. Plan: places, option group, tick row and the contact address moved to `src/shared/`; the first search's cost moved into idle time rather than a Worker (the rows are objects with getters a Worker cannot take as they are).
 
 - 2026-12-04 (owner, 009): the site behind Cloudflare's proxy with its security cookie and Web Analytics (injected by the proxy, no code here); the web serves IndudexBot's key directory; the Index's lines wait for 010; the legacy's header links and a footer with all four. Plan: the directory signed at each request (the server holds the key), the sources page server-rendered every 10 minutes, a mock API for e2e of the server's requests.
 
@@ -50,6 +53,9 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 
 ## Mistakes to avoid
 
+- A Client Component importing a feature's `index.ts` that also exports `server-only` code fails the build, not the tests (Vitest aliases `server-only` to an empty module): keep what clients need out of such an index, or in `src/shared/`.
+- An axe run while a panel fades in measures blended colours: wait for `document.getAnimations()` to finish.
+- Two inline links side by side on a phone need 24 px targets (WCAG 2.2), or axe fails `target-size`.
 - next-intl sends every message with the page, so a string being in the HTML says nothing about it being shown: check what the page shows.
 - Playwright's `page.route` sees the browser's requests only; a Server Component's fetch needs a real server (`e2e/mock-api.mts`).
 - Deciding what the page shows from whether the pile is loaded makes it blink: between the pile arriving and the search's state catching up there is a render where both are out of step (found by 008's e2e under load). Key it on the address, or on the state alone.

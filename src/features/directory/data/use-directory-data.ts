@@ -19,12 +19,20 @@ import {
 } from "../rows/companies";
 import { searchForms } from "../rows/index-search";
 import { alphabetise, type CountryRow } from "../rows/list";
+import { warmWhenIdle } from "../rows/warm-when-idle";
 import { directoryFiles } from "./directory-files";
 
 // What the Index reads (spec FR-6; the legacy's useDirectoryData): the pile (004's readPile: the index's countries,
 // the catalogues, the regions), then the employers (the largest file, asked for at once but waited for only once the
 // countries are drawn), then the registers' companies, all countries at once, in the background. A failure is said,
 // and Try again reads again.
+
+// A row's search forms, place and countries, worked out ahead (its getters keep them).
+const warm = (row: CompanyRow) => {
+  void row.form;
+  void row.where;
+  void row.byCountry;
+};
 
 // The offers with no fixed country stay text: no country row opens them alone.
 const NOT_STATED = "xx";
@@ -134,6 +142,7 @@ export function useDirectoryData(
         companies,
         placeText: kinds.placeText,
       }));
+      void warmWhenIdle(companies, warm, () => live);
       // Then the registers' companies, every country's file at once, in the background.
       const files = await Promise.all(
         Object.keys(list.local).map((cc) =>
@@ -151,7 +160,9 @@ export function useDirectoryData(
         ],
         locale,
       );
-      if (live) setData((now) => ({ ...now, companies: all }));
+      if (!live) return;
+      setData((now) => ({ ...now, companies: all }));
+      void warmWhenIdle(all, warm, () => live);
     };
     read().catch((error: unknown) => {
       if (live)

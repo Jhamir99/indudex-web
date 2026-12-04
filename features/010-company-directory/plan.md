@@ -1,6 +1,6 @@
 # Plan: Company directory
 
-Implements `spec.md` (FR-1 to FR-11; FR-12 and FR-13 are done: indudex-api `005-company-directory`, PR #3; indudex-scrapper `020-published-activities`, PR #8). Status: approved (2026-12-04). A port of the legacy's Index (`web/app/features/directory/*`, `app/lib/{index-search,company-card,company-key}.ts`, their tests `test/{index-search,company-cards}.test.mjs` and `web/tests/unit/directory.test.ts`, at `847ee526`) onto this repo's search engine (`004`), place lists (`005`) and card (`006`).
+Implements `spec.md` (FR-1 to FR-11; FR-12 and FR-13 are done: indudex-api `005-company-directory`, PR #3; indudex-scrapper `020-published-activities`, PR #8). Status: done (2026-12-04). A port of the legacy's Index (`web/app/features/directory/*`, `app/lib/{index-search,company-card,company-key}.ts`, their tests `test/{index-search,company-cards}.test.mjs` and `web/tests/unit/directory.test.ts`, at `847ee526`) onto this repo's search engine (`004`), place lists (`005`) and card (`006`).
 
 ## 1. Constitution and spec check
 
