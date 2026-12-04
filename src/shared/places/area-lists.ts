@@ -1,4 +1,6 @@
-import type { Regions } from "@/features/offer-pile";
+import type { components } from "@/lib/api/schema";
+
+type Regions = components["schemas"]["PublishedRegions"];
 
 // The ticked lists under a country (spec FR-6; the legacy's app/lib/{areas,area-lists,area-names}.ts): its regions
 // A to Z, all ticked at first (the whole country); with some ticked, each of those opens its provinces the same way.

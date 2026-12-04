@@ -45,10 +45,7 @@
     "clear": "Esborra",
     "andMore": "{list} i {count} més",
     "places": "Llocs",
-    "searchPlaces": "Cerca països, comunitats i províncies",
     "remote": "Remot",
-    "regionsOf": "Regions: {country}",
-    "allRegions": "Totes",
     "occupations": "Ocupacions",
     "searchOccupations": "Cerca ocupacions",
     "nothingMatches": "No hi ha coincidències",
@@ -247,5 +244,12 @@
     "sourcesNone": "La llista encara no està publicada.",
     "sourcesSource": "Font",
     "sourcesLicence": "Llicències i crèdits"
+  },
+  "Places": {
+    "searchPlaces": "Cerca països, comunitats i províncies",
+    "nothingMatches": "No hi ha coincidències",
+    "places": "Llocs",
+    "regionsOf": "Regions: {country}",
+    "allRegions": "Totes"
   }
 }

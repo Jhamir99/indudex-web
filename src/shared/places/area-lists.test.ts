@@ -259,7 +259,7 @@ describe("the lists and their ticks", () => {
 describe("over the real regions in use (FR-6)", () => {
   const real = JSON.parse(
     readFileSync(
-      join(import.meta.dirname, "../../offer-pile/test-fixtures/regions.json"),
+      join(process.cwd(), "src/features/offer-pile/test-fixtures/regions.json"),
       "utf8",
     ),
   ) as Areas;

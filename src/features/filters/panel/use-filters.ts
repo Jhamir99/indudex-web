@@ -19,7 +19,7 @@ import {
   tickArea,
   type Ticks,
   ticksOf,
-} from "../places/area-lists";
+} from "@/shared/places/area-lists";
 
 // What the panel holds while the visitor chooses (spec FR-15, FR-16; the legacy's useFilters): the profile it says,
 // the regions and provinces ticked under each country, and whether it holds choices not searched yet. A choice shows

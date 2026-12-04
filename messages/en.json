@@ -45,10 +45,7 @@
     "clear": "Clear",
     "andMore": "{list} and {count} more",
     "places": "Places",
-    "searchPlaces": "Search countries, regions and provinces",
     "remote": "Remote",
-    "regionsOf": "Regions of {country}",
-    "allRegions": "All",
     "occupations": "Occupations",
     "searchOccupations": "Search occupations",
     "nothingMatches": "Nothing matches",
@@ -247,5 +244,12 @@
     "sourcesNone": "The pile is not published yet.",
     "sourcesSource": "Source",
     "sourcesLicence": "Licence and credit"
+  },
+  "Places": {
+    "searchPlaces": "Search countries, regions and provinces",
+    "nothingMatches": "Nothing matches",
+    "places": "Places",
+    "regionsOf": "Regions of {country}",
+    "allRegions": "All"
   }
 }

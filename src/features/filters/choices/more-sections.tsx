@@ -10,7 +10,7 @@ import {
 } from "@/shared/plate/profile";
 import { Input } from "@/shared/ui/input";
 import type { Filters } from "../panel/use-filters";
-import { TickRow } from "../panel/tick-row";
+import { TickRow } from "@/shared/ui/tick-row";
 import { OptionGroup, OptionsGroup } from "./option-group";
 
 // Date posted, work mode, contract and pay (spec FR-11 to FR-13).

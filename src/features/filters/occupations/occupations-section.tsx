@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import type { LoadedPile } from "@/features/offer-pile";
 import { Input } from "@/shared/ui/input";
 import type { Filters } from "../panel/use-filters";
-import { TickRow } from "../panel/tick-row";
+import { TickRow } from "@/shared/ui/tick-row";
 import { familyGroups, specialtiesOf } from "./family-lists";
 
 // The occupations section (spec FR-7): each group's families, a ticked family's specialties, and a search box that

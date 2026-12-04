@@ -45,10 +45,7 @@
     "clear": "Borrar",
     "andMore": "{list} y {count} más",
     "places": "Lugares",
-    "searchPlaces": "Buscar países, comunidades y provincias",
     "remote": "Remoto",
-    "regionsOf": "Regiones de {country}",
-    "allRegions": "Todas",
     "occupations": "Ocupaciones",
     "searchOccupations": "Buscar ocupaciones",
     "nothingMatches": "Sin coincidencias",
@@ -247,5 +244,12 @@
     "sourcesNone": "La lista aún no está publicada.",
     "sourcesSource": "Fuente",
     "sourcesLicence": "Licencias y créditos"
+  },
+  "Places": {
+    "searchPlaces": "Buscar países, comunidades y provincias",
+    "nothingMatches": "Sin coincidencias",
+    "places": "Lugares",
+    "regionsOf": "Regiones de {country}",
+    "allRegions": "Todas"
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { TickRow } from "../panel/tick-row";
+import { TickRow } from "@/shared/ui/tick-row";
 
 // A list of ticks into one field of the plate (spec FR-9): the languages spoken, the degrees held.
 export function TickListSection({
