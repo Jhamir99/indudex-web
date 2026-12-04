@@ -25,6 +25,11 @@ FROM base AS prod-deps
 # --ignore-scripts skips "prepare" (husky), which is a dev-only tool.
 RUN pnpm install --frozen-lockfile --prod --ignore-scripts
 
+# Read at runtime, not at build (set them on the container):
+#   API_URL          the API as this server reaches it (the sources page), e.g. http://api:4000 inside compose;
+#                    without it, NEXT_PUBLIC_API_URL.
+#   BOT_SIGNING_KEY  IndudexBot's private key (indudex-scrapper's), signing /.well-known/http-message-signatures-directory;
+#                    without it, that address answers 404.
 FROM node:26-alpine AS run
 WORKDIR /app
 ENV NODE_ENV=production \

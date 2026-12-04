@@ -1,6 +1,6 @@
 # Plan: About pages
 
-Implements `spec.md` (FR-1 to FR-8). Status: approved (2026-12-04). A port of the legacy's about pages (`web/app/features/about/*`, `components/SiteNav.tsx`) and of indudex-scrapper's key directory (`shared/http/bot-signature.ts`: `signingKey`, `signed`, `directoryWorker`'s answer), as Next 16 pages and a route handler.
+Implements `spec.md` (FR-1 to FR-8). Status: done (2026-12-04). A port of the legacy's about pages (`web/app/features/about/*`, `components/SiteNav.tsx`) and of indudex-scrapper's key directory (`shared/http/bot-signature.ts`: `signingKey`, `signed`, `directoryWorker`'s answer), as Next 16 pages and a route handler.
 
 ## 1. Constitution and spec check
 

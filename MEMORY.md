@@ -12,6 +12,7 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 - Plate (`003`, done 2026-12-02), in `src/shared/plate/`: the legacy's code v6 byte for byte, in the address's `p`.
 - Search engine (`004`, done 2026-12-02): `useOfferPile(locale)`; held to the legacy's own answers over indudex.com's files (24,426 verdicts, 0 different).
 - Search page (`005`, done 2026-12-03) at `/[locale]`: the bar, the distance, the Filters panel, the status line.
+- About (`009`, done 2026-12-04): privacy (Forget clears the seen and opened marks), sources (the pile's sources from the API on the server, revalidated every 10 minutes, and the legacy's credits), contact, our bot, IndudexBot's key directory signed at each request, the legacy's header links and a footer with the four.
 - Home (`008`, done 2026-12-04): with nothing asked, the search page shows the rolling offer count (the legacy's `roll.ts`), How it works with the legacy's drawings, and the update line; not the newest offers' cards, the top employers and groups or the backdrop (owner).
 - CV reader (`007`, done 2026-12-04): a PDF or text CV (up to 20 MB) chosen in the panel or dropped on the page is read in the browser and ticks up to four families, its degrees and languages, with Undo; the job titles from indudex-scrapper's `019-cv-titles` through indudex-api's `004-cv-titles`; read in a Web Worker (first reading 0.86 s with the CPU slowed four times, longest task 160 ms).
 - Results (`006`, done 2026-12-03): the cards (town to Maps, employer as text until 010, Show original, Share, Details), forty at a time and more on scroll, the seen marks on this device, the empty state with `dbg`, the update line.
@@ -19,11 +20,12 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 
 **Next**
 
-- Next: indudex-api's PR #1 (`004-cv-titles`) to merge (`pnpm api:types` was run against its branch). Then `009-about` (with the privacy notes below), `010-company-directory`.
-- For `009`'s privacy page: it must say what the results keep in this browser (`localStorage` `indudex:seen`: the ids of offers opened, the last 3,000 for 90 days; `sessionStorage` `indudex:opened`: the cards with details open, this tab only) and offer to forget them. And that a CV is read on the device only: the file and its text are never sent or kept, only the ticks it leaves in the profile code.
+- Next: `010-company-directory`, which also adds the Index's lines to the privacy and contact pages (employers' names as adverts give them, how to have one's name removed, the data protection authority). indudex-api's branch `chore/web-server-env` (compose: `API_URL` and `BOT_SIGNING_KEY` for the web) waits for the owner's push.
 - Open question for the owner: the Filters' minimum pay is a number box; the legacy offered a fixed list of amounts.
 
 ## Decisions
+
+- 2026-12-04 (owner, 009): the site behind Cloudflare's proxy with its security cookie and Web Analytics (injected by the proxy, no code here); the web serves IndudexBot's key directory; the Index's lines wait for 010; the legacy's header links and a footer with all four. Plan: the directory signed at each request (the server holds the key), the sources page server-rendered every 10 minutes, a mock API for e2e of the server's requests.
 
 - 2026-12-04 (owner, 008): of the legacy's first page only How it works (with its drawings), the count rolling as the legacy's with what the project has, and the update line; no newest offers, top employers and groups, or backdrop, so the first page shows no real offer until a search.
 
@@ -48,6 +50,8 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 
 ## Mistakes to avoid
 
+- next-intl sends every message with the page, so a string being in the HTML says nothing about it being shown: check what the page shows.
+- Playwright's `page.route` sees the browser's requests only; a Server Component's fetch needs a real server (`e2e/mock-api.mts`).
 - Deciding what the page shows from whether the pile is loaded makes it blink: between the pile arriving and the search's state catching up there is a render where both are out of step (found by 008's e2e under load). Key it on the address, or on the state alone.
 - pdf.js 6 has no `PDFDocumentProxy.destroy()`: destroy the loading task (`getDocument(...)`).
 - A Playwright run that hangs for minutes: a stale `next start` still holds port 3100 (the config reuses it). Free it first: `lsof -ti tcp:3100 | xargs kill`.
