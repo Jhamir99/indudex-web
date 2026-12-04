@@ -114,7 +114,7 @@ export function SourcesView({ pile }: { pile: SourcesData | null }) {
       {/* A table too wide for a phone scrolls inside its frame, not the page. */}
       <div className="overflow-x-auto rounded-2xl border border-border">
         <table className="w-full border-collapse text-left text-sm">
-          <thead className="bg-muted text-muted-foreground">
+          <thead className="bg-muted text-foreground">
             <tr>
               <th scope="col" className="px-4 py-2 font-semibold">
                 {t("sourcesSource")}
