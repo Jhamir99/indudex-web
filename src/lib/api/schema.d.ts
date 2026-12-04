@@ -465,7 +465,7 @@ export interface paths {
                     /** @description The version, as `GET /pile` names it */
                     version: string;
                     /** @description A catalogue: the positional ones' order is what a profile code stores; family-titles.json is keyed by family id */
-                    file: "families.json" | "occupations.json" | "countries.json" | "languages.json" | "degrees.json" | "seniority.json" | "vetoes.json" | "family-titles.json";
+                    file: "families.json" | "occupations.json" | "countries.json" | "languages.json" | "degrees.json" | "seniority.json" | "vetoes.json" | "activities.json" | "family-titles.json";
                 };
                 cookie?: never;
             };
@@ -481,6 +481,163 @@ export interface paths {
                     };
                 };
                 /** @description The version is not kept (`no-such-version`: read `GET /pile` again), or it has no such catalogue (`no-such-file`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiError"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pile/{version}/companies.json": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The directory of a version
+         * @description Every employer the site has listed: its offers today, the group it hires most for, its offers by place, its town; the groups' names; how many register companies each country lists.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The version, as `GET /pile` names it */
+                    version: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The directory, as published; never changes under this path */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PublishedCompanies"];
+                    };
+                };
+                /** @description The version is not kept (`no-such-version`: read `GET /pile` again), or it has no such file (`no-such-file`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiError"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pile/{version}/companies/{file}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A country's register companies
+         * @description The companies of a country's open register (name, NUTS 3 region, town, website); only countries with a register have one.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The version, as `GET /pile` names it */
+                    version: string;
+                    /** @description A country's register companies, by its two-letter code */
+                    file: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The country's register companies, as published */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RegisterCompanies"];
+                    };
+                };
+                /** @description The version is not kept (`no-such-version`: read `GET /pile` again), or it has no such file (`no-such-file`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiError"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pile/{version}/cards/{file}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A file of company cards
+         * @description The panels of the companies filed in this file, each under its key; the web reads the file once for all of them.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The version, as `GET /pile` names it */
+                    version: string;
+                    /** @description A file of the company cards, 0 to 511: the web works out a company's from its key (company-key.ts) */
+                    file: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The cards, as published */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PublishedCompanyCards"];
+                    };
+                };
+                /** @description The version is not kept (`no-such-version`: read `GET /pile` again), or it has no such file (`no-such-file`) */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -800,7 +957,7 @@ export interface components {
                 }[];
             };
         };
-        Catalogue: components["schemas"]["Families"] | components["schemas"]["Occupations"] | components["schemas"]["Countries"] | components["schemas"]["Languages"] | components["schemas"]["Degrees"] | components["schemas"]["Seniority"] | components["schemas"]["Vetoes"] | components["schemas"]["FamilyTitles"];
+        Catalogue: components["schemas"]["Families"] | components["schemas"]["Occupations"] | components["schemas"]["Countries"] | components["schemas"]["Languages"] | components["schemas"]["Degrees"] | components["schemas"]["Seniority"] | components["schemas"]["Vetoes"] | components["schemas"]["Activities"] | components["schemas"]["FamilyTitles"];
         Families: {
             about: components["schemas"]["CatalogueHeader"];
             groups: components["schemas"]["FamilyGroup"][];
@@ -937,6 +1094,45 @@ export interface components {
             pl?: string;
             terms: string[];
         };
+        Activities: {
+            about: components["schemas"]["CatalogueHeader"];
+            nace: {
+                [key: string]: {
+                    label: string;
+                    es: string;
+                    ca: string;
+                    fr: string;
+                    nl: string;
+                    de: string;
+                    it: string;
+                    pl: string;
+                };
+            };
+            nace21: {
+                [key: string]: {
+                    label: string;
+                    es: string;
+                    ca: string;
+                    fr: string;
+                    nl: string;
+                    de: string;
+                    it: string;
+                    pl: string;
+                };
+            };
+            cnae: {
+                [key: string]: {
+                    label: string;
+                    es: string;
+                    ca: string;
+                    fr: string;
+                    nl: string;
+                    de: string;
+                    it: string;
+                    pl: string;
+                };
+            };
+        };
         FamilyTitles: {
             about: components["schemas"]["CatalogueHeader"];
             families: {
@@ -948,6 +1144,87 @@ export interface components {
                 [key: string]: string[];
             };
             preferred: string[];
+        };
+        PublishedCompanies: {
+            /** @enum {number} */
+            v: 2;
+            /** Format: date-time */
+            generated_at: string;
+            groups: {
+                [key: string]: {
+                    [key: string]: string;
+                };
+            };
+            companies: [
+                string,
+                number,
+                string,
+                {
+                    [key: string]: number;
+                },
+                string,
+                string
+            ][];
+            local: {
+                [key: string]: number;
+            };
+        };
+        RegisterCompanies: {
+            /** @enum {number} */
+            v: 1;
+            companies: [
+                string,
+                string,
+                string,
+                string
+            ][];
+        };
+        PublishedCompanyCards: {
+            /** @enum {number} */
+            v: 2;
+            cards: {
+                [key: string]: components["schemas"]["PublishedCompanyCard"];
+            };
+        };
+        PublishedCompanyCard: {
+            s?: string;
+            a?: string;
+            r?: string;
+            p?: number;
+            g?: [
+                string,
+                number
+            ][];
+            f?: [
+                string,
+                number
+            ][];
+            l?: [
+                string,
+                string,
+                number
+            ][];
+            ln?: number;
+            pay?: [
+                number,
+                number,
+                string,
+                string,
+                number
+            ];
+            md?: [
+                number,
+                number,
+                number
+            ];
+            j?: [
+                string,
+                string,
+                string
+            ][];
+            b?: string;
+            n?: number;
+            w?: string;
         };
     };
     responses: never;

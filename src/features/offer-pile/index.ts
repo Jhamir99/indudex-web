@@ -18,3 +18,16 @@ export {
   type SearchAddress,
 } from "./address/search-address";
 export { distanceKm } from "./judge/distance";
+// For the Index (010): the pile without starting a search, and the rules it shares with the search: how words and
+// countries are read, how a company's name becomes its key, and the hash that files a key.
+export { readPile } from "./pile/read-pile";
+export {
+  compileGazetteer,
+  countryNames,
+  readQuery,
+  type CountryNames,
+  type Gazetteer,
+} from "./words/query";
+export { companyKey } from "./words/company-key";
+export { nameKey } from "./words/name-key";
+export { bucketOf } from "./words/word-index";

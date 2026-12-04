@@ -10,15 +10,15 @@ The legacy web (`JustJans/indudex`, `web/` and `app/lib`) was split into these f
 
 A feature starts when the ones before it are closed. The search screen comes first (003-006), because it is the product; then the CV reader, the first page, the about pages and the directory, each of which builds on it. From 003 on, the features wait for real data from the API (the processor's `010-publication` in `indudex-scrapper`, then `indudex-api`).
 
-| #   | Feature                                     | Status  | What it covers                                                                                                 |
-| --- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------- |
-| 001 | [localization](001-localization/)           | done    | `en`/`es`/`ca` under `/en`, `/es`, `/cat`; messages kept in sync                                               |
-| 002 | [site-shell](002-site-shell/)               | done    | Logo, navigation, language menu, theme, 404                                                                    |
-| 003 | [plate](003-plate/)                         | done    | Profile codec in the URL hash, compatible with legacy plates                                                   |
-| 004 | [offer-pile](004-offer-pile/)               | done    | Download only the shards a profile needs and match offers in the browser                                       |
-| 005 | [filters](005-filters/)                     | done    | Filter panel and the code row                                                                                  |
-| 006 | [results](006-results/)                     | done    | Offer list and card, source attribution, share, seen marks, more on scroll                                     |
-| 007 | [cv-reader](007-cv-reader/)                 | done    | Read a CV in the browser and tick occupations, degrees and languages                                           |
-| 008 | [home](008-home/)                           | done    | First page with nothing searched: the rolling offer count, How it works, the update line                       |
-| 009 | [about](009-about/)                         | done    | Privacy (forget the marks), sources and licences, contact, our bot, its key directory, header and footer links |
-| 010 | [company-directory](010-company-directory/) | outline | Index of employers and each company's panel                                                                    |
+| #   | Feature                                     | Status      | What it covers                                                                                                   |
+| --- | ------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------- |
+| 001 | [localization](001-localization/)           | done        | `en`/`es`/`ca` under `/en`, `/es`, `/cat`; messages kept in sync                                                 |
+| 002 | [site-shell](002-site-shell/)               | done        | Logo, navigation, language menu, theme, 404                                                                      |
+| 003 | [plate](003-plate/)                         | done        | Profile codec in the URL hash, compatible with legacy plates                                                     |
+| 004 | [offer-pile](004-offer-pile/)               | done        | Download only the shards a profile needs and match offers in the browser                                         |
+| 005 | [filters](005-filters/)                     | done        | Filter panel and the code row                                                                                    |
+| 006 | [results](006-results/)                     | done        | Offer list and card, source attribution, share, seen marks, more on scroll                                       |
+| 007 | [cv-reader](007-cv-reader/)                 | done        | Read a CV in the browser and tick occupations, degrees and languages                                             |
+| 008 | [home](008-home/)                           | done        | First page with nothing searched: the rolling offer count, How it works, the update line                         |
+| 009 | [about](009-about/)                         | done        | Privacy (forget the marks), sources and licences, contact, our bot, its key directory, header and footer links   |
+| 010 | [company-directory](010-company-directory/) | in progress | The Index: countries, companies with their panel, search, places, registers; the employer's link from every card |

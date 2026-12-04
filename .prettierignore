@@ -9,3 +9,5 @@ src/features/offer-pile/test-fixtures/
 src/features/offer-pile/argus/
 # The CV reader's fixtures: the scrapper's catalogue as written, and CVs made by hand (src/features/cv-reader/test-fixtures/README.md).
 src/features/cv-reader/test-fixtures/
+# The directory's fixtures: a real version's files, sliced (src/features/directory/test-fixtures/README.md).
+src/features/directory/test-fixtures/
