@@ -3,7 +3,8 @@ import { join } from "node:path";
 import type { Page } from "@playwright/test";
 
 // indudex-api answered by Playwright from 004's real fixtures (src/features/offer-pile/test-fixtures/, its README says
-// where they come from), for the specs of the search page and its results.
+// where they come from), for the specs of the search page, its results and the CV reader (whose job titles are its
+// own fixture).
 
 const fixtures = join(process.cwd(), "src/features/offer-pile/test-fixtures");
 const file = (path: string) => readFileSync(join(fixtures, path), "utf8");
@@ -30,6 +31,17 @@ export async function serveApi(page: Page) {
         }),
       );
     const inVersion = path.replace(`/pile/${VERSION}/`, "");
+    // The CV reader's job titles (007), the scrapper's own catalogue.
+    if (inVersion === "catalogues/family-titles.json")
+      return json(
+        readFileSync(
+          join(
+            process.cwd(),
+            "src/features/cv-reader/test-fixtures/family-titles.json",
+          ),
+          "utf8",
+        ),
+      );
     if (
       inVersion.startsWith("catalogues/") ||
       inVersion === "regions.json" ||
