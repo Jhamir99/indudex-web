@@ -22,3 +22,4 @@ A feature starts when the ones before it are closed. The search screen comes fir
 | 008 | [home](008-home/)                           | done   | First page with nothing searched: the rolling offer count, How it works, the update line                         |
 | 009 | [about](009-about/)                         | done   | Privacy (forget the marks), sources and licences, contact, our bot, its key directory, header and footer links   |
 | 010 | [company-directory](010-company-directory/) | done   | The Index: countries, companies with their panel, search, places, registers; the employer's link from every card |
+| 011 | [offer-page](011-offer-page/)               | done   | An offer's own page, server-rendered with its preview; Share copies it; a gone offer leads to similar ones       |

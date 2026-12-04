@@ -22,7 +22,6 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 **Next**
 
 - Next: the web's ten features are built. indudex-api's PR #3 (`005-company-directory`) to merge. What remains across the repos is to be asked of the owner in one round (see the batch preference).
-- Open question for the owner: the Filters' minimum pay is a number box; the legacy offered a fixed list of amounts.
 
 ## Decisions
 
@@ -50,6 +49,8 @@ Working memory of indudex-web. Rules for keeping it: see "Memory" in `AGENTS.md`
 - 2026-11-15: work organised by feature, like Session Recorder: `features/NNN-<feature>/{spec,plan,tasks}.md` with `features/README.md` as the index (numbered in build order; the code folders have no number), and feature-first code in `src/features/<feature>/` with thin route files and `src/shared/` for what two or more features use. The legacy web was split into 10 features (outline specs). Why: smaller specs closed one by one, code grouped by what it does (the legacy web was already organised this way).
 - No `output: "standalone"`: it breaks the `/cat` → `/ca` rewrite (verified with Next 16.4.5).
 - TypeScript stays on 5.9 until Next and typescript-eslint support 7.
+- 2026-12-04 (owner): the Filters' minimum pay stays a number box (question closed).
+- 2026-12-04 (owner, 011): an offer's page at `/<locale>/offer/<id>`, read on the server from indudex-api's `lookup/<n>.json` (indudex-scrapper 022: FNV-1a of the id modulo 4,096, the offers gone in the last 60 days beside); Share copies it. `SITE_URL` (runtime, default `https://indudex.com`) gives Open Graph's address.
 
 ## Mistakes to avoid
 
