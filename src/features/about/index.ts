@@ -3,3 +3,4 @@ export { PrivacyPage } from "./privacy-page";
 export { ContactPage } from "./contact-page";
 export { OurBotPage } from "./our-bot-page";
 export { SourcesPage } from "./sources-page";
+export { directoryResponse } from "./key-directory/route-answer";

@@ -18,8 +18,9 @@ Generated from `spec.md` and `plan.md`. Tasks are ordered by dependency and have
 
 ## Part B — The key directory
 
-- [ ] **T004 — IndudexBot's key directory** · FR: FR-6 · Depends: T002
+- [x] **T004 — IndudexBot's key directory** · FR: FR-6 · Depends: T002
       Done when: `key-directory/signing.ts` and `directory.ts` (server-only, the scrapper's code copied) and the route `src/app/.well-known/http-message-signatures-directory/route.ts`; tests: the JWK and thumbprint of RFC 8037's example key, a signature `crypto.verify` accepts, `created` the request's time and `expires` 300 s on, the route's 404 without a key (and with an unreadable one) and its 200 with the type, the cache header and the signature headers; a built site's `.next/static` holds no part of a test key.
+      2026-12-04: done. `about/key-directory/`: `signing.ts` (the scrapper's `thumbprint`, `signingKey`, `signed`, copied; `signingKey` refuses a key that is not Ed25519), `directory.ts` (`directoryAnswer`: the JWK set with its `kid`, the type, `public, max-age=30`, `Signature-Input`/`Signature` as `binding0` over `"@authority";req`, created now, expiring 300 s on), `route-answer.ts` (`directoryResponse`: `BOT_SIGNING_KEY` read at each request, 404 `no-key` without one or with an unreadable one, said once in the log), all `server-only`; `about/index.ts` exports `directoryResponse`; the route `src/app/.well-known/http-message-signatures-directory/route.ts` (`force-dynamic`). Tests (Node): RFC 8037's example key and its thumbprint `kPrK_qmxVWaYVA9wwBF6Iuo3vVzz7TxHCTwXBygrS4k`, the signature base and a signature `crypto.verify` accepts, the answer's body (no private part), headers and a verified signature over the request's host, the route's 404s and its 200. On a production build with a fresh test key in the environment: the route listed dynamic, the key's text nowhere in `.next/static`, and `next start` answering 200 with the type, the cache header and a fresh signature.
 
 ## Part C — Links, end to end, close
 
