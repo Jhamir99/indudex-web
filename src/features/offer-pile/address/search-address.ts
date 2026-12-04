@@ -1,3 +1,4 @@
+import { isAreaCode } from "@/shared/places/areas";
 import { plateFromHash } from "@/shared/plate/address/plate-in-address";
 
 // The search's parts of the address after `#` (FR-2; the legacy's web/app/features/search/hash.ts), beside the plate's
@@ -19,9 +20,8 @@ export type SearchAddress = {
   dbg: boolean;
 };
 
-// An area's code as the address writes it: two letters and up to four more.
-export const isAreaCode = (code: string): boolean =>
-  /^[A-Z]{2}[A-Z0-9]{1,4}$/.test(code);
+// An area's code as the address writes it (shared: src/shared/places/areas.ts).
+export { isAreaCode };
 
 const distance = (r: string | null) => {
   const km = Number(r);

@@ -1,5 +1,7 @@
 "use client";
 
+import { countryOfArea } from "@/shared/places/areas";
+
 import { useCallback, useMemo, useState } from "react";
 import type { LoadedPile } from "@/features/offer-pile";
 import { encodePlate } from "@/shared/plate/codec";
@@ -24,11 +26,6 @@ import {
 // What the panel holds while the visitor chooses (spec FR-15, FR-16; the legacy's useFilters): the profile it says,
 // the regions and provinces ticked under each country, and whether it holds choices not searched yet. A choice shows
 // at once (the ticks, a family's specialties, the marks, the Filters count, the code); the page searches it.
-
-// The country of an area's code (NUTS writes Greece EL and the United Kingdom UK).
-const NUTS_COUNTRY: Record<string, string> = { EL: "gr", UK: "gb" };
-const countryOfArea = (code: string) =>
-  NUTS_COUNTRY[code.slice(0, 2)] ?? code.slice(0, 2).toLowerCase();
 
 type Next = Partial<Profile> | ((now: Profile) => Partial<Profile>);
 
