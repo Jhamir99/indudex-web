@@ -210,6 +210,21 @@
     "forget": "Forget what I have seen",
     "forgotten": "Forgotten.",
     "privacySmall": "Pages come from Indudex's own server through Cloudflare, which keeps its own <logs>access logs</logs>. Every offer links to the site it lives on, without a referrer; what those sites do is theirs. A personal, non-commercial project by the maintainer of Indubot. Questions or removals: <mail>{contact}</mail>.",
-    "cloudflarePolicy": "https://www.cloudflare.com/privacypolicy/"
+    "cloudflarePolicy": "https://www.cloudflare.com/privacypolicy/",
+    "contactMeta": "Contact · Indudex",
+    "contactTitle": "Contact",
+    "contactLead": "Questions, mistakes, removals: anything about the site.",
+    "botMeta": "IndudexBot · Indudex",
+    "botTitle": "Our bot",
+    "botLead": "IndudexBot reads public job adverts for Indudex, a free search of technical jobs in Europe.",
+    "botHowTitle": "How it reads",
+    "botHow": "It reads public pages only: no logins, forms or bot checks. It follows each site's robots.txt and the Crawl-delay it asks for, and spaces out its requests to each server.",
+    "botUseTitle": "Use of content",
+    "botUse": "It builds the search index of Indudex: search and indexing only. Each result shows the title (also translated into the languages of the site), the employer, the place, the date and a few labels worked out from the advert, such as contract or pay, and links to the original advert, where people apply. The full text of the advert is not published. Nothing it reads is used to train AI models or to write AI answers, and nothing is sold or passed on.",
+    "botOutTitle": "Keep it out",
+    "botOut": "Add these lines to your robots.txt:",
+    "botSignatureTitle": "Signature",
+    "botSignature": "Every request is signed with Web Bot Auth (HTTP Message Signatures, RFC 9421). Its public keys are in <keys>its key directory</keys>.",
+    "botContact": "Questions, complaints or a site to leave out: <mail>{contact}</mail>."
   }
 }

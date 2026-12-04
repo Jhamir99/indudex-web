@@ -210,6 +210,21 @@
     "forget": "Olvidar lo visto",
     "forgotten": "Olvidado.",
     "privacySmall": "Las páginas salen del propio servidor de Indudex a través de Cloudflare, que guarda sus propios <logs>registros de acceso</logs>. Cada oferta enlaza al sitio donde está publicada, sin decirle de dónde vienes; lo que haga ese sitio es cosa suya. Un proyecto personal y no comercial de quien mantiene Indubot. Preguntas o retiradas: <mail>{contact}</mail>.",
-    "cloudflarePolicy": "https://www.cloudflare.com/es-es/privacypolicy/"
+    "cloudflarePolicy": "https://www.cloudflare.com/es-es/privacypolicy/",
+    "contactMeta": "Contacto · Indudex",
+    "contactTitle": "Contacto",
+    "contactLead": "Dudas, errores, retiradas: cualquier cosa de la web.",
+    "botMeta": "IndudexBot · Indudex",
+    "botTitle": "Nuestro bot",
+    "botLead": "IndudexBot lee ofertas de empleo públicas para Indudex, un buscador gratuito de empleo técnico en Europa.",
+    "botHowTitle": "Cómo lee",
+    "botHow": "Solo lee páginas públicas: nada de inicios de sesión, formularios ni controles de bots. Sigue el robots.txt de cada web y el Crawl-delay que pide, y espacia sus peticiones a cada servidor.",
+    "botUseTitle": "Uso del contenido",
+    "botUse": "Construye el índice de búsqueda de Indudex: solo búsqueda e indexación. Cada resultado muestra el título (también traducido a los idiomas de la web), el empleador, el lugar, la fecha y algunas etiquetas sacadas de la oferta, como el contrato o el sueldo, y enlaza a la oferta original, donde se presenta la candidatura. El texto completo de la oferta no se publica. Nada de lo que lee se usa para entrenar modelos de IA ni para redactar respuestas con IA, y nada se vende ni se cede.",
+    "botOutTitle": "Dejarlo fuera",
+    "botOut": "Añade estas líneas a tu robots.txt:",
+    "botSignatureTitle": "Firma",
+    "botSignature": "Cada petición va firmada con Web Bot Auth (HTTP Message Signatures, RFC 9421). Sus claves públicas están en <keys>su directorio de claves</keys>.",
+    "botContact": "Preguntas, quejas o una web que dejar fuera: <mail>{contact}</mail>."
   }
 }

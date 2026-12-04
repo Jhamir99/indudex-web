@@ -210,6 +210,21 @@
     "forget": "Oblida el que he vist",
     "forgotten": "Oblidat.",
     "privacySmall": "Les pàgines surten del servidor propi d'Indudex a través de Cloudflare, que desa els seus propis <logs>registres d'accés</logs>. Cada oferta enllaça al lloc on està publicada, sense dir-li d'on vens; el que faci aquest lloc és cosa seva. Un projecte personal i no comercial de qui manté Indubot. Preguntes o retirades: <mail>{contact}</mail>.",
-    "cloudflarePolicy": "https://www.cloudflare.com/es-es/privacypolicy/"
+    "cloudflarePolicy": "https://www.cloudflare.com/es-es/privacypolicy/",
+    "contactMeta": "Contacte · Indudex",
+    "contactTitle": "Contacte",
+    "contactLead": "Dubtes, errors, retirades: qualsevol cosa del web.",
+    "botMeta": "IndudexBot · Indudex",
+    "botTitle": "El nostre bot",
+    "botLead": "IndudexBot llegeix ofertes de feina públiques per a Indudex, un cercador gratuït de feina tècnica a Europa.",
+    "botHowTitle": "Com llegeix",
+    "botHow": "Només llegeix pàgines públiques: res d'inicis de sessió, formularis ni controls de bots. Segueix el robots.txt de cada web i el Crawl-delay que demana, i espaia les peticions a cada servidor.",
+    "botUseTitle": "Ús del contingut",
+    "botUse": "Construeix l'índex de cerca d'Indudex: només cerca i indexació. Cada resultat mostra el títol (també traduït als idiomes del web), l'ocupador, el lloc, la data i algunes etiquetes extretes de l'oferta, com el contracte o el sou, i enllaça a l'oferta original, on es presenta la candidatura. El text complet de l'oferta no es publica. Res del que llegeix s'utilitza per entrenar models d'IA ni per redactar respostes amb IA, i res es ven ni se cedeix.",
+    "botOutTitle": "Deixa'l fora",
+    "botOut": "Afegeix aquestes línies al teu robots.txt:",
+    "botSignatureTitle": "Signatura",
+    "botSignature": "Cada petició va signada amb Web Bot Auth (HTTP Message Signatures, RFC 9421). Les seves claus públiques són al <keys>seu directori de claus</keys>.",
+    "botContact": "Preguntes, queixes o un web que cal deixar fora: <mail>{contact}</mail>."
   }
 }
