@@ -1,6 +1,6 @@
 # Plan: Home
 
-Implements `spec.md` (FR-1 to FR-5). Status: approved (2026-12-04). A port of the legacy's How it works (`web/app/features/search/HowItWorks.tsx`, its art classes in `web/app/styles/site.css`) and its rolling count (`app/lib/roll.ts`, `RollingNumber.tsx`, `docs/research/count-animation.md`, at `847ee526`) onto `005-filters`' search page, with `006-results`' update line.
+Implements `spec.md` (FR-1 to FR-5). Status: done (2026-12-04). A port of the legacy's How it works (`web/app/features/search/HowItWorks.tsx`, its art classes in `web/app/styles/site.css`) and its rolling count (`app/lib/roll.ts`, `RollingNumber.tsx`, `docs/research/count-animation.md`, at `847ee526`) onto `005-filters`' search page, with `006-results`' update line.
 
 ## 1. Constitution and spec check
 

@@ -1,6 +1,6 @@
 # Spec: Home
 
-Status: approved (2026-12-04). Written from the outline, the legacy's first page (`web/app/features/search/{SearchPage,HowItWorks,RollingNumber,Latest,Backdrop,FrontPicks}.tsx`, `today.server.ts`, `shared/roll.ts`, `docs/research/{how-it-works,count-animation,front-backdrop}.md`, at `847ee526`), the search page of `005-filters`, the results of `006-results`, and the owner's answers of 2026-12-04: of the legacy's first page, only How it works comes (not the newest offers' cards, the top employers and groups, or the backdrop); the offer count rolls as the legacy's did, built with what the project already has; the first page also says when the offers were updated; How it works keeps the legacy's own drawings.
+Status: done (2026-12-04). Written from the outline, the legacy's first page (`web/app/features/search/{SearchPage,HowItWorks,RollingNumber,Latest,Backdrop,FrontPicks}.tsx`, `today.server.ts`, `shared/roll.ts`, `docs/research/{how-it-works,count-animation,front-backdrop}.md`, at `847ee526`), the search page of `005-filters`, the results of `006-results`, and the owner's answers of 2026-12-04: of the legacy's first page, only How it works comes (not the newest offers' cards, the top employers and groups, or the backdrop); the offer count rolls as the legacy's did, built with what the project already has; the first page also says when the offers were updated; How it works keeps the legacy's own drawings.
 
 ## 1. Context and goal
 
